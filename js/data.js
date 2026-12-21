@@ -108,6 +108,7 @@ const UPGRADES = [
 ];
 
 const SAVE_KEY = 'laoyou_aqi_save_v1';
+const TUT_CACHE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days tutorial skip cache
 
 function loadSave() {
   const def = {
@@ -115,6 +116,7 @@ function loadSave() {
     levelStars: { 1: 0, 2: 0, 3: 0 },
     upgrades: { tray: 0, lid: 0, suansun: 0, egg: 0, wok: 0 },
     totalServed: 0,
+    tutDoneAt: 0,
   };
   try {
     const raw = localStorage.getItem(SAVE_KEY);
@@ -125,10 +127,17 @@ function loadSave() {
       levelStars: { ...def.levelStars, ...(parsed.levelStars || {}) },
       upgrades: { ...def.upgrades, ...(parsed.upgrades || {}) },
       totalServed: parsed.totalServed || 0,
+      tutDoneAt: typeof parsed.tutDoneAt === 'number' ? parsed.tutDoneAt : 0,
     };
   } catch {
     return def;
   }
+}
+
+function shouldRunTutorial(save, levelId) {
+  if (levelId !== 1) return false;
+  if (save.tutDoneAt && Date.now() - save.tutDoneAt < TUT_CACHE_MS) return false;
+  return true;
 }
 
 function writeSave(save) {

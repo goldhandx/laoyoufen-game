@@ -222,7 +222,7 @@
       maxCombo: 0,
       rating: 100,
       ticketSeq: 11,
-      tutorialActive: lv.id === 1, // Guided 1st order with bouncing finger, zero text reading!
+      tutorialActive: shouldRunTutorial(save, lv.id),
 
       passSlots: [null, null, null, null],
       shoutQueue: [],
@@ -246,7 +246,7 @@
       selectedTrayIdx: -1,
 
       customers: [null, null, null, null],
-      spawnTimer: lv.id === 1 ? 7.0 : 2.0,
+      spawnTimer: shouldRunTutorial(save, lv.id) ? 7.0 : 2.2,
       dirtyBowls: [],
       radishCd: 0,
       groupTracker: { active: false, total: 3, done: 0, perfect: 0 },
@@ -281,15 +281,23 @@
     $('#hud-target').textContent = lv.targetOrders;
     setView('kitchen', true);
 
-    // Pre-populate 1 sizzling bowl + 1 clear first customer immediately!
-    spawnCustomer(0, {
-      charId: 'uncle',
-      noodle: 'bian',
-      split: true,
-      want: { suansun: true, cong: false, chili: false, egg: false, soy: false },
-      forbid: {},
-    });
-    game.passSlots[0] = { id: 1, noodle: 'bian', fresh: 100 };
+    // Pre-populate 1 sizzling bowl + 1 first customer immediately!
+    // If tutorial active: fixed easy starter bowl; otherwise freshly randomized!
+    if (game.tutorialActive) {
+      spawnCustomer(0, {
+        charId: 'uncle',
+        noodle: 'bian',
+        split: true,
+        want: { suansun: true, cong: false, chili: false, egg: false, soy: false },
+        forbid: {},
+      });
+      game.passSlots[0] = { id: 1, noodle: 'bian', fresh: 100 };
+    } else {
+      const firstSpec = generateOrderSpec();
+      spawnCustomer(0, firstSpec);
+      game.passSlots[0] = { id: 1, noodle: firstSpec.noodle, fresh: 100 };
+      game.wokNoodle = chooseNextWokNoodle();
+    }
 
     AudioFX.setRainIntensity(lv.rainLevel[0]);
     AudioFX.setBgmMode('wave1');
@@ -303,72 +311,116 @@
     rafId = requestAnimationFrame(loop);
   }
 
-  // ==================== INTERACTIVE FIRST-ORDER FINGER GUIDE ====================
+  // ==================== INTERACTIVE FIRST-ORDER FINGER GUIDE (EXACT BOX ANCHOR) ====================
   function clearTutGlow() {
     $$('.tut-glow').forEach((el) => el.classList.remove('tut-glow'));
   }
 
+  function completeOrSkipTutorial(skipped = false) {
+    save.tutDoneAt = Date.now();
+    writeSave(save);
+    if (game) {
+      game.tutorialActive = false;
+      game.spawnTimer = 1.2;
+    }
+    $('#tut-pointer').classList.add('hidden');
+    $('#btn-skip-tut').classList.add('hidden');
+    clearTutGlow();
+    if (skipped) {
+      AudioFX.click();
+      showToast('🔥 已跳过教程（7天内免重复引导）');
+    }
+  }
+
+  // Compute exact pre-transform coordinates of any DOM element inside 1280x720 #stage
+  // Completely immune to CSS scale() and mobile 90deg rotate()!
+  function getStageBox(el) {
+    const stage = $('#stage');
+    let x = 0;
+    let y = 0;
+    let cur = el;
+    while (cur && cur !== stage) {
+      x += cur.offsetLeft - cur.scrollLeft;
+      y += cur.offsetTop - cur.scrollTop;
+      cur = cur.offsetParent;
+    }
+    if (el.closest('#scene-slider') && game && game.view === 'hall') {
+      x -= 1280;
+    }
+    return {
+      x,
+      y,
+      w: el.offsetWidth,
+      h: el.offsetHeight,
+      cx: x + el.offsetWidth / 2,
+      cy: y + el.offsetHeight / 2,
+    };
+  }
+
   function updateTutorialPointer() {
     const ptr = $('#tut-pointer');
+    const skipBtn = $('#btn-skip-tut');
     clearTutGlow();
     if (!game || !game.running || !game.tutorialActive || game.ordersDone >= 1) {
       ptr.classList.add('hidden');
+      skipBtn.classList.add('hidden');
       return;
     }
+    skipBtn.classList.remove('hidden');
 
     let targetEl = null;
     let label = '';
-    let x = 0;
-    let y = 0;
 
     if (game.tray.length === 0) {
       if (game.view !== 'kitchen') {
         targetEl = $('#btn-goto-kitchen');
         label = '回打包台';
-        x = 64;
-        y = 195;
       } else if (!game.wb) {
         const idx = game.passSlots.findIndex((b) => b && b.noodle === 'bian');
         const slotIdx = idx >= 0 ? idx : 0;
         targetEl = $(`#pass-shelf .pass-slot[data-slot="${slotIdx}"]`);
         label = '① 点热粉';
-        x = 390 + slotIdx * 165;
-        y = 240;
       } else if (game.wb.box !== 'split') {
         targetEl = $('#btn-box-split');
         label = '② 选分离';
-        x = 96;
-        y = 448;
       } else if (!game.wb.toppings.suansun) {
         targetEl = $('#btn-top-suansun');
         label = '③ 加酸笋';
-        x = 636;
-        y = 396;
       } else {
         targetEl = $('#btn-seal');
         label = '④ 按住封盖!';
-        x = 348;
-        y = 472;
       }
     } else {
       if (game.view === 'kitchen') {
         targetEl = $('#btn-goto-hall');
         label = '⑤ 去前厅';
-        x = 1222;
-        y = 195;
       } else {
         targetEl = $('.customer-slot[data-cslot="0"] .cust-bubble');
         label = '⑥ 点他递餐!';
-        x = 252;
-        y = 126;
       }
     }
 
-    if (targetEl) {
+    if (targetEl && targetEl.offsetWidth > 0) {
       targetEl.classList.add('tut-glow');
+      const box = getStageBox(targetEl);
+      const handEl = $('#tut-hand');
       $('#tut-pill').textContent = label;
-      ptr.style.left = `${x}px`;
-      ptr.style.top = `${y}px`;
+
+      // Clamp X so pill never clips outside left/right stage edges
+      const clampedX = Math.max(76, Math.min(1204, box.cx));
+      ptr.style.left = `${clampedX}px`;
+
+      // Prefer pointing DOWN (👇) directly onto the top of the target;
+      // flip to pointing UP (👆) below target only if target is too close to the top HUD!
+      if (box.y >= 150) {
+        ptr.classList.remove('point-up');
+        handEl.textContent = '👇';
+        ptr.style.top = `${box.y - 4}px`;
+      } else {
+        ptr.classList.add('point-up');
+        handEl.textContent = '👆';
+        ptr.style.top = `${box.y + box.h + 4}px`;
+      }
       ptr.classList.remove('hidden');
     } else {
       ptr.classList.add('hidden');
@@ -395,8 +447,8 @@
     $('#btn-goto-kitchen').classList.toggle('hidden', !inHall);
     $('#dock-switch-text').textContent = inHall ? '⬅ 回打包台' : '前厅送餐 ➔';
 
-    if (inHall) game.dirtyHall = true;
-    else game.dirtyTickets = true;
+    if (inHall) renderFrontHall();
+    else renderTickets();
     updateTutorialPointer();
   }
 
@@ -820,8 +872,7 @@
 
     game.ordersDone++;
     if (game.tutorialActive) {
-      game.tutorialActive = false;
-      game.spawnTimer = 1.0; // Bring next wave smoothly once first order clicks!
+      completeOrSkipTutorial(false);
     }
     game.customers[slotIdx] = null;
     game.dirtyTray = true;
@@ -1115,6 +1166,7 @@
     game.ended = true;
     game.running = false;
     $('#tut-pointer').classList.add('hidden');
+    $('#btn-skip-tut').classList.add('hidden');
     clearTutGlow();
     AudioFX.setRainIntensity(0);
     AudioFX.setBgmMode('title');
@@ -1267,6 +1319,7 @@
         `;
       }
     });
+    if (game.tutorialActive) updateTutorialPointer();
   }
 
   function updatePassMushBars() {
@@ -1603,6 +1656,9 @@
       AudioFX.setRainIntensity(0);
       AudioFX.setBgmMode('title');
       if (game) game.running = false;
+      $('#tut-pointer').classList.add('hidden');
+      $('#btn-skip-tut').classList.add('hidden');
+      clearTutGlow();
       $('#modal-pause').classList.add('hidden');
       $('#screen-game').classList.remove('active');
       $('#screen-title').classList.add('active');
@@ -1700,6 +1756,7 @@
 
     $('#btn-radish').addEventListener('click', useRadishSoothe);
     $('#btn-intercept-rider').addEventListener('click', interceptWrongRider);
+    $('#btn-skip-tut').addEventListener('click', () => completeOrSkipTutorial(true));
 
     window.addEventListener('keydown', (e) => {
       if (!game || !game.running || game.paused || game.crisisActive) return;
