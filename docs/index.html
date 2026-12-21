@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>老友，别催了！— 阿琪的广西老友粉前厅大作战</title>
+  <title>老友，别催了！— 阿琪的老友粉前厅大作战</title>
   <style>
-/* 《老友，别催了！》 — Hand-Painted Nanning Street-Food Aesthetic */
+/* 《老友，别催了！》 v2.0 — Visual Icon-First Nanning Street-Food Aesthetic */
 :root {
   --ink: #351f14;
   --ink-soft: #5c3a28;
@@ -21,10 +21,6 @@
   --gold: #f5b82e;
   --gold-dark: #cc8b10;
   --danger: #e23c32;
-  --steel: #d5dbe0;
-  --wood: #9e6238;
-  --shadow-hard: 0 4px 0 rgba(53, 31, 20, 0.28);
-  --shadow-soft: 0 10px 28px rgba(32, 16, 8, 0.32);
   --font-main: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
 }
 
@@ -80,84 +76,9 @@ html, body {
   box-shadow: none;
 }
 
-/* WeChat & QuickLook Tips */
-.wechat-tip {
-  position: absolute;
-  top: 86px;
-  right: 24px;
-  max-width: 470px;
-  background: rgba(34, 19, 11, 0.9);
-  color: #ffe8bd;
-  border: 2px solid #ffd46b;
-  border-radius: 12px;
-  padding: 8px 12px;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.4;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 12;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-}
-
-.wx-close {
-  background: #ffd46b;
-  color: var(--ink);
-  font-weight: 900;
-  font-size: 12px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
-.noscript-tip {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(34, 19, 11, 0.95);
-  color: #fff6df;
-  border: 3px solid #ffd46b;
-  border-radius: 18px;
-  padding: 20px 28px;
-  font-size: 20px;
-  font-weight: 900;
-  text-align: center;
-  line-height: 1.6;
-  z-index: 99;
-}
-
-/* Bigger touch targets on phone & iPad */
-#stage.is-touch .ts-del {
-  width: 26px;
-  height: 26px;
-  font-size: 15px;
-}
-
-#stage.is-touch .btn-seal {
-  touch-action: none;
-  font-size: 16px;
-}
-
-#stage.is-touch .ticket-list {
-  touch-action: pan-y;
-  -webkit-overflow-scrolling: touch;
-}
-
-.screen {
-  position: absolute;
-  inset: 0;
-  display: none;
-}
-
-.screen.active {
-  display: block;
-}
-
-.hidden {
-  display: none !important;
-}
+.screen { position: absolute; inset: 0; display: none; }
+.screen.active { display: block; }
+.hidden { display: none !important; }
 
 /* ==================== BUTTON BASE ==================== */
 button {
@@ -165,72 +86,52 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
-  transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.12s ease;
+  transition: transform 0.1s ease, filter 0.14s ease, box-shadow 0.12s ease;
 }
 
-button:active:not(:disabled) {
-  transform: translateY(2px) scale(0.98);
-}
-
-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
+button:active:not(:disabled) { transform: translateY(2px) scale(0.97); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn-primary {
   background: linear-gradient(180deg, #f27447 0%, var(--terracotta) 100%);
   color: #fff;
-  font-weight: 800;
+  font-weight: 900;
   padding: 12px 26px;
-  border-radius: 14px;
+  border-radius: 15px;
   border: 2.5px solid var(--ink);
   box-shadow: 0 4px 0 var(--ink);
-  font-size: 17px;
-  letter-spacing: 0.5px;
-}
-
-.btn-primary:hover:not(:disabled) {
-  filter: brightness(1.07);
-}
-
-.btn-primary.btn-huge {
-  padding: 14px 32px;
-  font-size: 20px;
-}
-
-.btn-primary.btn-large {
-  padding: 13px 30px;
   font-size: 18px;
 }
+
+.btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
+.btn-primary.btn-huge { padding: 15px 38px; font-size: 22px; }
+.btn-primary.btn-large { padding: 13px 32px; font-size: 19px; }
 
 .btn-secondary {
   background: linear-gradient(180deg, #fffdf7 0%, var(--cream-dark) 100%);
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 900;
   padding: 12px 20px;
-  border-radius: 14px;
+  border-radius: 15px;
   border: 2.5px solid var(--ink);
   box-shadow: 0 4px 0 var(--ink);
-  font-size: 16px;
+  font-size: 17px;
 }
 
-.btn-secondary:hover:not(:disabled) {
-  background: #fff;
-}
+.btn-secondary:hover:not(:disabled) { background: #fff; }
 
 /* ==================== RAIN ANIMATION ==================== */
 .rain-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    repeating-linear-gradient(
-      106deg,
-      rgba(210, 236, 255, 0) 0px,
-      rgba(210, 236, 255, 0) 24px,
-      rgba(210, 236, 255, 0.28) 25px,
-      rgba(210, 236, 255, 0) 27px
-    );
+  background-image: repeating-linear-gradient(
+    106deg,
+    rgba(210, 236, 255, 0) 0px,
+    rgba(210, 236, 255, 0) 24px,
+    rgba(210, 236, 255, 0.28) 25px,
+    rgba(210, 236, 255, 0) 27px
+  );
   background-size: 180px 180px;
   animation: rainFall 0.65s linear infinite;
   opacity: 0.45;
@@ -243,45 +144,36 @@ button:disabled {
 }
 
 /* ==================== 0. TITLE SCREEN ==================== */
-.title-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.title-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .title-vignette {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(95deg, rgba(28, 15, 9, 0.72) 0%, rgba(28, 15, 9, 0.35) 48%, rgba(28, 15, 9, 0.12) 100%),
-    linear-gradient(180deg, rgba(28, 15, 9, 0.28) 0%, rgba(28, 15, 9, 0) 35%, rgba(28, 15, 9, 0.68) 100%);
+    linear-gradient(95deg, rgba(28, 15, 9, 0.68) 0%, rgba(28, 15, 9, 0.25) 48%, rgba(28, 15, 9, 0.08) 100%),
+    linear-gradient(180deg, rgba(28, 15, 9, 0.22) 0%, rgba(28, 15, 9, 0) 35%, rgba(28, 15, 9, 0.62) 100%);
 }
 
-.title-rain {
-  left: 58%;
-  opacity: 0.5;
-}
+.title-rain { left: 58%; opacity: 0.5; }
 
 .title-save-pill {
   position: absolute;
-  top: 22px;
-  right: 24px;
+  top: 20px;
+  right: 22px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(255, 248, 236, 0.94);
+  gap: 10px;
+  background: rgba(255, 248, 236, 0.95);
   border: 2.5px solid var(--ink);
   border-radius: 999px;
-  padding: 6px 14px 6px 8px;
+  padding: 6px 12px 6px 8px;
   box-shadow: 0 4px 0 var(--ink);
   z-index: 4;
 }
 
 .save-aqi-avatar {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   object-fit: cover;
   object-position: top center;
   border-radius: 50%;
@@ -289,37 +181,47 @@ button:disabled {
   background: #fde7c7;
 }
 
-.save-name {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ink-soft);
-}
-
 .save-numbers {
   display: flex;
-  gap: 12px;
-  font-size: 15px;
-  font-weight: 800;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 900;
 }
 
 .coin-tag { color: var(--terracotta-dark); }
 .star-tag { color: var(--gold-dark); }
 
 .icon-pill-btn {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--cream-dark);
   border: 2px solid var(--ink);
-  font-size: 16px;
+  font-size: 17px;
   display: grid;
   place-items: center;
 }
 
+.noscript-tip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(34, 19, 11, 0.95);
+  color: #fff6df;
+  border: 3px solid #ffd46b;
+  border-radius: 18px;
+  padding: 20px 28px;
+  font-size: 22px;
+  font-weight: 900;
+  text-align: center;
+  z-index: 99;
+}
+
 .title-brand {
   position: absolute;
-  top: 34px;
-  left: 42px;
+  top: 40px;
+  left: 44px;
   z-index: 4;
 }
 
@@ -327,8 +229,8 @@ button:disabled {
   display: inline-block;
   background: var(--jade);
   color: #fff8e7;
-  font-weight: 800;
-  font-size: 14px;
+  font-weight: 900;
+  font-size: 15px;
   letter-spacing: 2px;
   padding: 5px 14px;
   border-radius: 8px;
@@ -338,7 +240,7 @@ button:disabled {
 }
 
 .game-logo {
-  font-size: 62px;
+  font-size: 66px;
   line-height: 1.05;
   font-weight: 900;
   color: #fff7e2;
@@ -351,19 +253,11 @@ button:disabled {
     0 9px 20px rgba(0, 0, 0, 0.55);
 }
 
-.game-subtitle {
-  margin-top: 8px;
-  font-size: 17px;
-  font-weight: 700;
-  color: #ffe2ad;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
-}
-
 .title-panel {
   position: absolute;
-  left: 42px;
-  bottom: 32px;
-  width: 630px;
+  left: 44px;
+  bottom: 36px;
+  width: 560px;
   z-index: 4;
 }
 
@@ -375,20 +269,16 @@ button:disabled {
 }
 
 .level-card {
-  background: rgba(255, 248, 236, 0.94);
+  background: rgba(255, 248, 236, 0.95);
   border: 2.5px solid var(--ink);
   border-radius: 14px;
-  padding: 11px 12px;
+  padding: 12px;
   box-shadow: 0 4px 0 var(--ink);
   text-align: left;
-  position: relative;
-  transition: transform 0.14s ease, background 0.15s ease;
+  transition: transform 0.14s ease;
 }
 
-.level-card:hover:not(.locked) {
-  transform: translateY(-3px);
-  background: #fff;
-}
+.level-card:hover:not(.locked) { transform: translateY(-3px); background: #fff; }
 
 .level-card.selected {
   background: #fff3d6;
@@ -397,7 +287,7 @@ button:disabled {
 }
 
 .level-card.locked {
-  background: rgba(220, 212, 200, 0.85);
+  background: rgba(215, 206, 194, 0.86);
   color: #6f6258;
   cursor: not-allowed;
 }
@@ -407,45 +297,16 @@ button:disabled {
   justify-content: space-between;
   align-items: center;
   font-size: 12px;
-  font-weight: 800;
-  margin-bottom: 4px;
-}
-
-.lc-code {
-  background: var(--jade);
-  color: #fff;
-  padding: 2px 7px;
-  border-radius: 6px;
-}
-
-.level-card.locked .lc-code {
-  background: #8a7f76;
-}
-
-.lc-stars {
-  color: var(--gold-dark);
-  letter-spacing: 1px;
-  font-size: 14px;
-}
-
-.lc-name {
-  font-size: 14px;
   font-weight: 900;
-  line-height: 1.25;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-.lc-desc {
-  font-size: 11px;
-  color: var(--ink-soft);
-  line-height: 1.3;
-}
+.lc-code { background: var(--jade); color: #fff; padding: 2px 7px; border-radius: 6px; }
+.level-card.locked .lc-code { background: #8a7f76; }
+.lc-stars { color: var(--gold-dark); font-size: 15px; }
+.lc-name { font-size: 16px; font-weight: 900; }
 
-.title-actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
+.title-actions { display: flex; gap: 12px; align-items: center; }
 
 /* ==================== 1. TOP HUD ==================== */
 #hud-top {
@@ -453,7 +314,7 @@ button:disabled {
   top: 0;
   left: 0;
   width: 1280px;
-  height: 56px;
+  height: 54px;
   background: linear-gradient(180deg, #4b2d1d 0%, #351f14 100%);
   border-bottom: 3px solid #22120a;
   display: flex;
@@ -464,21 +325,7 @@ button:disabled {
   color: var(--cream);
 }
 
-.hud-left, .hud-center, .hud-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.hud-level-badge {
-  background: var(--jade);
-  border: 2px solid #163d31;
-  padding: 5px 12px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 800;
-  color: #fff9ec;
-}
+.hud-left, .hud-center, .hud-right { display: flex; align-items: center; gap: 10px; }
 
 .hud-clock-box {
   background: #23140c;
@@ -489,18 +336,15 @@ button:disabled {
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   color: #ffd573;
-  display: flex;
-  align-items: center;
-  gap: 5px;
 }
 
 .wave-pill {
   background: #6b3b24;
   border: 1.5px solid #a96d4b;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 900;
   color: #ffe3ba;
 }
 
@@ -512,147 +356,194 @@ button:disabled {
 }
 
 .hud-metric {
-  background: rgba(255, 248, 236, 0.12);
-  border: 1.5px solid rgba(255, 224, 178, 0.25);
+  background: rgba(255, 248, 236, 0.13);
+  border: 1.5px solid rgba(255, 224, 178, 0.28);
   border-radius: 10px;
-  padding: 4px 12px;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.hud-metric .m-label {
-  font-size: 11px;
-  color: #dfc3a5;
-  font-weight: 700;
-}
-
-.hud-metric .m-val {
-  font-size: 16px;
+  padding: 4px 13px;
+  font-size: 17px;
   font-weight: 900;
-  color: #fff;
   font-variant-numeric: tabular-nums;
+  color: #fff;
 }
 
-.hud-metric.money .m-val { color: #ffd463; }
-.hud-metric.rating .m-val { color: #7cf0b6; }
+.hud-metric.money { color: #ffd463; }
+.hud-metric.rating { color: #7cf0b6; }
 
 .combo-badge {
   background: linear-gradient(135deg, #ff9922, #e63928);
   color: #fff;
   font-weight: 900;
-  font-size: 14px;
-  padding: 5px 11px;
+  font-size: 15px;
+  padding: 4px 12px;
   border-radius: 999px;
   border: 2px solid #fff3c7;
-  box-shadow: 0 2px 10px rgba(255, 110, 40, 0.55);
-  animation: popIn 0.22s ease;
+  animation: popIn 0.2s ease;
 }
 
 .scene-alert-pill {
   background: var(--danger);
   color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  padding: 5px 11px;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 5px 12px;
   border-radius: 999px;
   border: 2px solid #ffdf80;
-  animation: pulseSoft 0.75s infinite;
+  animation: pulseSoft 0.7s infinite;
 }
 
-.scene-alert-pill.hall {
-  background: #f07b1f;
-}
+.scene-alert-pill.hall { background: #f07b1f; }
 
 .hud-icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: rgba(255, 248, 236, 0.14);
   border: 1.5px solid rgba(255, 232, 198, 0.35);
   color: #fff;
-  font-size: 16px;
+  font-size: 17px;
   display: grid;
   place-items: center;
-}
-
-.hud-icon-btn:hover {
-  background: rgba(255, 248, 236, 0.26);
 }
 
 /* ==================== URGENT GLOBAL BANNER ==================== */
 .urgent-banner {
   position: absolute;
-  top: 62px;
+  top: 60px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background: linear-gradient(90deg, #c9251d 0%, #ea4727 100%);
   color: #fff;
   border: 2.5px solid #ffe485;
   border-radius: 14px;
   padding: 7px 16px;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 900;
   box-shadow: 0 8px 24px rgba(180, 20, 10, 0.55);
   white-space: nowrap;
 }
 
-.urgent-pulse {
-  font-size: 18px;
-  animation: pulseSoft 0.5s infinite;
-}
-
-.urgent-timer {
-  background: rgba(0, 0, 0, 0.35);
-  padding: 2px 8px;
-  border-radius: 8px;
-  color: #ffe485;
-  font-variant-numeric: tabular-nums;
-}
-
-.urgent-jump-btn {
-  background: #ffe485;
-  color: var(--ink);
-  font-weight: 900;
-  font-size: 13px;
-  padding: 5px 12px;
-  border-radius: 8px;
-  border: 2px solid var(--ink);
-}
+.urgent-pulse { font-size: 18px; animation: pulseSoft 0.5s infinite; }
+.urgent-timer { background: rgba(0, 0, 0, 0.35); padding: 2px 8px; border-radius: 8px; color: #ffe485; font-variant-numeric: tabular-nums; }
+.urgent-jump-btn { background: #ffe485; color: var(--ink); font-weight: 900; font-size: 14px; padding: 5px 12px; border-radius: 8px; border: 2px solid var(--ink); }
 
 /* ==================== DUAL-SCENE SLIDER ==================== */
 #scene-viewport {
   position: absolute;
-  top: 56px;
+  top: 54px;
   left: 0;
   width: 1280px;
-  height: 552px;
+  height: 554px;
   overflow: hidden;
 }
 
 #scene-slider {
   width: 2560px;
-  height: 552px;
+  height: 554px;
   display: flex;
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-#scene-slider.in-hall {
-  transform: translateX(-1280px);
-}
+#scene-slider.in-hall { transform: translateX(-1280px); }
 
 .game-scene {
   width: 1280px;
-  height: 552px;
+  height: 554px;
   position: relative;
   flex-shrink: 0;
   overflow: hidden;
 }
+
+/* ==================== PURE VISUAL ORDER ICONS (Shared in Tickets & Hall Bubbles!) ==================== */
+.order-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.oi-noodle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+  background: #ffe5a8;
+}
+
+.oi-noodle.yuan { background: #fffdf5; }
+.oi-noodle.yimian { background: #ffd066; }
+
+.oi-ico {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(53, 31, 20, 0.25);
+  background: #f5e6cc;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.oi-ico.split { background: #d2f5e9; border-color: var(--jade); }
+.oi-ico.soy { background: #dceeff; border-color: #2f7ac7; }
+
+/* Live checkmark when ingredient is already placed on workbench! */
+.oi-ico.done, .oi-noodle.done {
+  background: #c8f7de !important;
+  border-color: var(--jade) !important;
+  box-shadow: 0 0 0 1.5px var(--jade);
+}
+
+.oi-ico.done::after {
+  content: '✓';
+  position: absolute;
+  right: -4px;
+  top: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--jade);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+/* Red Forbidden Icon (e.g. No Scallion / No Chili) */
+.oi-ico.forbid {
+  background: #ffe0de;
+  border: 2px solid var(--danger);
+}
+
+.oi-ico.forbid::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 3px;
+  background: var(--danger);
+  transform: rotate(-45deg);
+  border-radius: 99px;
+}
+
+/* Larger version for Front Hall customer bubbles */
+.order-icons.big .oi-noodle { min-width: 38px; height: 36px; font-size: 18px; }
+.order-icons.big .oi-ico { width: 38px; height: 36px; font-size: 22px; }
+.order-icons.big .oi-ico.forbid::after { width: 30px; height: 3.5px; }
 
 /* ==================== SCENE A: KITCHEN PACKING STATION ==================== */
 .kitchen-bg {
@@ -664,12 +555,12 @@ button:disabled {
   background-repeat: no-repeat;
 }
 
-/* Hanging Order Ticket Rail (Left Wall) */
+/* Left Wall: Pure Visual Ticket Rail */
 .ticket-rail {
   position: absolute;
   top: 10px;
   left: 14px;
-  width: 280px;
+  width: 282px;
   max-height: 326px;
   background: rgba(52, 31, 20, 0.86);
   -webkit-backdrop-filter: blur(4px);
@@ -687,9 +578,8 @@ button:disabled {
   align-items: center;
   color: #ffe8c2;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 900;
   margin-bottom: 6px;
-  padding: 0 2px;
 }
 
 .rail-badge {
@@ -703,103 +593,90 @@ button:disabled {
 .ticket-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   max-height: 280px;
   overflow-y: auto;
 }
 
 .ticket-empty {
   color: #c8b097;
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
-  padding: 14px 6px;
+  padding: 14px 4px;
 }
 
 .ticket-item {
   background: #fffaf0;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 11px;
   padding: 6px 8px;
-  position: relative;
-  overflow: hidden;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .ticket-item.matched-ready {
-  background: #e7faef;
+  background: #e4faee;
   border-color: var(--jade);
 }
 
 .ticket-item.urgent {
   border-color: var(--danger);
-  background: #fff0ee;
+  background: #ffefed;
 }
 
-.tk-top {
+.tk-main {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  gap: 8px;
+}
+
+.tk-ava-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tk-ava {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid var(--ink);
+  background: #f9e4c3;
+}
+
+.tk-mini-tag {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  font-size: 9px;
   font-weight: 900;
-  margin-bottom: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
 }
 
-.tk-tag {
-  background: #f5dfb8;
-  padding: 1px 6px;
-  border-radius: 5px;
-  color: var(--ink);
-}
+.tk-mini-tag.delivery { background: #f2b705; color: var(--ink); }
+.tk-mini-tag.group { background: var(--terracotta); color: #fff; }
 
-.tk-tag.delivery {
-  background: #ffda54;
+.tk-ready-stamp {
+  margin-left: auto;
+  font-size: 20px;
+  flex-shrink: 0;
 }
-
-.tk-tag.group {
-  background: #ffd3c4;
-  color: #9e2a16;
-}
-
-.tk-status-ok {
-  color: var(--jade-dark);
-  font-size: 11px;
-  font-weight: 900;
-}
-
-.tk-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.chip {
-  background: #f3e4cb;
-  color: var(--ink);
-  padding: 1px 6px;
-  border-radius: 5px;
-  border: 1px solid rgba(53, 31, 20, 0.22);
-}
-
-.chip.noodle { background: #ffe5b4; }
-.chip.split { background: #d6f3ea; color: #135743; border-color: #2c7c66; }
-.chip.no { background: #ffe0de; color: #a81c14; border-color: #e23c32; }
-.chip.soy { background: #e3f0ff; color: #194d85; }
 
 .tk-patience-bar {
-  height: 4px;
+  height: 5px;
   background: #e2d5c1;
   border-radius: 99px;
-  margin-top: 5px;
   overflow: hidden;
 }
 
-.tk-patience-fill {
-  height: 100%;
-  background: #2bb673;
-  transition: width 0.25s linear;
-}
+.tk-patience-fill { height: 100%; background: #2bb673; }
 
 /* Uncle Huo inside Pass-Through Window */
 #huo-window {
@@ -824,20 +701,13 @@ button:disabled {
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
 }
 
-#huo-window.cooking #huo-sprite {
-  animation: chefWok 0.42s ease-in-out infinite;
-}
-
+#huo-window.cooking #huo-sprite { animation: chefWok 0.42s ease-in-out infinite; }
 #huo-window.angry #huo-sprite {
   filter: drop-shadow(0 0 12px rgba(255, 65, 30, 0.85)) saturate(1.25);
   animation: chefShake 0.22s linear infinite;
 }
 
-.steam-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
+.steam-layer { position: absolute; inset: 0; pointer-events: none; }
 
 .steam {
   position: absolute;
@@ -848,7 +718,6 @@ button:disabled {
   background: radial-gradient(circle, rgba(255, 250, 238, 0.48) 0%, rgba(255, 250, 238, 0) 72%);
   animation: steamRise 2.4s ease-out infinite;
 }
-
 .steam.s1 { left: 26%; animation-delay: 0s; }
 .steam.s2 { left: 52%; animation-delay: 0.8s; }
 .steam.s3 { left: 68%; animation-delay: 1.5s; }
@@ -858,43 +727,26 @@ button:disabled {
   30% { opacity: 0.7; }
   100% { transform: translateY(-120px) scale(1.7); opacity: 0; }
 }
-
-@keyframes chefBob {
-  0%, 100% { transform: translateY(6px); }
-  50% { transform: translateY(0px); }
-}
-
-@keyframes chefWok {
-  0%, 100% { transform: translateY(4px) rotate(-2deg); }
-  50% { transform: translateY(-4px) rotate(3deg); }
-}
-
-@keyframes chefShake {
-  0%, 100% { transform: translateX(-3px); }
-  50% { transform: translateX(3px); }
-}
+@keyframes chefBob { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(0); } }
+@keyframes chefWok { 0%, 100% { transform: translateY(4px) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes chefShake { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
 
 .huo-speech {
   position: absolute;
   top: 8px;
   right: 8px;
-  max-width: 195px;
   background: #fff9ec;
   border: 2.5px solid var(--ink);
   border-radius: 12px;
-  padding: 6px 10px;
-  font-size: 12px;
+  padding: 5px 10px;
+  font-size: 13px;
   font-weight: 900;
   color: var(--ink);
   box-shadow: 0 3px 0 var(--ink);
   z-index: 8;
 }
 
-.huo-speech.anger {
-  background: #ffe1dc;
-  border-color: var(--danger);
-  color: #9e160d;
-}
+.huo-speech.anger { background: #ffe1dc; border-color: var(--danger); color: #9e160d; }
 
 .huo-anger-bar {
   position: absolute;
@@ -909,86 +761,64 @@ button:disabled {
   border: 1.5px solid rgba(255, 224, 178, 0.35);
 }
 
-.anger-icon { font-size: 13px; }
+.anger-icon { font-size: 14px; }
+.anger-track { width: 78px; height: 8px; background: rgba(255, 255, 255, 0.18); border-radius: 99px; overflow: hidden; }
+.anger-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f5b82e, #ef3d28); transition: width 0.2s linear; }
 
-.anger-track {
-  width: 78px;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.anger-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #f5b82e, #ef3d28);
-  transition: width 0.2s linear;
-}
-
-/* Right Wall: Shout to Uncle Huo Panel */
+/* Right Wall: Compact Quick Shout */
 .wok-shout-panel {
   position: absolute;
   top: 10px;
   right: 16px;
-  width: 224px;
-  background: rgba(255, 248, 236, 0.93);
+  width: 214px;
+  background: rgba(255, 248, 236, 0.94);
   border: 2.5px solid var(--ink);
   border-radius: 14px;
-  padding: 8px 10px;
+  padding: 8px;
   box-shadow: 0 4px 0 var(--ink);
   z-index: 10;
 }
 
-.shout-title {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--ink-soft);
-  margin-bottom: 6px;
+.shout-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .shout-btn {
-  width: 31%;
-  padding: 6px 2px;
-  margin-right: 1.5%;
+  padding: 8px 2px;
   background: #fff;
   border: 2px solid var(--ink);
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   color: var(--ink);
   box-shadow: 0 2px 0 var(--ink);
 }
 
-.shout-btn:last-of-type { margin-right: 0; }
 .shout-btn:hover { background: #ffefd0; }
-.shout-btn.queued {
-  background: var(--gold);
-  border-color: var(--ink);
-}
+.shout-btn.queued { background: var(--gold); }
 
 .wok-cooking-indicator {
   margin-top: 8px;
-  font-size: 12px;
-  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--terracotta-dark);
 }
 
-.wok-cooking-indicator b { color: var(--terracotta-dark); }
-
 .wok-prog-track {
-  height: 7px;
+  flex: 1;
+  height: 8px;
   background: #e5d5bc;
   border-radius: 99px;
   overflow: hidden;
-  margin-top: 4px;
   border: 1px solid rgba(53, 31, 20, 0.25);
 }
 
-#wok-prog-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #ff9d2e, #e24322);
-}
+#wok-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff9d2e, #e24322); }
 
 /* Pass-Through Shelf (4 Hot Bowls) */
 #pass-shelf {
@@ -1007,14 +837,14 @@ button:disabled {
 .pass-slot {
   height: 76px;
   border-radius: 12px;
-  border: 2px dashed rgba(53, 31, 20, 0.26);
-  background: rgba(255, 248, 236, 0.22);
+  border: 2px dashed rgba(53, 31, 20, 0.22);
+  background: rgba(255, 248, 236, 0.18);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: transform 0.14s ease, border-color 0.15s ease;
+  transition: transform 0.14s ease;
 }
 
 .pass-slot.filled {
@@ -1024,38 +854,12 @@ button:disabled {
   cursor: pointer;
 }
 
-.pass-slot.filled:hover {
-  transform: translateY(-4px) scale(1.03);
-  border-color: var(--terracotta);
-}
+.pass-slot.filled:hover { transform: translateY(-4px) scale(1.03); border-color: var(--terracotta); }
+.pass-slot.needed { box-shadow: 0 0 0 3.5px #ffd859, 0 4px 0 var(--ink); }
 
-.pass-slot.needed {
-  box-shadow: 0 0 0 3px #ffd859, 0 4px 0 var(--ink);
-}
-
-.pass-bowl-top {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pass-bowl-img {
-  width: 44px;
-  height: 38px;
-  object-fit: contain;
-}
-
-.pass-noodle-name {
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-.pass-sub {
-  font-size: 10px;
-  font-weight: 800;
-  color: var(--terracotta-dark);
-}
+.pass-bowl-top { display: flex; align-items: center; gap: 8px; }
+.pass-bowl-img { width: 50px; height: 44px; object-fit: contain; }
+.pass-noodle-name { font-size: 19px; font-weight: 900; color: var(--ink); }
 
 .pass-mush-bar {
   position: absolute;
@@ -1068,94 +872,53 @@ button:disabled {
   overflow: hidden;
 }
 
-.pass-mush-fill {
-  height: 100%;
-  background: #2bb673;
-}
+.pass-mush-fill { height: 100%; background: #2bb673; }
 
-.pass-empty-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(53, 31, 20, 0.45);
-}
-
-/* Foreground Packing Countertop */
+/* Foreground Packing Countertop (Huge Tactile Icon Controls!) */
 #packing-bench {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 204px;
-  background: linear-gradient(180deg, rgba(226, 232, 236, 0.94) 0%, rgba(196, 204, 211, 0.97) 100%);
+  background: linear-gradient(180deg, rgba(226, 232, 236, 0.95) 0%, rgba(196, 204, 211, 0.98) 100%);
   border-top: 5px solid #965d35;
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.7), 0 -4px 16px rgba(0, 0, 0, 0.25);
   display: grid;
-  grid-template-columns: 186px 394px 418px 206px;
+  grid-template-columns: 148px 394px 482px 170px;
   gap: 14px;
-  padding: 10px 20px 12px;
+  padding: 12px 22px;
   z-index: 15;
 }
 
-.bench-col {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.bench-label {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--ink-soft);
-  letter-spacing: 0.4px;
-}
+.bench-col { display: flex; flex-direction: column; gap: 9px; }
 
 .pack-card-btn {
   flex: 1;
   background: #fffdf7;
   border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  padding: 6px 10px;
-  box-shadow: 0 3px 0 var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--ink);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  text-align: left;
-  position: relative;
+  gap: 8px;
 }
 
 .pack-card-btn:hover { background: #fff5df; }
 .pack-card-btn.active {
-  background: #ffe9b8;
+  background: #ffe8b0;
   border-color: var(--terracotta);
-  box-shadow: 0 0 0 2px var(--terracotta), 0 3px 0 var(--ink);
+  box-shadow: 0 0 0 2.5px var(--terracotta), 0 4px 0 var(--ink);
 }
-
 .pack-card-btn.split.active {
-  background: #d7f5eb;
+  background: #d2f6e9;
   border-color: var(--jade);
-  box-shadow: 0 0 0 2px var(--jade), 0 3px 0 var(--ink);
+  box-shadow: 0 0 0 2.5px var(--jade), 0 4px 0 var(--ink);
 }
 
-.pack-card-btn .p-ico {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 26px;
-}
-
-.pack-card-btn .p-title {
-  font-size: 14px;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-.pack-card-btn .p-sub {
-  font-size: 11px;
-  color: var(--ink-soft);
-  font-weight: 700;
-}
+.pack-card-btn .p-ico { font-size: 32px; }
+.pack-card-btn .p-title { font-size: 19px; font-weight: 900; color: var(--ink); }
 
 /* Workbench Center */
 .wb-surface {
@@ -1167,119 +930,89 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 12px;
+  padding: 8px 14px;
   overflow: hidden;
   box-shadow: inset 0 2px 8px rgba(53, 31, 20, 0.12);
 }
 
-.wb-empty-hint {
-  font-size: 14px;
-  font-weight: 800;
-  color: #9b7e64;
-}
+.wb-empty-hint { font-size: 18px; font-weight: 900; color: #9b7e64; }
 
 .wb-active-bowl {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .wb-bowl-art {
   position: relative;
-  width: 96px;
-  height: 92px;
+  width: 104px;
+  height: 98px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
 }
 
 .wb-dish-img {
-  width: 88px;
-  height: 82px;
+  width: 96px;
+  height: 88px;
   object-fit: contain;
   filter: drop-shadow(0 4px 5px rgba(53, 31, 20, 0.25));
 }
 
 .wb-pill {
   position: absolute;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 99px;
-  border: 1.5px solid var(--ink);
+  border: 2px solid var(--ink);
 }
 
-.wb-pill.noodle {
-  top: -2px;
-  left: -4px;
-  background: var(--gold);
-  color: var(--ink);
-}
+.wb-pill.noodle { top: -2px; left: -4px; background: var(--gold); color: var(--ink); }
+.wb-pill.box { bottom: -2px; right: -4px; background: #fff; font-size: 16px; }
+.wb-pill.box.split { background: var(--jade); color: #fff; }
 
-.wb-pill.box {
-  bottom: -2px;
-  right: -6px;
-  background: #fff;
-  color: var(--ink);
-}
-
-.wb-pill.box.split {
-  background: var(--jade);
-  color: #fff;
-}
-
-.wb-details {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.wb-mush-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ink-soft);
-}
+.wb-details { flex: 1; display: flex; flex-direction: column; gap: 10px; }
 
 .wb-mush-track {
-  flex: 1;
-  height: 8px;
+  height: 10px;
   background: #dfd0b8;
   border-radius: 99px;
   overflow: hidden;
-  border: 1px solid rgba(53, 31, 20, 0.25);
+  border: 1.5px solid rgba(53, 31, 20, 0.28);
 }
 
-#wb-mush-fill {
-  height: 100%;
-  width: 100%;
-  background: #2bb673;
-}
+#wb-mush-fill { height: 100%; width: 100%; background: #2bb673; }
 
-.wb-chips {
+.wb-icon-tray {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  min-height: 28px;
+  gap: 8px;
+  min-height: 44px;
   align-items: center;
 }
 
-.wb-chip-empty {
-  font-size: 12px;
-  color: #9e836a;
-  font-weight: 700;
+.wb-added-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #fff;
+  border: 2px solid var(--jade);
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  box-shadow: 0 2px 0 rgba(44, 124, 102, 0.35);
+  animation: popIn 0.16s ease;
 }
+
+.wb-empty-toppings { font-size: 14px; font-weight: 800; color: #a3866a; }
 
 .spill-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(212, 73, 28, 0.86);
+  background: rgba(212, 73, 28, 0.88);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -1289,20 +1022,15 @@ button:disabled {
 
 .spill-text {
   color: #fff;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 900;
-  text-align: center;
-  padding: 6px 12px;
-  background: rgba(53, 31, 20, 0.55);
-  border-radius: 10px;
+  padding: 8px 16px;
+  background: rgba(53, 31, 20, 0.6);
+  border-radius: 12px;
   border: 2px solid #ffe484;
 }
 
-.wb-action-row {
-  display: flex;
-  gap: 8px;
-  height: 44px;
-}
+.wb-action-row { display: flex; gap: 9px; height: 52px; }
 
 .btn-seal {
   flex: 1;
@@ -1311,19 +1039,17 @@ button:disabled {
   background: linear-gradient(180deg, #3c9b7f 0%, var(--jade) 100%);
   color: #fff;
   border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 0 3px 0 var(--ink);
-  font-size: 15px;
+  border-radius: 13px;
+  box-shadow: 0 4px 0 var(--ink);
+  font-size: 19px;
   font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
+  touch-action: none;
 }
 
-.btn-seal.sealing {
-  transform: scale(0.98);
-  border-color: #ffe484;
-}
+.btn-seal.sealing { transform: scale(0.98); border-color: #ffe484; }
 
 .seal-progress-fill {
   position: absolute;
@@ -1335,98 +1061,96 @@ button:disabled {
   pointer-events: none;
 }
 
-.seal-btn-text {
-  position: relative;
-  z-index: 2;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-}
+.seal-btn-text { position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
 
 .btn-trash {
-  width: 48px;
+  width: 54px;
   background: #fff3ec;
   border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 0 3px 0 var(--ink);
-  font-size: 19px;
+  border-radius: 13px;
+  box-shadow: 0 4px 0 var(--ink);
+  font-size: 22px;
 }
 
-.btn-trash:hover { background: #ffd8cf; }
-
-/* Toppings 5-Bin Grid */
+/* 5 Big Visual Toppings */
 .toppings-grid {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 7px;
+  gap: 8px;
 }
 
 .top-bin {
   background: linear-gradient(180deg, #fffdf9 0%, #f5ebd9 100%);
   border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 0 3px 0 var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--ink);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 6px 4px;
+  gap: 6px;
   position: relative;
 }
 
-.top-bin:hover:not(:disabled) {
-  background: #fff3d2;
-  transform: translateY(-2px);
-}
+.top-bin:hover:not(:disabled) { background: #fff3d2; transform: translateY(-2px); }
 
 .top-bin.added {
-  background: #d8f6ea;
+  background: #d2f6e9;
   border-color: var(--jade);
-  box-shadow: 0 0 0 2px var(--jade), 0 3px 0 var(--ink);
+  box-shadow: 0 0 0 2.5px var(--jade), 0 4px 0 var(--ink);
 }
 
 .top-bin.soy.added {
   background: #dceeff;
   border-color: #2c78c5;
-  box-shadow: 0 0 0 2px #2c78c5, 0 3px 0 var(--ink);
+  box-shadow: 0 0 0 2.5px #2c78c5, 0 4px 0 var(--ink);
 }
 
 .top-bin.empty-stock {
-  background: #ffe3df;
+  background: #ffdfda;
   border-color: var(--danger);
-  animation: pulseSoft 0.8s infinite;
+  animation: pulseSoft 0.7s infinite;
 }
 
-.top-bin .t-ico { font-size: 28px; line-height: 1; }
-.top-bin .t-name { font-size: 13px; font-weight: 900; color: var(--ink); }
+.top-bin .t-ico { font-size: 40px; line-height: 1; }
+.top-bin .t-name { font-size: 15px; font-weight: 900; color: var(--ink); }
+
 .top-bin .t-stock {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ink-soft);
-  background: rgba(53, 31, 20, 0.08);
-  padding: 1px 6px;
-  border-radius: 6px;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #ffe388;
+  font-size: 13px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
 }
+
+.top-bin.empty-stock .t-stock { background: var(--danger); color: #fff; }
 
 /* Tools Column */
 .tool-btn {
   flex: 1;
   background: #fffaf0;
   border: 2.5px solid var(--ink);
-  border-radius: 11px;
+  border-radius: 12px;
   box-shadow: 0 3px 0 var(--ink);
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 0 11px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 900;
   color: var(--ink);
   position: relative;
   overflow: hidden;
 }
-
-.tool-btn:hover:not(:disabled) { background: #ffefd2; }
 
 .tool-btn.alert-glow {
   background: #ffcf6e;
@@ -1434,7 +1158,7 @@ button:disabled {
   animation: pulseSoft 0.7s infinite;
 }
 
-.tool-btn .tl-ico { font-size: 19px; z-index: 2; }
+.tool-btn .tl-ico { font-size: 22px; z-index: 2; }
 .tool-btn .tl-txt { z-index: 2; }
 
 .tool-prog {
@@ -1447,7 +1171,7 @@ button:disabled {
   z-index: 1;
 }
 
-/* ==================== SCENE B: FRONT HALL & RAINY STREET ==================== */
+/* ==================== SCENE B: FRONT HALL ==================== */
 .hall-bg {
   position: absolute;
   inset: 0;
@@ -1457,14 +1181,9 @@ button:disabled {
   background-repeat: no-repeat;
 }
 
-.hall-rain {
-  left: 16%;
-  right: 16%;
-  bottom: 130px;
-  opacity: 0.4;
-}
+.hall-rain { left: 16%; right: 16%; bottom: 130px; opacity: 0.4; }
 
-/* Rider Wrong-Order Chase Layer */
+/* Rider Chase */
 .chase-layer {
   position: absolute;
   top: 14px;
@@ -1480,37 +1199,21 @@ button:disabled {
   background: linear-gradient(135deg, #ffe264 0%, #ff932b 100%);
   border: 3px solid var(--ink);
   border-radius: 18px;
-  padding: 8px 18px 8px 10px;
+  padding: 8px 20px 8px 10px;
   box-shadow: 0 6px 0 var(--ink), 0 12px 28px rgba(0, 0, 0, 0.45);
   animation: chaseBounce 0.55s ease-in-out infinite alternate;
 }
 
-.chase-rider-btn img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  transform: scaleX(-1);
-}
-
-.chase-tag {
-  font-size: 15px;
-  font-weight: 900;
-  color: #a6130b;
-}
-
-.chase-cta {
-  font-size: 17px;
-  font-weight: 900;
-  color: var(--ink);
-  margin-top: 2px;
-}
+.chase-rider-btn img { width: 72px; height: 72px; object-fit: contain; transform: scaleX(-1); }
+.chase-tag { font-size: 16px; font-weight: 900; color: #a6130b; }
+.chase-cta { font-size: 19px; font-weight: 900; color: var(--ink); margin-top: 2px; }
 
 @keyframes chaseBounce {
   from { transform: translateX(-18px) rotate(-1.5deg); }
   to { transform: translateX(18px) rotate(1.5deg); }
 }
 
-/* 4 Customer Queue Slots */
+/* 4 Customer Slots (Clean Big Icon Bubbles!) */
 .hall-customers {
   position: absolute;
   left: 122px;
@@ -1530,7 +1233,6 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  position: relative;
 }
 
 .customer-card {
@@ -1539,19 +1241,21 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cust-bubble {
   width: 100%;
   background: #fffdf7;
-  border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  padding: 8px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 10px 11px;
   box-shadow: 0 5px 0 rgba(53, 31, 20, 0.25);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   position: relative;
-  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .cust-bubble::after {
@@ -1563,19 +1267,19 @@ button:disabled {
   width: 14px;
   height: 14px;
   background: #fffdf7;
-  border-right: 2.5px solid var(--ink);
-  border-bottom: 2.5px solid var(--ink);
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
 }
 
 .customer-card.can-serve .cust-bubble {
   border-color: var(--jade);
-  background: #e9fcf3;
-  box-shadow: 0 0 0 3px #42d699, 0 5px 0 var(--jade-dark);
-  transform: translateY(-4px);
+  background: #e6fcf1;
+  box-shadow: 0 0 0 3.5px #42d699, 0 5px 0 var(--jade-dark);
+  transform: translateY(-5px);
 }
 
 .customer-card.can-serve .cust-bubble::after {
-  background: #e9fcf3;
+  background: #e6fcf1;
   border-color: var(--jade);
 }
 
@@ -1588,96 +1292,58 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 3px;
-}
-
-.cb-who {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--ink);
 }
 
 .cb-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
-  padding: 1px 6px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  border-radius: 7px;
   background: #f5dfb8;
 }
 
 .cb-badge.delivery { background: #ffda54; }
 .cb-badge.group { background: #ffd0c4; color: #9c2210; }
 
-.cb-line {
-  font-size: 11.5px;
-  color: var(--ink-soft);
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 6px;
-}
-
-.cb-reqs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 6px;
-}
-
-.cb-serve-hint {
+.cb-serve-pill {
   background: var(--jade);
   color: #fff;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 900;
-  text-align: center;
-  padding: 3px 6px;
-  border-radius: 7px;
-  margin-bottom: 5px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  animation: pulseSoft 0.7s infinite;
 }
 
 .cb-patience-track {
-  height: 7px;
+  height: 8px;
   background: #e5d8c3;
   border-radius: 99px;
   overflow: hidden;
   border: 1px solid rgba(53, 31, 20, 0.25);
 }
 
-.cb-patience-fill {
-  height: 100%;
-  background: #2bb673;
-  transition: width 0.2s linear;
-}
+.cb-patience-fill { height: 100%; background: #2bb673; transition: width 0.2s linear; }
 
 .cust-sprite-wrap {
-  height: 235px;
+  height: 245px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  position: relative;
 }
 
 .cust-sprite {
-  height: 230px;
+  height: 240px;
   object-fit: contain;
   filter: drop-shadow(0 6px 10px rgba(32, 16, 8, 0.35));
   animation: custIdle 2.2s ease-in-out infinite;
   transform-origin: bottom center;
 }
 
-.customer-card:hover .cust-sprite {
-  transform: scale(1.04);
-}
+.customer-card:hover .cust-sprite { transform: scale(1.04); }
 
-@keyframes custIdle {
-  0%, 100% { transform: translateY(2px); }
-  50% { transform: translateY(-3px); }
-}
-
-@keyframes tinyShake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-2px); }
-  75% { transform: translateX(2px); }
-}
+@keyframes custIdle { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
+@keyframes tinyShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
 
 /* Front Counter Strip */
 .hall-counter-strip {
@@ -1694,33 +1360,20 @@ button:disabled {
   pointer-events: none;
 }
 
-.dirty-bowls-zone {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  pointer-events: auto;
-}
+.dirty-bowls-zone { display: flex; gap: 12px; align-items: center; pointer-events: auto; }
 
 .dirty-bowl-btn {
-  background: rgba(255, 248, 236, 0.94);
+  background: rgba(255, 248, 236, 0.96);
   border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  padding: 6px 12px;
+  border-radius: 13px;
+  padding: 8px 14px;
   box-shadow: 0 3px 0 var(--ink);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 900;
   color: var(--ink);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  animation: popIn 0.25s ease;
 }
 
-.dirty-bowl-btn:hover { background: #fff0c8; }
-
-.hall-helper-tools {
-  pointer-events: auto;
-}
+.hall-helper-tools { pointer-events: auto; }
 
 .radish-btn {
   display: flex;
@@ -1729,27 +1382,27 @@ button:disabled {
   background: linear-gradient(180deg, #fffdf8 0%, #fcebd0 100%);
   border: 2.5px solid var(--ink);
   border-radius: 14px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   box-shadow: 0 4px 0 var(--ink);
   text-align: left;
   color: var(--ink);
 }
 
-.radish-btn:hover:not(:disabled) { background: #fff2cf; }
-.rad-ico { font-size: 26px; }
-.rad-info b { display: block; font-size: 14px; font-weight: 900; }
-.rad-info small { font-size: 11px; color: var(--ink-soft); font-weight: 700; }
+.rad-ico { font-size: 28px; }
+.rad-info b { display: block; font-size: 15px; font-weight: 900; }
+.rad-info small { font-size: 12px; color: var(--jade-dark); font-weight: 900; }
 
 /* ==================== EDGE SCENE SWITCH BUTTONS ==================== */
 .edge-switch {
   position: absolute;
   top: 215px;
   z-index: 25;
-  width: 96px;
-  padding: 14px 8px;
+  width: 92px;
+  padding: 16px 8px;
   background: linear-gradient(180deg, #f47a49 0%, var(--terracotta) 100%);
   color: #fff;
   border: 3px solid var(--ink);
+  border-radius: 18px;
   box-shadow: 0 5px 0 var(--ink), 0 8px 18px rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
@@ -1758,32 +1411,22 @@ button:disabled {
   font-weight: 900;
 }
 
-.edge-switch.right {
-  right: 10px;
-  border-radius: 16px;
-}
-
-.edge-switch.left {
-  left: 10px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #3c9b7f 0%, var(--jade) 100%);
-}
-
-.edge-switch .sw-arrow { font-size: 22px; line-height: 1; }
-.edge-switch .sw-label { font-size: 13px; text-align: center; line-height: 1.2; }
-.edge-switch .sw-key { font-size: 11px; opacity: 0.85; }
+.edge-switch.right { right: 12px; }
+.edge-switch.left { left: 12px; background: linear-gradient(180deg, #3c9b7f 0%, var(--jade) 100%); }
+.edge-switch .sw-arrow { font-size: 26px; line-height: 1; }
+.edge-switch .sw-label { font-size: 16px; }
 
 .edge-badge {
   position: absolute;
   top: -10px;
   right: -8px;
-  min-width: 26px;
-  height: 26px;
+  min-width: 28px;
+  height: 28px;
   border-radius: 999px;
   background: #ffe04d;
   color: var(--ink);
   border: 2.5px solid var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   display: grid;
   place-items: center;
@@ -1791,7 +1434,7 @@ button:disabled {
   animation: pulseSoft 0.8s infinite;
 }
 
-/* ==================== BOTTOM TRAY DOCK (阿琪的打包托盘) ==================== */
+/* ==================== BOTTOM TRAY DOCK ==================== */
 #tray-dock {
   position: absolute;
   left: 0;
@@ -1801,9 +1444,9 @@ button:disabled {
   background: linear-gradient(180deg, #4b2d1d 0%, #2f1b11 100%);
   border-top: 3.5px solid #22120a;
   display: grid;
-  grid-template-columns: 230px 1fr 205px;
+  grid-template-columns: 160px 1fr 190px;
   align-items: center;
-  padding: 0 16px;
+  padding: 0 18px;
   gap: 14px;
   z-index: 32;
 }
@@ -1816,7 +1459,7 @@ button:disabled {
 }
 
 #aqi-dock-img {
-  height: 136px;
+  height: 140px;
   object-fit: contain;
   margin-bottom: -6px;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
@@ -1824,73 +1467,50 @@ button:disabled {
   transition: transform 0.2s ease;
 }
 
-#aqi-dock-img.cheer {
-  transform: scale(1.08) translateY(-4px);
-}
+#aqi-dock-img.cheer { transform: scale(1.08) translateY(-5px); }
 
 .aqi-bubble {
   position: absolute;
-  left: 96px;
-  bottom: 14px;
-  width: 132px;
+  left: 98px;
+  bottom: 66px;
   background: #fff9ec;
-  border: 2px solid var(--ink);
-  border-radius: 11px;
-  padding: 6px 8px;
-  font-size: 11.5px;
-  font-weight: 800;
-  line-height: 1.25;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 900;
   color: var(--ink);
+  white-space: nowrap;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
-}
-
-.tray-center {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.tray-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #ffe8c2;
-  font-size: 12.5px;
-  font-weight: 800;
-}
-
-.tray-header small {
-  color: #cfb497;
-  font-weight: 600;
+  z-index: 40;
+  animation: popIn 0.16s ease;
 }
 
 .tray-slots {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  height: 76px;
+  gap: 12px;
+  height: 84px;
 }
 
 .tray-slot {
-  background: rgba(255, 248, 236, 0.09);
-  border: 2px dashed rgba(255, 224, 178, 0.3);
-  border-radius: 12px;
+  background: rgba(255, 248, 236, 0.08);
+  border: 2px dashed rgba(255, 224, 178, 0.28);
+  border-radius: 13px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: relative;
-  padding: 5px 8px;
-  color: #bfa589;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 6px 10px;
+  color: rgba(255, 232, 198, 0.38);
+  font-size: 20px;
+  font-weight: 900;
 }
 
 .tray-slot.locked-slot {
   background: rgba(0, 0, 0, 0.25);
   border-style: dotted;
-  color: #846d58;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .tray-slot.filled {
@@ -1909,76 +1529,91 @@ button:disabled {
   transform: translateY(-2px);
 }
 
-.tray-slot.leaky {
-  border-color: var(--danger);
-  background: #fff0ec;
-}
+.tray-slot.leaky { border-color: var(--danger); background: #fff0ec; }
 
 .ts-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 900;
 }
 
 .ts-del {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: rgba(53, 31, 20, 0.12);
+  background: rgba(53, 31, 20, 0.14);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   display: grid;
   place-items: center;
 }
 
 .ts-del:hover { background: var(--danger); color: #fff; }
-
-.ts-icons {
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ts-bar {
-  height: 5px;
-  background: #dfcfb5;
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.ts-bar-fill {
-  height: 100%;
-  background: #2bb673;
-}
+.ts-icons { font-size: 18px; letter-spacing: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-bar { height: 6px; background: #dfcfb5; border-radius: 99px; overflow: hidden; }
+.ts-bar-fill { height: 100%; background: #2bb673; }
 
 .dock-switch-btn {
   width: 100%;
-  height: 76px;
+  height: 80px;
   background: linear-gradient(180deg, #ffce54 0%, #f09d1e 100%);
   border: 2.5px solid var(--ink);
-  border-radius: 14px;
+  border-radius: 15px;
   box-shadow: 0 4px 0 #1b0e07;
   color: var(--ink);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+/* ==================== INTERACTIVE TUTORIAL POINTER ==================== */
+.tut-pointer {
+  position: absolute;
+  z-index: 55;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 3px;
+  transform: translate(-50%, 0);
+  transition: left 0.25s ease, top 0.25s ease;
 }
 
-.dock-switch-btn span { font-size: 16px; font-weight: 900; }
-.dock-switch-btn small { font-size: 11px; font-weight: 800; opacity: 0.78; }
+.tut-pill {
+  background: #ffe14d;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 var(--ink);
+  white-space: nowrap;
+}
 
-/* ==================== MODALS ==================== */
+.tut-hand {
+  font-size: 40px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+  animation: tutBounce 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes tutBounce {
+  from { transform: translateY(0px) scale(1); }
+  to { transform: translateY(10px) scale(1.1); }
+}
+
+.tut-glow {
+  box-shadow: 0 0 0 4px #ffe14d, 0 0 22px rgba(255, 225, 77, 0.95) !important;
+  animation: pulseSoft 0.7s infinite !important;
+}
+
+/* ==================== COMPACT VISUAL MODALS ==================== */
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(20, 10, 5, 0.76);
+  background: rgba(20, 10, 5, 0.74);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   display: flex;
@@ -1991,545 +1626,212 @@ button:disabled {
   background: linear-gradient(180deg, #fffdf8 0%, #f8ebd4 100%);
   border: 3.5px solid var(--ink);
   border-radius: 22px;
-  padding: 24px 28px;
+  padding: 22px 26px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-  max-width: 920px;
-  width: 90%;
+  max-width: 780px;
+  width: 88%;
   max-height: 92%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-ribbon {
   display: inline-block;
-  background: var(--jade);
+  background: var(--terracotta);
   color: #fff;
   font-weight: 900;
-  font-size: 14px;
+  font-size: 15px;
   padding: 5px 14px;
   border-radius: 999px;
   border: 2px solid var(--ink);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
-.modal-ribbon.warm { background: var(--terracotta); }
+.modal-footer-center { display: flex; justify-content: center; margin-top: 16px; }
 
-.modal-footer-center {
-  display: flex;
-  justify-content: center;
-  margin-top: 18px;
-}
+/* Visual Crisis Card */
+.crisis-card { max-width: 720px; border-color: var(--danger); }
+.crisis-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.crisis-tag { background: var(--danger); color: #fff; font-size: 14px; font-weight: 900; padding: 4px 10px; border-radius: 8px; }
+.crisis-header h2 { flex: 1; font-size: 24px; font-weight: 900; }
+.crisis-timer-pill { background: #ffe27a; border: 2px solid var(--ink); padding: 4px 12px; border-radius: 999px; font-size: 16px; font-weight: 900; }
 
-/* Intro Modal */
-.intro-card { max-width: 820px; }
-.intro-cast {
-  display: grid;
-  grid-template-columns: 150px 1fr 150px;
-  gap: 16px;
-  align-items: end;
-}
+.crisis-stage { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 10px; align-items: center; margin-bottom: 16px; }
+.crisis-actor { display: flex; align-items: center; gap: 10px; background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 10px; }
+.crisis-actor img { width: 90px; height: 98px; object-fit: contain; }
+.crisis-speech { font-size: 18px; font-weight: 900; color: var(--ink); }
+.crisis-speech.anger { color: #b51a10; }
+.crisis-vs { font-size: 24px; font-weight: 900; color: var(--terracotta); text-align: center; }
 
-.cast-figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.cast-figure img {
-  height: 175px;
-  object-fit: contain;
-}
-
-.cast-figure span {
-  background: var(--ink);
-  color: #fff8e7;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 2px 10px;
-  border-radius: 999px;
-}
-
-.intro-dialogue-box {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-self: center;
-}
-
-.intro-line {
+.crisis-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choice-btn {
   background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 10px 14px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.intro-line b { color: var(--terracotta-dark); }
-.intro-line.aqi { background: #eefaf4; border-color: var(--jade); }
-.intro-line.aqi b { color: var(--jade-dark); }
-
-/* Crisis Choice Modal */
-.crisis-card { max-width: 840px; border-color: var(--danger); }
-.crisis-header {
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 0 var(--ink);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.crisis-tag {
-  background: var(--danger);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 900;
-  padding: 4px 10px;
-  border-radius: 8px;
-}
-
-.crisis-header h2 {
-  flex: 1;
-  font-size: 21px;
-  font-weight: 900;
-  color: var(--ink);
-}
-
-.crisis-timer-pill {
-  background: #ffe27a;
-  border: 2px solid var(--ink);
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 900;
-}
-
-.crisis-stage {
-  display: grid;
-  grid-template-columns: 1fr 48px 1fr;
-  gap: 10px;
-  align-items: center;
-  margin-bottom: 14px;
-}
-
-.crisis-actor {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 10px;
-}
-
-.crisis-actor img {
-  width: 96px;
-  height: 106px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.crisis-speech {
-  font-size: 13.5px;
-  font-weight: 800;
-  line-height: 1.45;
-  color: var(--ink);
-}
-
-.crisis-speech.anger { color: #9c1a10; }
-
-.crisis-vs {
-  font-size: 24px;
-  font-weight: 900;
-  color: var(--terracotta);
+  gap: 6px;
   text-align: center;
 }
+.choice-btn:hover { background: #fff5dd; transform: translateY(-2px); }
+.choice-btn .cb-big-ico { font-size: 36px; line-height: 1; }
+.choice-btn b { font-size: 19px; color: var(--ink); }
+.choice-btn .choice-effect { font-size: 14px; font-weight: 900; color: var(--jade-dark); }
 
-.crisis-aqi-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-  font-size: 14px;
-  font-weight: 900;
-  color: var(--ink-soft);
-}
+/* Finale Card */
+.finale-card { max-width: 680px; text-align: center; }
+.finale-body { display: grid; grid-template-columns: 130px 1fr 130px; gap: 14px; align-items: center; }
+.finale-char, .finale-dish { width: 125px; height: 140px; object-fit: contain; }
+.finale-story { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 16px; }
+.finale-story h3 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+.finale-story p { font-size: 15px; font-weight: 700; color: var(--ink-soft); }
 
-.crisis-aqi-bar img {
-  width: 44px;
-  height: 44px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: #fde5c2;
-}
+/* Compact Result Card */
+.result-card { max-width: 680px; }
+.result-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.result-sub { font-size: 13px; font-weight: 900; color: var(--jade-dark); }
+.result-top h2 { font-size: 28px; font-weight: 900; }
+.result-stars { font-size: 44px; color: var(--gold); text-shadow: 0 3px 0 var(--ink); letter-spacing: 4px; }
 
-.crisis-choices {
+.result-kpi-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
-.choice-btn {
+.kpi-box {
   background: #fff;
   border: 2.5px solid var(--ink);
   border-radius: 14px;
-  padding: 12px 16px;
-  box-shadow: 0 4px 0 var(--ink);
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  padding: 10px;
+  text-align: center;
 }
+.kpi-box span { display: block; font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-bottom: 3px; }
+.kpi-box b { font-size: 22px; font-weight: 900; color: var(--ink); }
 
-.choice-btn:hover { background: #fff5dd; transform: translateY(-2px); }
-.choice-btn b { font-size: 15px; color: var(--ink); }
-.choice-btn span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.35; }
-.choice-btn .choice-effect {
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--jade-dark);
-}
-
-/* Finale Modal */
-.finale-card { max-width: 820px; }
-.finale-body {
-  display: grid;
-  grid-template-columns: 150px 1fr 150px;
-  gap: 16px;
-  align-items: center;
-}
-
-.finale-char, .finale-dish {
-  width: 145px;
-  height: 165px;
-  object-fit: contain;
-}
-
-.finale-story {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.55;
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 14px 16px;
-}
-
-.finale-aqi-line {
-  color: var(--jade-dark);
-  font-weight: 800;
-}
-
-/* Settlement Result Modal */
-.result-card { max-width: 820px; }
-.result-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px dashed rgba(53, 31, 20, 0.25);
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-}
-
-.result-sub { font-size: 13px; font-weight: 800; color: var(--jade-dark); }
-.result-top h2 { font-size: 28px; font-weight: 900; color: var(--ink); }
-.result-stars {
-  font-size: 42px;
-  color: var(--gold);
-  text-shadow: 0 3px 0 var(--ink);
-  letter-spacing: 4px;
-}
-
-.result-grid {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 18px;
-}
-
-.result-stats-col {
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.stat-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-
-.stat-row b { color: var(--ink); font-weight: 900; }
-.stat-row.total {
-  border-top: 2px dashed #e2d1b7;
-  padding-top: 8px;
-  font-size: 15px;
-  color: var(--ink);
-}
-.stat-row.total b { color: var(--terracotta-dark); font-size: 18px; }
-
-.result-reviews-col {
-  background: #fffaf0;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 12px 14px;
-}
-
-.reviews-title {
-  font-size: 14px;
-  font-weight: 900;
-  margin-bottom: 8px;
-}
-
-.reviews-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
+.reviews-list.compact { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .review-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: #fff;
-  border: 1.5px solid rgba(53, 31, 20, 0.22);
-  border-radius: 10px;
-  padding: 7px 10px;
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-
-.review-item img {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: top;
-  border: 1.5px solid var(--ink);
-  background: #fae8ca;
-  flex-shrink: 0;
-}
-
-.result-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-/* Upgrade Shop Modal */
-.shop-card { max-width: 860px; }
-.shop-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.shop-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.shop-aqi {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: top;
-  border: 2.5px solid var(--ink);
-  background: #fce7c6;
-}
-
-.shop-header h2 { font-size: 22px; font-weight: 900; }
-.shop-header p { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
-
-.shop-wallet {
-  background: #fff3d1;
-  border: 2.5px solid var(--ink);
+  border: 2px solid rgba(53, 31, 20, 0.25);
   border-radius: 12px;
-  padding: 8px 16px;
-  font-size: 15px;
+  padding: 8px 10px;
+  font-size: 14px;
   font-weight: 800;
 }
+.review-item img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid var(--ink); background: #fae8ca; flex-shrink: 0; }
 
-.shop-wallet b { color: var(--terracotta-dark); font-size: 20px; }
+.result-actions { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
 
-.shop-grid {
+/* Shop Card */
+.shop-card { max-width: 780px; }
+.shop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.shop-title-wrap { display: flex; align-items: center; gap: 10px; }
+.shop-aqi { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; border: 2.5px solid var(--ink); background: #fce7c6; }
+.shop-wallet { background: #fff3d1; border: 2.5px solid var(--ink); border-radius: 12px; padding: 7px 14px; font-size: 18px; font-weight: 900; color: var(--terracotta-dark); }
+
+.shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.shop-item { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.si-head { display: flex; justify-content: space-between; align-items: center; }
+.si-title { font-size: 16px; font-weight: 900; }
+.si-lv { font-size: 12px; font-weight: 900; background: #e9f6f0; color: var(--jade-dark); padding: 2px 7px; border-radius: 99px; }
+.si-desc { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.si-buy-btn { width: 100%; padding: 8px; border-radius: 10px; background: var(--gold); border: 2px solid var(--ink); font-size: 15px; font-weight: 900; color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.si-buy-btn.maxed { background: #dff3ea; color: var(--jade-dark); box-shadow: none; }
+
+/* 4-Icon Visual Guide Modal */
+.guide-card { max-width: 760px; }
+.guide-header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
+.guide-dish { width: 72px; height: 64px; object-fit: contain; }
+.guide-header h2 { font-size: 24px; font-weight: 900; }
+
+.guide-visual-flow {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
+  align-items: center;
+  gap: 6px;
 }
 
-.shop-item {
+.gv-step {
   background: #fff;
   border: 2.5px solid var(--ink);
   border-radius: 14px;
-  padding: 12px;
+  padding: 14px 8px;
+  text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.si-head {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 5px;
 }
-
-.si-title { font-size: 15px; font-weight: 900; }
-.si-lv {
-  font-size: 11px;
-  font-weight: 900;
-  background: #e9f6f0;
-  color: var(--jade-dark);
-  padding: 2px 7px;
-  border-radius: 99px;
-}
-
-.si-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.35; }
-
-.si-buy-btn {
-  width: 100%;
-  padding: 8px;
-  border-radius: 10px;
-  background: var(--gold);
-  border: 2px solid var(--ink);
-  font-size: 14px;
-  font-weight: 900;
-  color: var(--ink);
-  box-shadow: 0 3px 0 var(--ink);
-}
-
-.si-buy-btn.maxed {
-  background: #dff3ea;
-  color: var(--jade-dark);
-  box-shadow: none;
-}
-
-/* Guide Modal */
-.guide-card { max-width: 800px; }
-.guide-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 14px;
-}
-
-.guide-dish {
-  width: 92px;
-  height: 82px;
-  object-fit: contain;
-}
-
-.guide-header h2 { font-size: 22px; font-weight: 900; }
-.guide-header p { font-size: 13.5px; color: var(--ink-soft); margin-top: 3px; }
-
-.guide-steps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.g-step {
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  padding: 11px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.g-step b { font-size: 15px; color: var(--terracotta-dark); }
-.g-step span { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
+.gv-ico { font-size: 34px; line-height: 1; }
+.gv-step b { font-size: 15px; color: var(--terracotta-dark); }
+.gv-step span { font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.gv-arrow { font-size: 22px; font-weight: 900; color: var(--terracotta); text-align: center; }
 
 /* Pause Modal */
-.pause-card {
-  max-width: 420px;
-  text-align: center;
-}
-
-.pause-card h2 { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
-.pause-card p { font-size: 14px; color: var(--ink-soft); margin-bottom: 18px; }
+.pause-card { max-width: 360px; text-align: center; }
+.pause-card h2 { font-size: 26px; font-weight: 900; margin-bottom: 16px; }
 .pause-actions { display: flex; flex-direction: column; gap: 10px; }
 
+/* Bigger touch targets on phone & iPad */
+#stage.is-touch .ts-del { width: 28px; height: 28px; font-size: 16px; }
+#stage.is-touch .ticket-list { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+
 /* ==================== FLOATING FX LAYER ==================== */
-.fx-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 80;
-  overflow: hidden;
-}
+.fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 80; overflow: hidden; }
 
 .float-text {
   position: absolute;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 900;
   color: #ffe36e;
   text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink);
-  animation: floatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: floatUp 1.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   white-space: nowrap;
 }
-
 .float-text.good { color: #7dffb8; }
 .float-text.bad { color: #ff7e75; }
-.float-text.combo { font-size: 24px; color: #ffcf4d; }
+.float-text.combo { font-size: 26px; color: #ffcf4d; }
 
 .toast-banner {
   position: absolute;
-  top: 72px;
+  top: 66px;
   left: 50%;
   transform: translateX(-50%);
   background: rgba(53, 31, 20, 0.92);
   color: #ffe8b8;
   border: 2px solid #ffd46b;
   border-radius: 999px;
-  padding: 7px 18px;
-  font-size: 14px;
+  padding: 6px 18px;
+  font-size: 15px;
   font-weight: 900;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  animation: toastFade 2.1s ease forwards;
+  animation: toastFade 1.8s ease forwards;
   white-space: nowrap;
 }
 
 @keyframes floatUp {
   0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
-  18% { opacity: 1; transform: translate(-50%, -12px) scale(1.08); }
+  18% { opacity: 1; transform: translate(-50%, -12px) scale(1.1); }
   100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
 }
 
 @keyframes toastFade {
   0% { opacity: 0; transform: translate(-50%, -10px); }
-  12% { opacity: 1; transform: translate(-50%, 0); }
-  80% { opacity: 1; transform: translate(-50%, 0); }
+  14% { opacity: 1; transform: translate(-50%, 0); }
+  82% { opacity: 1; transform: translate(-50%, 0); }
   100% { opacity: 0; transform: translate(-50%, -8px); }
 }
 
-@keyframes popIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes pulseSoft {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
+@keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes pulseSoft { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
 </style>
 </head>
@@ -2542,103 +1844,73 @@ button:disabled {
         <div class="title-vignette"></div>
         <div class="rain-layer title-rain" aria-hidden="true"></div>
 
-        <!-- Top-right save pill -->
+        <!-- Top-right compact save pill -->
         <div class="title-save-pill">
           <img src="" data-asset="assets/img/hero_aqi.png" alt="阿琪" class="save-aqi-avatar" />
-          <div class="save-stats">
-            <div class="save-name">前厅战神 · 阿琪</div>
-            <div class="save-numbers">
-              <span class="coin-tag">¥ <b id="title-coins">60</b></span>
-              <span class="star-tag">★ <b id="title-stars">0</b>/9</span>
-            </div>
+          <div class="save-numbers">
+            <span class="coin-tag">¥<b id="title-coins">60</b></span>
+            <span class="star-tag">★<b id="title-stars">0</b>/9</span>
           </div>
-          <button id="btn-rotate-toggle" class="icon-pill-btn hidden" title="切换横竖屏适配">📱</button>
-          <button id="btn-title-bgm" class="icon-pill-btn" title="开关动感音乐">🎵</button>
-          <button id="btn-title-mute" class="icon-pill-btn" title="开关音效">🔊</button>
+          <button id="btn-rotate-toggle" class="icon-pill-btn hidden" title="旋转适配">📱</button>
+          <button id="btn-title-bgm" class="icon-pill-btn" title="音乐">🎵</button>
+          <button id="btn-title-mute" class="icon-pill-btn" title="音效">🔊</button>
         </div>
 
-        <!-- WeChat Mobile Helper Banner (auto-shown only in WeChat WebView) -->
-        <div id="wechat-tip" class="wechat-tip hidden">
-          <span>📱 微信手机游玩提示：把手机横过来满屏更爽！若无声或点不动，请点右上角 <b>···</b> 选择「用浏览器打开」</span>
-          <button id="btn-close-wx-tip" class="wx-close">知道了</button>
-        </div>
-
-        <!-- Fallback for iOS WeChat QuickLook when JS is restricted -->
+        <!-- Fallback for JS-disabled QuickLook -->
         <noscript>
           <div class="noscript-tip">
-            🍜 《老友，别催了！》需要启用网页脚本才能游玩<br />
-            请点击右上角 <b>···</b> → 选择 <b>「用其他应用打开 / Safari / 浏览器打开」</b> 即可开玩！
+            🍜 请点右上角 <b>···</b> → <b>用浏览器打开</b> 开玩！
           </div>
         </noscript>
 
-        <!-- Top-left Logo -->
+        <!-- Top-left Logo (Clean & Punchy) -->
         <div class="title-brand">
-          <div class="shop-plaque">广西南宁 · 建政路老火记</div>
+          <div class="shop-plaque">南宁 · 老火记</div>
           <h1 class="game-logo">老友，别催了！</h1>
-          <p class="game-subtitle">阿琪的广西老友粉前厅大作战 · 横屏手速打包经营</p>
         </div>
 
-        <!-- Bottom-left Level Selector & Start CTA -->
+        <!-- Bottom-left Level Selector & Instant Start -->
         <div class="title-panel">
           <div class="level-cards" id="level-selector"></div>
           <div class="title-actions">
-            <button id="btn-start-game" class="btn-primary btn-huge">▶ 开始午高峰！</button>
+            <button id="btn-start-game" class="btn-primary btn-huge">▶ 立即开工</button>
             <button id="btn-open-shop" class="btn-secondary">🛠️ 升级铺子</button>
-            <button id="btn-open-guide" class="btn-secondary">📖 打包秘籍</button>
+            <button id="btn-open-guide" class="btn-secondary">📖 图解</button>
           </div>
         </div>
       </section>
 
       <!-- ===================== 1. MAIN GAMEPLAY SCREEN ===================== -->
       <section id="screen-game" class="screen">
-        <!-- TOP HUD -->
+        <!-- TOP HUD (Icon-driven, zero clutter) -->
         <header id="hud-top">
           <div class="hud-left">
-            <div class="hud-level-badge">
-              <span id="hud-level-name">建政路老店 · 暴雨午高峰</span>
-            </div>
-            <div class="hud-clock-box">
-              <span class="clock-icon">🕒</span>
-              <span id="hud-clock">11:50</span>
-            </div>
-            <div id="hud-wave-pill" class="wave-pill">Wave 1 · 预热</div>
+            <div class="hud-clock-box">🕒 <span id="hud-clock">11:50</span></div>
+            <div id="hud-wave-pill" class="wave-pill">Wave 1</div>
           </div>
 
           <div class="hud-center">
-            <div class="hud-metric">
-              <span class="m-label">已完成</span>
-              <span class="m-val"><b id="hud-orders">0</b>/<span id="hud-target">12</span>单</span>
-            </div>
-            <div class="hud-metric money">
-              <span class="m-label">营业额</span>
-              <span class="m-val">¥<b id="hud-money">0</b></span>
-            </div>
-            <div class="hud-metric rating">
-              <span class="m-label">好评率</span>
-              <span class="m-val"><b id="hud-rating">100</b>%</span>
-            </div>
-            <div id="hud-combo" class="combo-badge hidden">🔥 连击 x2</div>
+            <div class="hud-metric">🍜 <b id="hud-orders">0</b>/<span id="hud-target">12</span></div>
+            <div class="hud-metric money">💰 ¥<b id="hud-money">0</b></div>
+            <div class="hud-metric rating">⭐ <b id="hud-rating">100</b>%</div>
+            <div id="hud-combo" class="combo-badge hidden">🔥 x2</div>
           </div>
 
           <div class="hud-right">
-            <button id="hud-kitchen-alert" class="scene-alert-pill hidden" title="回打包台">
-              🔥 窗口积压 <b id="hud-kitchen-count">0</b>
-            </button>
-            <button id="hud-hall-alert" class="scene-alert-pill hall hidden" title="去前厅">
-              🛵 前厅催单 <b id="hud-hall-count">0</b>
-            </button>
-            <button id="btn-game-bgm" class="hud-icon-btn" title="开关动感音乐">🎵</button>
-            <button id="btn-game-mute" class="hud-icon-btn" title="开关音效">🔊</button>
+            <button id="hud-kitchen-alert" class="scene-alert-pill hidden">🔥 窗口 <b id="hud-kitchen-count">0</b></button>
+            <button id="hud-hall-alert" class="scene-alert-pill hall hidden">🛵 前厅 <b id="hud-hall-count">0</b></button>
+            <button id="btn-game-bgm" class="hud-icon-btn" title="音乐">🎵</button>
+            <button id="btn-game-mute" class="hud-icon-btn" title="音效">🔊</button>
             <button id="btn-pause" class="hud-icon-btn" title="暂停">⏸</button>
           </div>
         </header>
 
-        <!-- URGENT GLOBAL BANNER (e.g. #38 Wrong Bag Chase!) -->
+        <!-- URGENT GLOBAL BANNER (Short visual alert for #38 Rider Chase) -->
         <div id="global-urgent-banner" class="urgent-banner hidden">
           <span class="urgent-pulse">🚨</span>
-          <span id="urgent-banner-text">二姨尖叫：实习骑手把 #38 特辣单拎错跑了！快切前厅点门口拦人！</span>
+          <span id="urgent-banner-text">骑手拎错 #38！快去前厅拦人！</span>
           <span id="urgent-banner-timer" class="urgent-timer">7.0s</span>
-          <button id="btn-urgent-jump" class="urgent-jump-btn">立刻冲去前厅 →</button>
+          <button id="btn-urgent-jump" class="urgent-jump-btn">拦人 ➔</button>
         </div>
 
         <!-- DUAL-SCENE SLIDER VIEWPORT -->
@@ -2648,11 +1920,11 @@ button:disabled {
             <div id="scene-kitchen" class="game-scene">
               <div class="kitchen-bg"></div>
 
-              <!-- Left Wall: Hanging Order Ticket Rail (出餐小票夹) -->
+              <!-- Left Wall: Pure Visual Icon Ticket Rail -->
               <aside id="ticket-rail" class="ticket-rail">
                 <div class="rail-header">
-                  <span>🧾 外卖/自提小票夹</span>
-                  <span id="ticket-count-badge" class="rail-badge">0单</span>
+                  <span>🧾 订单</span>
+                  <span id="ticket-count-badge" class="rail-badge">0</span>
                 </div>
                 <div id="ticket-list" class="ticket-list"></div>
               </aside>
@@ -2665,22 +1937,22 @@ button:disabled {
                   <span class="steam s3"></span>
                 </div>
                 <img id="huo-sprite" src="" data-asset="assets/img/char_uncle_huo.png" alt="火叔" />
-                <div id="huo-speech" class="huo-speech hidden">窗口堆满啦阿琪！</div>
-                <div class="huo-anger-bar" title="火叔怒气值：窗口堆满4碗会飙升">
+                <div id="huo-speech" class="huo-speech hidden">快收碗！</div>
+                <div class="huo-anger-bar">
                   <span class="anger-icon">💢</span>
                   <div class="anger-track"><div id="huo-anger-fill" class="anger-fill"></div></div>
                 </div>
               </div>
 
-              <!-- Right Wall: Quick Shout to Uncle Huo (喊火叔优先炒粉) -->
+              <!-- Right Wall: Compact Quick Shout Buttons -->
               <aside class="wok-shout-panel">
-                <div class="shout-title">📢 喊火叔先炒</div>
-                <button class="shout-btn" data-noodle="bian">🍜 扁粉</button>
-                <button class="shout-btn" data-noodle="yuan">🍥 圆粉</button>
-                <button class="shout-btn" data-noodle="yimian">🍝 伊面</button>
+                <div class="shout-row">
+                  <button class="shout-btn" data-noodle="bian">扁粉</button>
+                  <button class="shout-btn" data-noodle="yuan">圆粉</button>
+                  <button class="shout-btn" data-noodle="yimian">伊面</button>
+                </div>
                 <div class="wok-cooking-indicator">
-                  <span>锅里正炒：</span>
-                  <b id="wok-current-label">扁粉</b>
+                  <span>🔥 <b id="wok-current-label">扁粉</b></span>
                   <div class="wok-prog-track"><div id="wok-prog-fill"></div></div>
                 </div>
               </aside>
@@ -2693,126 +1965,111 @@ button:disabled {
                 <div class="pass-slot" data-slot="3"></div>
               </div>
 
-              <!-- Foreground Stainless Packing Countertop -->
+              <!-- Foreground Stainless Packing Countertop (Zero prose, huge tactile icons!) -->
               <div id="packing-bench">
                 <!-- Col 1: Containers -->
                 <div class="bench-col bench-containers">
-                  <div class="bench-label">① 选打包盒</div>
                   <button id="btn-box-normal" class="pack-card-btn">
                     <span class="p-ico">🥡</span>
-                    <span class="p-title">普通单层碗</span>
-                    <span class="p-sub">装得快 · 久放易坨</span>
+                    <span class="p-title">普通</span>
                   </button>
                   <button id="btn-box-split" class="pack-card-btn split">
                     <span class="p-ico">🍱</span>
-                    <span class="p-title">汤粉分离盒</span>
-                    <span class="p-sub">绝不泡坨 · 满足分离</span>
+                    <span class="p-title">分离</span>
                   </button>
                 </div>
 
-                <!-- Col 2: Active Bowl Workbench + Hold-to-Seal -->
+                <!-- Col 2: Visual Bowl Workbench + Hold-to-Seal -->
                 <div class="bench-col bench-workbench">
-                  <div class="bench-label">② 打包台组装 &amp; 封盖</div>
                   <div id="wb-surface" class="wb-surface">
-                    <div id="wb-empty-hint" class="wb-empty-hint">
-                      先点上方出餐口的热粉碗 👆
-                    </div>
+                    <div id="wb-empty-hint" class="wb-empty-hint">👆 点上方热粉</div>
                     <div id="wb-active-bowl" class="wb-active-bowl hidden">
                       <div class="wb-bowl-art">
                         <img src="" data-asset="assets/img/dish_laoyoufen.png" alt="老友粉" class="wb-dish-img" />
-                        <span id="wb-noodle-pill" class="wb-pill noodle">扁粉</span>
-                        <span id="wb-box-pill" class="wb-pill box">未选盒</span>
+                        <span id="wb-noodle-pill" class="wb-pill noodle">扁</span>
+                        <span id="wb-box-pill" class="wb-pill box">🥡</span>
                       </div>
                       <div class="wb-details">
-                        <div class="wb-mush-row">
-                          <span>粉质新鲜度</span>
-                          <div class="wb-mush-track"><div id="wb-mush-fill"></div></div>
-                        </div>
-                        <div id="wb-toppings-chips" class="wb-chips"></div>
+                        <div class="wb-mush-track"><div id="wb-mush-fill"></div></div>
+                        <div id="wb-toppings-chips" class="wb-icon-tray"></div>
                       </div>
                     </div>
 
                     <!-- Soup Spill Hazard Overlay -->
                     <div id="spill-overlay" class="spill-overlay hidden">
-                      <div class="spill-blob"></div>
-                      <div class="spill-text">💥 热汤漏了一台面！操作减速！点我擦干净 (<span id="spill-hits">2</span>)</div>
+                      <div class="spill-text">💥 漏汤！点我擦 (<span id="spill-hits">2</span>)</div>
                     </div>
                   </div>
 
                   <div class="wb-action-row">
                     <button id="btn-seal" class="btn-seal" disabled>
                       <div id="seal-progress-fill" class="seal-progress-fill"></div>
-                      <span id="seal-btn-text" class="seal-btn-text">🔒 按住压紧封盖装袋</span>
+                      <span id="seal-btn-text" class="seal-btn-text">🔒 按住封盖</span>
                     </button>
-                    <button id="btn-wb-clear" class="btn-trash" title="倒掉重装">🗑️</button>
+                    <button id="btn-wb-clear" class="btn-trash" title="倒掉">🗑️</button>
                   </div>
                 </div>
 
-                <!-- Col 3: Authentic Toppings & Iced Soy Milk -->
+                <!-- Col 3: 5 Big Visual Ingredient Bins -->
                 <div class="bench-col bench-toppings">
-                  <div class="bench-label">③ 加配料 / 搭饮品</div>
                   <div class="toppings-grid">
                     <button id="btn-top-suansun" class="top-bin" data-top="suansun">
                       <span class="t-ico">🎋</span>
                       <span class="t-name">酸笋</span>
-                      <span class="t-stock"><b id="stock-suansun">6</b>份</span>
+                      <span class="t-stock"><b id="stock-suansun">6</b></span>
                     </button>
                     <button id="btn-top-cong" class="top-bin" data-top="cong">
                       <span class="t-ico">🌿</span>
                       <span class="t-name">葱花</span>
-                      <span class="t-stock">足量</span>
                     </button>
                     <button id="btn-top-chili" class="top-bin" data-top="chili">
                       <span class="t-ico">🌶️</span>
-                      <span class="t-name">小米辣</span>
-                      <span class="t-stock">足量</span>
+                      <span class="t-name">辣</span>
                     </button>
                     <button id="btn-top-egg" class="top-bin" data-top="egg">
                       <span class="t-ico">🍳</span>
-                      <span class="t-name">大炸蛋</span>
-                      <span class="t-stock"><b id="stock-egg">3</b>个</span>
+                      <span class="t-name">炸蛋</span>
+                      <span class="t-stock"><b id="stock-egg">3</b></span>
                     </button>
                     <button id="btn-top-soy" class="top-bin soy" data-top="soy">
                       <span class="t-ico">🥛</span>
-                      <span class="t-name">冰豆浆</span>
-                      <span class="t-stock">现接</span>
+                      <span class="t-name">豆浆</span>
                     </button>
                   </div>
                 </div>
 
-                <!-- Col 4: Refill & Mop Utility Tools -->
+                <!-- Col 4: Compact Utility Tools -->
                 <div class="bench-col bench-tools">
-                  <div class="bench-label">④ 应急补料</div>
                   <button id="btn-refill-suansun" class="tool-btn">
                     <span class="tl-ico">🏺</span>
-                    <span class="tl-txt">扛桶补酸笋</span>
+                    <span class="tl-txt">补酸笋</span>
                     <div id="refill-suansun-bar" class="tool-prog"></div>
                   </button>
                   <button id="btn-refill-egg" class="tool-btn">
                     <span class="tl-ico">🔥</span>
-                    <span class="tl-txt">现炸大酥蛋</span>
+                    <span class="tl-txt">炸酥蛋</span>
                     <div id="refill-egg-bar" class="tool-prog"></div>
                   </button>
                   <button id="btn-mop" class="tool-btn mop">
                     <span class="tl-ico">🧽</span>
-                    <span class="tl-txt">擦油渍抹布</span>
+                    <span class="tl-txt">擦油</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- ========== SCENE B: FRONT HALL & RAINY STREET (前厅取餐口) ========== -->
+            <!-- ========== SCENE B: FRONT HALL & RAINY STREET (前厅) ========== -->
             <div id="scene-hall" class="game-scene">
               <div class="hall-bg"></div>
               <div id="hall-rain" class="rain-layer hall-rain" aria-hidden="true"></div>
 
-              <!-- Wrong-Order Rider Chase Event (Doorway) -->
+              <!-- Wrong-Order Rider Chase Event -->
               <div id="chase-event-layer" class="chase-layer hidden">
                 <button id="btn-intercept-rider" class="chase-rider-btn">
-                  <img src="" data-asset="assets/img/char_rider.png" alt="拿错单的骑手" />
+                  <img src="" data-asset="assets/img/char_rider.png" alt="骑手" />
                   <div class="chase-callout">
-                    <div class="chase-tag">🚨 拿错 #38 特辣单啦！</div>
-                    <div class="chase-cta">点我拦住他换袋！(<b id="chase-sec">7.0</b>s)</div>
+                    <div class="chase-tag">🚨 拎错 #38！</div>
+                    <div class="chase-cta">点我拦住！(<b id="chase-sec">7.0</b>s)</div>
                   </div>
                 </button>
               </div>
@@ -2832,8 +2089,8 @@ button:disabled {
                   <button id="btn-radish" class="radish-btn">
                     <span class="rad-ico">🥕</span>
                     <div class="rad-info">
-                      <b>免费酸萝卜安抚碟</b>
-                      <small id="radish-cd-text">就绪 · 恢复最急客人 +35% 耐心</small>
+                      <b>酸萝卜安抚</b>
+                      <small id="radish-cd-text">耐心 +35%</small>
                     </div>
                   </button>
                 </div>
@@ -2844,15 +2101,13 @@ button:disabled {
           <!-- Edge Scene-Switch Floating Buttons -->
           <button id="btn-goto-hall" class="edge-switch right">
             <span class="sw-arrow">➔</span>
-            <span class="sw-label">去前厅送餐</span>
-            <span class="sw-key">[空格]</span>
+            <span class="sw-label">前厅</span>
             <span id="edge-hall-badge" class="edge-badge hidden">0</span>
           </button>
 
           <button id="btn-goto-kitchen" class="edge-switch left hidden">
             <span class="sw-arrow">⬅</span>
-            <span class="sw-label">回打包台</span>
-            <span class="sw-key">[空格]</span>
+            <span class="sw-label">打包台</span>
             <span id="edge-kitchen-badge" class="edge-badge hidden">0</span>
           </button>
         </div>
@@ -2861,165 +2116,132 @@ button:disabled {
         <footer id="tray-dock">
           <div class="aqi-dock-profile">
             <img id="aqi-dock-img" src="" data-asset="assets/img/hero_aqi.png" alt="阿琪" />
-            <div id="aqi-bubble" class="aqi-bubble">开工咯！来单就接！</div>
+            <div id="aqi-bubble" class="aqi-bubble hidden">完美！</div>
           </div>
 
           <div class="tray-center">
-            <div class="tray-header">
-              <span>🛍️ 阿琪的打包托盘 <small>（点袋子再点客人，或去前厅直接点对应客人自动递餐）</small></span>
-              <span id="tray-capacity-label">0 / 3 袋</span>
-            </div>
             <div id="tray-slots" class="tray-slots"></div>
           </div>
 
           <div class="dock-right">
             <button id="btn-switch-dock" class="dock-switch-btn">
-              <span id="dock-switch-text">去前厅送餐 ➔</span>
-              <small>快捷键：空格 / Tab</small>
+              <span id="dock-switch-text">前厅送餐 ➔</span>
             </button>
           </div>
         </footer>
+
+        <!-- INTERACTIVE FIRST-ORDER TUTORIAL POINTER (Zero-text hand guide!) -->
+        <div id="tut-pointer" class="tut-pointer hidden" aria-hidden="true">
+          <div class="tut-pill" id="tut-pill">点热粉</div>
+          <div class="tut-hand">👆</div>
+        </div>
       </section>
 
-      <!-- ===================== MODALS & OVERLAYS ===================== -->
-      <!-- Pre-shift Intro Banter Modal -->
-      <div id="modal-intro" class="modal-backdrop hidden">
-        <div class="modal-card intro-card">
-          <div class="modal-ribbon" id="intro-title">建政路老火记 · 11:50</div>
-          <div class="intro-cast">
-            <div class="cast-figure left">
-              <img src="" data-asset="assets/img/char_uncle_huo.png" alt="火叔" />
-              <span>火叔</span>
-            </div>
-            <div id="intro-dialogue-box" class="intro-dialogue-box"></div>
-            <div class="cast-figure right">
-              <img src="" data-asset="assets/img/hero_aqi.png" alt="阿琪" />
-              <span>阿琪（你）</span>
-            </div>
-          </div>
-          <div class="modal-footer-center">
-            <button id="btn-intro-go" class="btn-primary btn-large">🔥 开火！接第一波单！</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scripted Crisis Choice Modal (e.g., Blogger "No Bamboo Shoot No Chili" Crisis) -->
+      <!-- ===================== COMPACT VISUAL MODALS ===================== -->
+      <!-- 1-Second Visual Crisis Choice Modal -->
       <div id="modal-crisis" class="modal-backdrop hidden">
         <div class="modal-card crisis-card">
           <div class="crisis-header">
-            <span class="crisis-tag">⚡ 高峰突发事件</span>
-            <h2 id="crisis-title">直播网红堵窗口：“免酸笋免豆豉免辣！”</h2>
-            <div class="crisis-timer-pill">限时抉择 <b id="crisis-timer">10</b>s</div>
+            <span class="crisis-tag">⚡ 突发</span>
+            <h2 id="crisis-title">📸 网红堵窗口！</h2>
+            <div class="crisis-timer-pill"><b id="crisis-timer">10</b>s</div>
           </div>
           <div class="crisis-stage">
             <div class="crisis-actor">
               <img id="crisis-left-img" src="" data-asset="assets/img/char_blogger.png" alt="网红" />
-              <div id="crisis-left-line" class="crisis-speech"></div>
+              <div id="crisis-left-line" class="crisis-speech">“免酸笋免辣！”</div>
             </div>
             <div class="crisis-vs">VS</div>
             <div class="crisis-actor">
               <img id="crisis-right-img" src="" data-asset="assets/img/char_uncle_huo.png" alt="火叔" />
-              <div id="crisis-right-line" class="crisis-speech anger"></div>
+              <div id="crisis-right-line" class="crisis-speech anger">“搞咩鬼？！”</div>
             </div>
-          </div>
-          <div class="crisis-aqi-bar">
-            <img src="" data-asset="assets/img/hero_aqi.png" alt="阿琪" />
-            <span>阿琪，火叔马上要掀锅了，快拿主意：</span>
           </div>
           <div id="crisis-choices" class="crisis-choices"></div>
         </div>
       </div>
 
-      <!-- Warm Finale Epilogue Modal -->
+      <!-- Compact Warm Finale Card -->
       <div id="modal-finale" class="modal-backdrop hidden">
         <div class="modal-card finale-card">
-          <div class="modal-ribbon warm">🌧️ 雨停了 · 13:08 暖心收尾</div>
+          <div class="modal-ribbon warm">🌤️ 雨停收工</div>
           <div class="finale-body">
             <img src="" data-asset="assets/img/char_rider.png" alt="骑手阿强" class="finale-char" />
             <div class="finale-story">
-              <p><b>骑手阿强</b>（摘下湿透的头盔，不好意思地搓手）：<br/>“阿琪，刚才急着赶单嗓门大了点…还有粉吗？坐门口嗦碗热乎的再跑下午场。”</p>
-              <p><b>火叔</b>（黑着脸却往碗里猛加一大勺肉和金黄大炸蛋）：<br/>“嚷那么大声我还以为你饿晕了咧！阿琪，倒杯热罗汉果茶给他去去寒气，这碗算表舅请他，别收钱！”</p>
-              <p class="finale-aqi-line"><b>阿琪</b>笑着把热气腾腾的老友粉端上小红桌——这就是南宁老友粉的烟火气呀。</p>
+              <h3>火叔请阿强吃加蛋热粉 🍳</h3>
+              <p>“刚雨大辛苦咯，这碗表舅请！”</p>
             </div>
             <img src="" data-asset="assets/img/dish_laoyoufen.png" alt="招牌老友粉" class="finale-dish" />
           </div>
           <div class="modal-footer-center">
-            <button id="btn-finale-next" class="btn-primary btn-large">🧾 查看今日营业结算单</button>
+            <button id="btn-finale-next" class="btn-primary btn-large">🧾 结算</button>
           </div>
         </div>
       </div>
 
-      <!-- Settlement Result Modal -->
+      <!-- Compact Settlement Result Modal -->
       <div id="modal-result" class="modal-backdrop hidden">
         <div class="modal-card result-card">
           <div class="result-top">
-            <div class="result-title-group">
-              <div id="result-level-label" class="result-sub">建政路老店 · 暴雨午高峰</div>
-              <h2 id="result-headline">午高峰完美收官！</h2>
+            <div>
+              <div id="result-level-label" class="result-sub">第一关</div>
+              <h2 id="result-headline">收工大吉！</h2>
             </div>
             <div id="result-stars" class="result-stars">★★★</div>
           </div>
 
-          <div class="result-grid">
-            <div class="result-stats-col">
-              <div class="stat-row"><span>完成订单</span><b id="res-orders">14 单</b></div>
-              <div class="stat-row"><span>今日营收</span><b id="res-money">¥260</b></div>
-              <div class="stat-row"><span>最高连击</span><b id="res-combo">x6</b></div>
-              <div class="stat-row"><span>顾客好评率</span><b id="res-rating">96%</b></div>
-              <div class="stat-row total"><span>存入阿琪小金库</span><b id="res-earned">+¥260</b></div>
-            </div>
-            <div class="result-reviews-col">
-              <div class="reviews-title">💬 老友食客真实评价墙</div>
-              <div id="res-reviews-list" class="reviews-list"></div>
-            </div>
+          <div class="result-kpi-row">
+            <div class="kpi-box"><span>🍜 单数</span><b id="res-orders">12/12</b></div>
+            <div class="kpi-box"><span>💰 营收</span><b id="res-money">¥260</b></div>
+            <div class="kpi-box"><span>🔥 连击</span><b id="res-combo">x6</b></div>
+            <div class="kpi-box"><span>⭐ 好评</span><b id="res-rating">96%</b></div>
           </div>
 
+          <div id="res-reviews-list" class="reviews-list compact"></div>
+
           <div class="result-actions">
-            <button id="btn-res-shop" class="btn-secondary">🛠️ 去升级铺子</button>
-            <button id="btn-res-retry" class="btn-secondary">↻ 再冲一局</button>
-            <button id="btn-res-next" class="btn-primary">▶ 下一关 / 返回首页</button>
+            <button id="btn-res-shop" class="btn-secondary">🛠️ 升级</button>
+            <button id="btn-res-retry" class="btn-secondary">↻ 重玩</button>
+            <button id="btn-res-next" class="btn-primary">▶ 下一关</button>
           </div>
         </div>
       </div>
 
-      <!-- Upgrade Shop Modal -->
+      <!-- Upgrade Shop Modal (Visual & Concise) -->
       <div id="modal-shop" class="modal-backdrop hidden">
         <div class="modal-card shop-card">
           <div class="shop-header">
             <div class="shop-title-wrap">
               <img src="" data-asset="assets/img/hero_aqi.png" alt="阿琪" class="shop-aqi" />
-              <div>
-                <h2>🛠️ 老火记铺子升级</h2>
-                <p>升级打包台与托盘装备，轻松横扫暴雨爆单！</p>
-              </div>
+              <h2>🛠️ 升级铺子</h2>
             </div>
-            <div class="shop-wallet">可用资金：<b>¥<span id="shop-coins">0</span></b></div>
+            <div class="shop-wallet">💰 ¥<b id="shop-coins">0</b></div>
           </div>
           <div id="shop-grid" class="shop-grid"></div>
           <div class="modal-footer-center">
-            <button id="btn-close-shop" class="btn-primary">✔ 完成并返回</button>
+            <button id="btn-close-shop" class="btn-primary">✔ 完成</button>
           </div>
         </div>
       </div>
 
-      <!-- How-to-Play / Recipe Guide Modal -->
+      <!-- 4-Icon Visual Guide Modal -->
       <div id="modal-guide" class="modal-backdrop hidden">
         <div class="modal-card guide-card">
           <div class="guide-header">
-            <img src="" data-asset="assets/img/dish_laoyoufen.png" alt="广西老友粉" class="guide-dish" />
-            <div>
-              <h2>📖 阿琪的《老友粉前厅打包秘籍》</h2>
-              <p>像《飞机大厨》一样在 <b>打包台 ↔ 前厅</b> 来回切换，手速要快、心要细！</p>
-            </div>
+            <img src="" data-asset="assets/img/dish_laoyoufen.png" alt="老友粉" class="guide-dish" />
+            <h2>📖 4 步秒懂怎么玩</h2>
           </div>
-          <div class="guide-steps">
-            <div class="g-step"><b>1. 看小票夹接粉</b><span>火叔在窗口炒好扁粉/圆粉/伊面后会摆上不锈钢架，点击热粉拉进打包台；也可以点右侧按钮喊火叔优先炒指定粉！</span></div>
-            <div class="g-step"><b>2. 选盒 &amp; 核对配料</b><span>外卖/分离单必须用 <b>🍱汤粉分离盒</b>（绝不泡坨）；严格按小票加 🎋酸笋 / 🌿葱花 / 🌶️小米辣 / 🍳炸蛋 / 🥛冰豆浆，注意看清 <b>🚫免葱 / 🚫免辣</b>！</span></div>
-            <div class="g-step"><b>3. 按住压紧封盖！</b><span>按住 <b>🔒封盖按钮</b> 等进度条压满才会“咔哒”封紧。松手太早会盖子松动，容易<b>漏汤泼油</b>弄脏台面并扣星！</span></div>
-            <div class="g-step"><b>4. 切前厅递餐救火</b><span>按 <b>空格键 / 右侧大按钮</b> 切到前厅，直接点发光的客人自动递餐！记得用 <b>🥕免费酸萝卜</b> 安抚急单骑手、拦住拿错 #38 的实习骑手！</span></div>
+          <div class="guide-visual-flow">
+            <div class="gv-step"><div class="gv-ico">🍜</div><b>① 点热粉</b><span>窗口接粉</span></div>
+            <div class="gv-arrow">➔</div>
+            <div class="gv-step"><div class="gv-ico">🍱🎋</div><b>② 选盒加料</b><span>看图标别加错 🚫</span></div>
+            <div class="gv-arrow">➔</div>
+            <div class="gv-step"><div class="gv-ico">🔒</div><b>③ 长按封盖</b><span>松早会漏汤</span></div>
+            <div class="gv-arrow">➔</div>
+            <div class="gv-step"><div class="gv-ico">🛵✅</div><b>④ 切前厅送</b><span>点亮绿客人</span></div>
           </div>
           <div class="modal-footer-center">
-            <button id="btn-close-guide" class="btn-primary">明白，开干！</button>
+            <button id="btn-close-guide" class="btn-primary">开干！</button>
           </div>
         </div>
       </div>
@@ -3027,12 +2249,11 @@ button:disabled {
       <!-- Pause Modal -->
       <div id="modal-pause" class="modal-backdrop hidden">
         <div class="modal-card pause-card">
-          <h2>⏸ 暂停歇口气</h2>
-          <p>锅里的老友粉先帮你保温着呢，阿琪！</p>
+          <h2>⏸ 已暂停</h2>
           <div class="pause-actions">
-            <button id="btn-resume" class="btn-primary">▶ 继续营业</button>
-            <button id="btn-restart" class="btn-secondary">↻ 重新开始本关</button>
-            <button id="btn-back-title" class="btn-secondary">🏠 返回主菜单</button>
+            <button id="btn-resume" class="btn-primary">▶ 继续</button>
+            <button id="btn-restart" class="btn-secondary">↻ 重开</button>
+            <button id="btn-back-title" class="btn-secondary">🏠 首页</button>
           </div>
         </div>
       </div>
@@ -3677,125 +2898,65 @@ const AudioFX = (() => {
 })();
 
 // --- data.js ---
-// Game Data: Levels, Characters, Recipes, Crises, Upgrades & Save Persistence
+// Game Data v2.0 — Ultra-clean visual icons, punchy short strings, zero text bloat
 
 const NOODLES = {
-  bian: { id: 'bian', name: '扁粉', short: '扁', color: '#f5efe2', mushRate: 1.0, price: 14 },
+  bian: { id: 'bian', name: '扁粉', short: '扁', color: '#ffe5a8', mushRate: 1.0, price: 14 },
   yuan: { id: 'yuan', name: '圆粉', short: '圆', color: '#fff8ec', mushRate: 0.72, price: 14 },
-  yimian: { id: 'yimian', name: '伊面', short: '伊', color: '#f6d27a', mushRate: 1.45, price: 16 },
+  yimian: { id: 'yimian', name: '伊面', short: '伊', color: '#ffd066', mushRate: 1.45, price: 16 },
 };
 
 const TOPPINGS = {
   suansun: { id: 'suansun', name: '酸笋', icon: '🎋', price: 2 },
   cong: { id: 'cong', name: '葱花', icon: '🌿', price: 0 },
-  chili: { id: 'chili', name: '小米辣', icon: '🌶️', price: 1 },
-  egg: { id: 'egg', name: '大炸蛋', icon: '🍳', price: 4 },
-  soy: { id: 'soy', name: '冰豆浆', icon: '🥛', price: 4 },
+  chili: { id: 'chili', name: '辣', icon: '🌶️', price: 1 },
+  egg: { id: 'egg', name: '炸蛋', icon: '🍳', price: 4 },
+  soy: { id: 'soy', name: '豆浆', icon: '🥛', price: 4 },
 };
 
 const CHARACTERS = {
   uncle: {
     id: 'uncle',
-    name: '拖鞋阿叔',
-    tag: '自提熟客',
+    name: '阿叔',
     img: window.__PACKED_ASSETS['assets/img/char_local_uncle.png'],
-    lines: [
-      '阿琪妹，老规矩！多放酸笋啊！',
-      '二两够吃咯，汤粉分离别泡坨啦！',
-      '火叔今天锅气足，快帮我打包！',
-      '阿琪手脚利索，多勺酸笋更正宗！',
-    ],
-    happyLines: [
-      '正！粉还Q弹，阿琪手艺绝咯！',
-      '够酸够辣够爽，明天还来！',
-      '提回家给阿姆吃，她肯定夸你！',
-    ],
-    angryLines: [
-      '哎哟，怎么搞错了咧阿琪妹…',
-      '粉都泡烂咯，下次快滴点啊！',
-    ],
+    happyLines: ['粉Q弹，够味！', '酸笋正宗！'],
+    angryLines: ['搞错咯阿琪…', '粉泡坨啦！'],
   },
   office: {
     id: 'office',
-    name: '写字楼友女',
-    tag: '自提白领',
+    name: '友女',
     img: window.__PACKED_ASSETS['assets/img/char_office_lady.png'],
-    lines: [
-      '阿琪！赶着回去午休，按备注装哈！',
-      '千万别放错葱花呀，同事不吃葱！',
-      '给我加个大炸蛋，吸满汤才爽！',
-      '再带杯冰豆浆解解辣，谢啦！',
-    ],
-    happyLines: [
-      '哇备注全对，封盖一点没漏！五星！',
-      '炸蛋绝绝子，回办公室香晕同事！',
-      '阿琪你这手速该涨工资了！',
-    ],
-    angryLines: [
-      '救命，我说了免葱/要分离的呀…',
-      '等太久午休都要结束啦！',
-    ],
+    happyLines: ['备注全对五星！', '炸蛋绝了！'],
+    angryLines: ['配料不对呀…', '午休结束啦！'],
   },
   rider: {
     id: 'rider',
-    name: '骑手阿强',
-    tag: '外卖急单',
+    name: '阿强',
     img: window.__PACKED_ASSETS['assets/img/char_rider.png'],
-    lines: [
-      '美女帮催一下！外面雨大要超时啦！',
-      '这单客人特意备注汤粉分离，压紧盖哈！',
-      '还有两分钟出餐倒计时，阿琪靠你了！',
-      '电驴停门口呢，封牢实别漏汤咧！',
-    ],
-    happyLines: [
-      '稳！压得死紧一滴不漏，谢啦阿琪！',
-      '来得及来得及，小电驴起飞咯！',
-      '老火记出餐就是快，五星好评！',
-    ],
-    angryLines: [
-      '完了超时扣钱了，先走一单啦！',
-      '哎呀这单配料不对，客人要投诉的喂！',
-    ],
+    happyLines: ['一滴不漏，稳！', '准时起飞！'],
+    angryLines: ['要超时扣钱啦！', '客人要投诉！'],
   },
   blogger: {
     id: 'blogger',
-    name: '探店达人',
-    tag: '打卡游客',
+    name: '达人',
     img: window.__PACKED_ASSETS['assets/img/char_blogger.png'],
-    lines: [
-      '家人们！南宁老友粉现炒的香气绝了！',
-      '小姐姐帮我装漂亮点，我要拍特写！',
-      '配个大炸蛋和冰豆浆，拍照巨出片！',
-    ],
-    happyLines: [
-      '家人们快冲！这家打包小姐姐超飒！',
-      '一口入魂！广西老友粉yyds！',
-    ],
-    angryLines: [
-      '镜头都举酸了还没好，差评避雷…',
-      '诶这跟我点的不太一样吧？',
-    ],
+    happyLines: ['出片！超香！', '老友粉yyds！'],
+    angryLines: ['等太久啦…', '跟点的不一样！'],
   },
 };
 
 const LEVELS = [
   {
     id: 1,
-    code: '第一关',
-    name: '建政路老店 · 暴雨午高峰',
-    subtitle: '剧本经典关：暴雨爆单 + 网红堵窗 + #38拿错单追杀 + 暖心收尾',
+    code: '第1关',
+    name: '暴雨午高峰',
     targetOrders: 12,
     durationSec: 175,
     startMin: 11 * 60 + 50,
     endMin: 13 * 60 + 10,
-    spawnInterval: [9.5, 6.8, 5.8], // wave 1, 2, 3
-    patienceBase: 46,
+    spawnInterval: [9.5, 6.8, 5.8],
+    patienceBase: 48,
     rainLevel: [0.25, 0.85, 1.0],
-    introTitle: '建政路老火记 · 11:50 开工前',
-    introLines: [
-      { speaker: 'huo', name: '火叔（表舅）', text: '阿琪！看外头天都黑透了，等下十二点下大暴雨，外卖单肯定爆！双层汤粉分离盒摆齐，手脚麻利点，别让我出餐窗口堆满碗啊！' },
-      { speaker: 'aqi', name: '阿琪（你）', text: '安啦表舅！今天全交给我这个“南宁无影手”，保证不泡坨、不漏汤，把这波午高峰稳稳拿下！' },
-    ],
     hasBloggerCrisis: true,
     hasChaseCrisis: true,
     hasGroupOrder: true,
@@ -3804,21 +2965,15 @@ const LEVELS = [
   },
   {
     id: 2,
-    code: '第二关',
-    name: '中山路夜市 · 宵夜炸场',
-    subtitle: '伊面高频泡坨 + 重辣大炸蛋连击 + 游客扎堆打卡',
+    code: '第2关',
+    name: '中山路夜市',
     targetOrders: 16,
     durationSec: 185,
     startMin: 21 * 60 + 0,
     endMin: 22 * 60 + 40,
     spawnInterval: [7.8, 5.6, 4.9],
-    patienceBase: 42,
+    patienceBase: 43,
     rainLevel: [0.1, 0.35, 0.5],
-    introTitle: '中山路夜市档 · 21:00 夜宵开火',
-    introLines: [
-      { speaker: 'huo', name: '火叔（表舅）', text: '夜市全是点老友伊面加炸蛋的年轻人，伊面泡一会就坨！阿琪你可得看紧点，炸蛋别断货啊！' },
-      { speaker: 'aqi', name: '阿琪（你）', text: '没问题！多炸两盘金黄大泡蛋，冰豆浆备足，放马过来吧！' },
-    ],
     hasBloggerCrisis: true,
     hasChaseCrisis: true,
     hasGroupOrder: true,
@@ -3827,21 +2982,15 @@ const LEVELS = [
   },
   {
     id: 3,
-    code: '第三关',
-    name: '东盟商务区 · 白领闪电战',
-    subtitle: '全员精密备注地狱（汤粉分离+免葱/免辣）+ 极速外卖潮',
+    code: '第3关',
+    name: '写字楼闪击',
     targetOrders: 20,
     durationSec: 195,
     startMin: 12 * 60 + 0,
     endMin: 13 * 60 + 20,
     spawnInterval: [6.8, 4.8, 4.2],
-    patienceBase: 38,
+    patienceBase: 39,
     rainLevel: [0.5, 0.9, 1.0],
-    introTitle: '东盟写字楼快餐口 · 12:00 极限午休',
-    introLines: [
-      { speaker: 'huo', name: '火叔（表舅）', text: '这帮写字楼白领备注一个比一个刁钻，又要汤粉分离又要免葱免辣，阿琪你眼睛睁大点别抓错料！' },
-      { speaker: 'aqi', name: '阿琪（你）', text: '放心吧表舅！盯紧小票夹、压死防漏盖，今天冲个满分好评给你看！' },
-    ],
     hasBloggerCrisis: true,
     hasChaseCrisis: true,
     hasGroupOrder: true,
@@ -3851,53 +3000,18 @@ const LEVELS = [
 ];
 
 const UPGRADES = [
-  {
-    id: 'tray',
-    name: '双钩大托盘',
-    icon: '🛍️',
-    desc: '阿琪一次可多拎 1 袋老友粉（3格 → 4格），减少来回跑动！',
-    maxLevel: 1,
-    costs: [120],
-  },
-  {
-    id: 'lid',
-    name: '升级卡扣防漏盖',
-    icon: '🔒',
-    desc: '压紧封盖更快（0.65s → 0.42s → 0.25s），再也不怕漏汤！',
-    maxLevel: 2,
-    costs: [90, 180],
-  },
-  {
-    id: 'suansun',
-    name: '加大号酸笋坛',
-    icon: '🏺',
-    desc: '酸笋库存翻倍（6次 → 10次 → 15次），补料时间减半！',
-    maxLevel: 2,
-    costs: [80, 150],
-  },
-  {
-    id: 'egg',
-    name: '酥蛋现炸保温灯',
-    icon: '🍳',
-    desc: '保温盘容量增加（3个 → 5个 → 7个），现炸速度翻倍！',
-    maxLevel: 2,
-    costs: [85, 160],
-  },
-  {
-    id: 'wok',
-    name: '表舅猛火默契',
-    icon: '🔥',
-    desc: '火叔爆炒出锅更快，且出餐口堆满时更不容易暴走！',
-    maxLevel: 2,
-    costs: [100, 200],
-  },
+  { id: 'tray', name: '大托盘', icon: '🛍️', desc: '容量 3 → 4 袋', maxLevel: 1, costs: [120] },
+  { id: 'lid', name: '防漏快盖', icon: '🔒', desc: '封盖提速 2 倍', maxLevel: 2, costs: [90, 180] },
+  { id: 'suansun', name: '大酸笋坛', icon: '🏺', desc: '库存 6→10→15', maxLevel: 2, costs: [80, 150] },
+  { id: 'egg', name: '酥蛋保温', icon: '🍳', desc: '容量 3→5→7', maxLevel: 2, costs: [85, 160] },
+  { id: 'wok', name: '猛火默契', icon: '🔥', desc: '火叔炒得更快', maxLevel: 2, costs: [100, 200] },
 ];
 
 const SAVE_KEY = 'laoyou_aqi_save_v1';
 
 function loadSave() {
   const def = {
-    coins: 60, // small starter pocket money so shop feels approachable
+    coins: 60,
     levelStars: { 1: 0, 2: 0, 3: 0 },
     upgrades: { tray: 0, lid: 0, suansun: 0, egg: 0, wok: 0 },
     totalServed: 0,
@@ -3928,39 +3042,34 @@ function totalStars(save) {
 }
 
 // --- game.js ---
-// 《老友，别催了！》 — Core 60fps Simulation Engine & UI Controller
+// 《老友，别催了！》 v2.0 — Visual Icon-First 60fps Engine + Finger Tutorial + iPad/Phone Adapt
 
 (() => {
   'use strict';
 
-  // ==================== DOM HELPERS ====================
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
-  // ==================== STATE ====================
   let save = loadSave();
   let selectedLevelId = 1;
   let game = null;
   let rafId = null;
   let lastTs = 0;
 
-  // ==================== STAGE 16:9 AUTO-SCALE & iPAD / PHONE / WECHAT ADAPT ====================
+  // ==================== STAGE 16:9 AUTO-SCALE & iPAD / PHONE ADAPT ====================
   const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   const ua = navigator.userAgent || '';
   const isIPad = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const shortScreen = Math.min(window.screen.width || 9999, window.screen.height || 9999);
-  // Only phones (short edge <= 540px and not iPad) auto-rotate in portrait; iPad/tablets stay upright!
   const isPhone = isTouchDevice && !isIPad && shortScreen <= 540;
   const isTablet = isTouchDevice && (isIPad || shortScreen > 540);
-  const isWeChat = /MicroMessenger/i.test(ua);
 
-  let autoRotatePortrait = isPhone; // Phones auto-rotate for Portrait Lock; iPad never force-rotates by default
+  let autoRotatePortrait = isPhone;
   let stageRotated = false;
 
   function fitStage() {
     const vp = $('#viewport');
     const stage = $('#stage');
-    // Measure actual #viewport container (100% accurate inside iPad HTML Viewer apps, toolbars & Split View!)
     const rect = vp.getBoundingClientRect();
     const vv = window.visualViewport;
     const vw = rect.width || (vv ? vv.width : window.innerWidth);
@@ -3974,7 +3083,6 @@ function totalStars(save) {
     if (rotBtn) rotBtn.classList.toggle('hidden', !isTouchDevice);
 
     if (isTouchDevice && vw < vh && autoRotatePortrait) {
-      // Optional 90deg CSS rotation (default ON for phones with Portrait Lock, opt-in on iPad via 📱 button)
       stageRotated = true;
       const scale = Math.min((vh - pad) / 1280, (vw - pad) / 720);
       stage.style.transform = `translate(-50%, -50%) rotate(90deg) scale(${Math.max(0.22, scale)})`;
@@ -3990,36 +3098,26 @@ function totalStars(save) {
     setTimeout(fitStage, 80);
     setTimeout(fitStage, 300);
   });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', fitStage);
-  }
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(fitStage).observe($('#viewport'));
-  }
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitStage).observe($('#viewport'));
   fitStage();
 
-  // Show helpful WeChat hint on WeChat WebView
-  if (isWeChat && isTouchDevice) {
-    const wxTip = $('#wechat-tip');
-    if (wxTip) wxTip.classList.remove('hidden');
-  }
-
-  // ==================== UPGRADE STAT CALCULATORS ====================
+  // ==================== UPGRADE STATS ====================
   function getStats() {
     const u = save.upgrades;
     return {
       trayCap: u.tray >= 1 ? 4 : 3,
-      sealDur: [0.62, 0.40, 0.24][u.lid] || 0.62,
+      sealDur: [0.58, 0.38, 0.22][u.lid] || 0.58,
       suansunMax: [6, 10, 15][u.suansun] || 6,
-      suansunRefillDur: [1.6, 1.0, 0.65][u.suansun] || 1.6,
+      suansunRefillDur: [1.5, 0.95, 0.6][u.suansun] || 1.5,
       eggMax: [3, 5, 7][u.egg] || 3,
-      eggRefillDur: [2.2, 1.4, 0.9][u.egg] || 2.2,
-      wokCookDur: [3.2, 2.5, 1.95][u.wok] || 3.2,
+      eggRefillDur: [2.0, 1.3, 0.85][u.egg] || 2.0,
+      wokCookDur: [3.1, 2.4, 1.9][u.wok] || 3.1,
       huoAngerRate: [13, 9, 6][u.wok] || 13,
     };
   }
 
-  // ==================== FX & TOASTS ====================
+  // ==================== FX & MICRO-REACTIONS ====================
   function spawnFloatText(text, x, y, kind = '') {
     const el = document.createElement('div');
     el.className = `float-text ${kind}`;
@@ -4027,7 +3125,7 @@ function totalStars(save) {
     el.style.left = `${x}px`;
     el.style.top = `${y}px`;
     $('#fx-layer').appendChild(el);
-    setTimeout(() => el.remove(), 1100);
+    setTimeout(() => el.remove(), 1050);
   }
 
   function showToast(text) {
@@ -4035,34 +3133,31 @@ function totalStars(save) {
     el.className = 'toast-banner';
     el.textContent = text;
     $('#fx-layer').appendChild(el);
-    setTimeout(() => el.remove(), 2200);
+    setTimeout(() => el.remove(), 1850);
   }
 
-  let aqiBubbleTimer = null;
-  function aqiSay(text, cheer = false) {
+  let aqiTimer = null;
+  function aqiPop(text, cheer = false) {
     const b = $('#aqi-bubble');
     const img = $('#aqi-dock-img');
     b.textContent = text;
+    b.classList.remove('hidden');
     if (cheer) {
       img.classList.add('cheer');
-      setTimeout(() => img.classList.remove('cheer'), 380);
+      setTimeout(() => img.classList.remove('cheer'), 340);
     }
-    clearTimeout(aqiBubbleTimer);
-    aqiBubbleTimer = setTimeout(() => {
-      if (game && game.running) {
-        b.textContent = game.view === 'kitchen' ? '看小票压紧盖子！' : '点亮绿框客人就递餐！';
-      }
-    }, 3200);
+    clearTimeout(aqiTimer);
+    aqiTimer = setTimeout(() => b.classList.add('hidden'), 1500);
   }
 
-  let huoSpeechTimer = null;
-  function huoSay(text, angry = false) {
+  let huoTimer = null;
+  function huoPop(text, angry = false) {
     const el = $('#huo-speech');
     el.textContent = text;
     el.classList.remove('hidden');
     el.classList.toggle('anger', angry);
-    clearTimeout(huoSpeechTimer);
-    huoSpeechTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    clearTimeout(huoTimer);
+    huoTimer = setTimeout(() => el.classList.add('hidden'), 1900);
   }
 
   // ==================== TITLE SCREEN & SHOP ====================
@@ -4091,10 +3186,9 @@ function totalStars(save) {
       card.innerHTML = `
         <div class="lc-top">
           <span class="lc-code">${lv.code}</span>
-          <span class="lc-stars">${unlocked ? starStr : `🔒需${lv.unlockStars}★`}</span>
+          <span class="lc-stars">${unlocked ? starStr : `🔒${lv.unlockStars}★`}</span>
         </div>
         <div class="lc-name">${lv.name}</div>
-        <div class="lc-desc">${lv.subtitle}</div>
       `;
       card.addEventListener('click', () => {
         AudioFX.unlock();
@@ -4128,16 +3222,15 @@ function totalStars(save) {
         <div>
           <div class="si-head">
             <span class="si-title">${up.icon} ${up.name}</span>
-            <span class="si-lv">Lv.${lv}/${up.maxLevel}</span>
+            <span class="si-lv">${lv}/${up.maxLevel}</span>
           </div>
           <p class="si-desc">${up.desc}</p>
         </div>
         <button class="si-buy-btn ${maxed ? 'maxed' : ''}" ${maxed || !canBuy ? 'disabled' : ''}>
-          ${maxed ? '✔ 已满级' : `升级 ¥${cost}`}
+          ${maxed ? '✔ 满级' : `¥${cost}`}
         </button>
       `;
-      const btn = div.querySelector('button');
-      btn.addEventListener('click', () => {
+      div.querySelector('button').addEventListener('click', () => {
         if (maxed || save.coins < cost) return;
         save.coins -= cost;
         save.upgrades[up.id] = lv + 1;
@@ -4150,7 +3243,7 @@ function totalStars(save) {
     });
   }
 
-  // ==================== START LEVEL & INITIAL STATE ====================
+  // ==================== INSTANT START (ZERO BLOCKING INTRO!) ====================
   function startLevel(levelId) {
     const lv = LEVELS.find((l) => l.id === levelId) || LEVELS[0];
     const stats = getStats();
@@ -4159,10 +3252,10 @@ function totalStars(save) {
     game = {
       level: lv,
       stats,
-      running: false,
+      running: true,
       paused: false,
       ended: false,
-      view: 'kitchen', // 'kitchen' | 'hall'
+      view: 'kitchen',
       elapsed: 0,
       wave: 1,
       money: 0,
@@ -4173,9 +3266,9 @@ function totalStars(save) {
       maxCombo: 0,
       rating: 100,
       ticketSeq: 11,
+      tutorialActive: lv.id === 1, // Guided 1st order with bouncing finger, zero text reading!
 
-      // Kitchen state
-      passSlots: [null, null, null, null], // { noodle, fresh (100->0), id }
+      passSlots: [null, null, null, null],
       shoutQueue: [],
       wokNoodle: 'bian',
       wokTimer: 1.4,
@@ -4183,30 +3276,25 @@ function totalStars(save) {
       huoStrikeTimer: 0,
       huoBoostTimer: 0,
 
-      // Workbench state
-      wb: null, // { noodle, box: 'normal'|'split', fresh, toppings: {suansun,cong,chili,egg,soy} }
+      wb: null,
       sealing: false,
       sealProg: 0,
       spillHits: 0,
 
-      // Stock & Refills
       suansunStock: stats.suansunMax,
       suansunRefilling: 0,
       eggStock: stats.eggMax,
       eggRefilling: 0,
 
-      // Bottom Tray
-      tray: [], // items: { id, noodle, box, fresh, toppings, sealed, leaky }
+      tray: [],
       selectedTrayIdx: -1,
 
-      // Front Hall
       customers: [null, null, null, null],
-      spawnTimer: 1.2,
-      dirtyBowls: [], // { id }
+      spawnTimer: lv.id === 1 ? 7.0 : 2.0,
+      dirtyBowls: [],
       radishCd: 0,
       groupTracker: { active: false, total: 3, done: 0, perfect: 0 },
 
-      // Crises & Reviews
       bloggerDone: false,
       crisisActive: false,
       crisisTimer: 0,
@@ -4216,7 +3304,6 @@ function totalStars(save) {
       groupSpawned: false,
       reviews: [],
 
-      // Dirty UI flags to avoid rebuilding DOM every frame
       dirtyTickets: true,
       dirtyPass: true,
       dirtyWb: true,
@@ -4225,7 +3312,6 @@ function totalStars(save) {
       dirtyBowlsFlag: true,
     };
 
-    // Switch screen
     $('#screen-title').classList.remove('active');
     $('#screen-game').classList.add('active');
     $('#modal-result').classList.add('hidden');
@@ -4234,51 +3320,106 @@ function totalStars(save) {
     $('#modal-crisis').classList.add('hidden');
     $('#global-urgent-banner').classList.add('hidden');
     $('#chase-event-layer').classList.add('hidden');
+    $('#aqi-bubble').classList.add('hidden');
 
-    $('#hud-level-name').textContent = lv.name;
     $('#hud-target').textContent = lv.targetOrders;
     setView('kitchen', true);
 
-    // Pre-populate 1 sizzling bowl + 1 eager regular so action starts immediately!
-    spawnCustomer(0, { charId: 'uncle', noodle: 'bian', split: true, want: { suansun: true, cong: false, chili: false, egg: false, soy: false }, forbid: {} });
+    // Pre-populate 1 sizzling bowl + 1 clear first customer immediately!
+    spawnCustomer(0, {
+      charId: 'uncle',
+      noodle: 'bian',
+      split: true,
+      want: { suansun: true, cong: false, chili: false, egg: false, soy: false },
+      forbid: {},
+    });
     game.passSlots[0] = { id: 1, noodle: 'bian', fresh: 100 };
-    game.dirtyPass = true;
-    game.dirtyTickets = true;
-    game.dirtyHall = true;
 
-    renderAll();
-    showIntroModal(lv);
-  }
-
-  function showIntroModal(lv) {
-    $('#intro-title').textContent = lv.introTitle;
-    const box = $('#intro-dialogue-box');
-    box.innerHTML = lv.introLines
-      .map(
-        (l) => `
-      <div class="intro-line ${l.speaker}">
-        <b>${l.name}：</b>${l.text}
-      </div>`
-      )
-      .join('');
-    $('#modal-intro').classList.remove('hidden');
-  }
-
-  function beginShift() {
-    $('#modal-intro').classList.add('hidden');
-    if (!game) return;
-    game.running = true;
-    AudioFX.setRainIntensity(game.level.rainLevel[0]);
+    AudioFX.setRainIntensity(lv.rainLevel[0]);
     AudioFX.setBgmMode('wave1');
     AudioFX.wokServe();
-    aqiSay('第一单拖鞋阿叔来咯！先点窗口的扁粉！', true);
-    huoSay('阿琪，扁粉出锅咯，快接碗！');
+
+    renderAll();
+    updateTutorialPointer();
+
     lastTs = performance.now();
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(loop);
   }
 
-  // ==================== VIEW SWITCHING (《飞机大厨》双场景切屏) ====================
+  // ==================== INTERACTIVE FIRST-ORDER FINGER GUIDE ====================
+  function clearTutGlow() {
+    $$('.tut-glow').forEach((el) => el.classList.remove('tut-glow'));
+  }
+
+  function updateTutorialPointer() {
+    const ptr = $('#tut-pointer');
+    clearTutGlow();
+    if (!game || !game.running || !game.tutorialActive || game.ordersDone >= 1) {
+      ptr.classList.add('hidden');
+      return;
+    }
+
+    let targetEl = null;
+    let label = '';
+    let x = 0;
+    let y = 0;
+
+    if (game.tray.length === 0) {
+      if (game.view !== 'kitchen') {
+        targetEl = $('#btn-goto-kitchen');
+        label = '回打包台';
+        x = 64;
+        y = 195;
+      } else if (!game.wb) {
+        const idx = game.passSlots.findIndex((b) => b && b.noodle === 'bian');
+        const slotIdx = idx >= 0 ? idx : 0;
+        targetEl = $(`#pass-shelf .pass-slot[data-slot="${slotIdx}"]`);
+        label = '① 点热粉';
+        x = 390 + slotIdx * 165;
+        y = 240;
+      } else if (game.wb.box !== 'split') {
+        targetEl = $('#btn-box-split');
+        label = '② 选分离';
+        x = 96;
+        y = 448;
+      } else if (!game.wb.toppings.suansun) {
+        targetEl = $('#btn-top-suansun');
+        label = '③ 加酸笋';
+        x = 636;
+        y = 396;
+      } else {
+        targetEl = $('#btn-seal');
+        label = '④ 按住封盖!';
+        x = 348;
+        y = 472;
+      }
+    } else {
+      if (game.view === 'kitchen') {
+        targetEl = $('#btn-goto-hall');
+        label = '⑤ 去前厅';
+        x = 1222;
+        y = 195;
+      } else {
+        targetEl = $('.customer-slot[data-cslot="0"] .cust-bubble');
+        label = '⑥ 点他递餐!';
+        x = 252;
+        y = 126;
+      }
+    }
+
+    if (targetEl) {
+      targetEl.classList.add('tut-glow');
+      $('#tut-pill').textContent = label;
+      ptr.style.left = `${x}px`;
+      ptr.style.top = `${y}px`;
+      ptr.classList.remove('hidden');
+    } else {
+      ptr.classList.add('hidden');
+    }
+  }
+
+  // ==================== VIEW SWITCHING ====================
   function setView(v, instant = false) {
     if (!game) return;
     game.view = v;
@@ -4296,13 +3437,11 @@ function totalStars(save) {
     const inHall = v === 'hall';
     $('#btn-goto-hall').classList.toggle('hidden', inHall);
     $('#btn-goto-kitchen').classList.toggle('hidden', !inHall);
-    $('#dock-switch-text').textContent = inHall ? '⬅ 回打包台装粉' : '去前厅送餐 ➔';
+    $('#dock-switch-text').textContent = inHall ? '⬅ 回打包台' : '前厅送餐 ➔';
 
-    if (inHall) {
-      game.dirtyHall = true;
-    } else {
-      game.dirtyTickets = true;
-    }
+    if (inHall) game.dirtyHall = true;
+    else game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
   function toggleView() {
@@ -4310,7 +3449,7 @@ function totalStars(save) {
     setView(game.view === 'kitchen' ? 'hall' : 'kitchen');
   }
 
-  // ==================== CUSTOMER ORDER GENERATION ====================
+  // ==================== ORDER GENERATION ====================
   function pickRandom(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
   }
@@ -4318,30 +3457,14 @@ function totalStars(save) {
   function generateOrderSpec(forceChar = null, isGroup = false) {
     const lvId = game.level.id;
     const w = game.wave;
-
     const charPool =
-      lvId === 2
-        ? ['blogger', 'office', 'rider', 'uncle']
-        : lvId === 3
-        ? ['office', 'rider', 'office', 'uncle']
-        : w === 1
-        ? ['uncle', 'office', 'rider']
-        : ['rider', 'office', 'uncle', 'blogger'];
+      lvId === 2 ? ['blogger', 'office', 'rider', 'uncle'] : lvId === 3 ? ['office', 'rider', 'office', 'uncle'] : w === 1 ? ['uncle', 'office', 'rider'] : ['rider', 'office', 'uncle', 'blogger'];
     const charId = forceChar || pickRandom(charPool);
-
-    const noodlePool =
-      lvId === 2
-        ? ['yimian', 'bian', 'yimian', 'yuan']
-        : w === 1
-        ? ['bian', 'yuan']
-        : ['bian', 'yuan', 'yimian'];
+    const noodlePool = lvId === 2 ? ['yimian', 'bian', 'yimian', 'yuan'] : w === 1 ? ['bian', 'yuan'] : ['bian', 'yuan', 'yimian'];
     const noodle = pickRandom(noodlePool);
-
     const isDelivery = charId === 'rider';
     const orderType = isGroup ? 'group' : isDelivery ? 'delivery' : Math.random() < 0.3 ? 'dinein' : 'takeout';
-
-    // Split soup-noodle requirement
-    const splitChance = lvId === 3 ? 0.72 : isDelivery ? 0.7 : w >= 2 ? 0.55 : 0.35;
+    const splitChance = lvId === 3 ? 0.72 : isDelivery ? 0.68 : w >= 2 ? 0.55 : 0.35;
     const split = orderType !== 'dinein' && Math.random() < splitChance;
 
     const want = {
@@ -4352,24 +3475,13 @@ function totalStars(save) {
       soy: Math.random() < (w >= 2 ? 0.38 : 0.2),
     };
     const forbid = {};
+    if (Math.random() < (lvId === 3 ? 0.55 : 0.36)) forbid.cong = true;
+    else if (Math.random() < 0.45) want.cong = true;
 
-    // Cong / Chili preferences & prohibitions
-    if (Math.random() < (lvId === 3 ? 0.55 : 0.38)) {
-      forbid.cong = true; // 🚫免葱
-    } else if (Math.random() < 0.45) {
-      want.cong = true;
-    }
+    if (Math.random() < (w >= 2 ? 0.46 : 0.24)) want.chili = true;
+    else if (lvId === 3 && Math.random() < 0.32) forbid.chili = true;
 
-    if (Math.random() < (w >= 2 ? 0.48 : 0.25)) {
-      want.chili = true;
-    } else if (lvId === 3 && Math.random() < 0.35) {
-      forbid.chili = true; // 🚫免辣
-    }
-
-    // Ensure at least one topping requested so packing feels engaging
-    if (!want.suansun && !want.cong && !want.chili && !want.egg) {
-      want.suansun = true;
-    }
+    if (!want.suansun && !want.cong && !want.chili && !want.egg) want.suansun = true;
 
     return { charId, noodle, split, orderType, want, forbid, isGroup };
   }
@@ -4378,20 +3490,14 @@ function totalStars(save) {
     let slot = forcedSlot;
     if (slot < 0) {
       const free = [];
-      for (let i = 0; i < 4; i++) {
-        if (!game.customers[i]) free.push(i);
-      }
+      for (let i = 0; i < 4; i++) if (!game.customers[i]) free.push(i);
       if (free.length === 0) return false;
       slot = pickRandom(free);
     }
     const spec = customSpec || generateOrderSpec();
     const char = CHARACTERS[spec.charId];
     const id = game.ticketSeq++;
-    const maxPatience =
-      game.level.patienceBase +
-      (spec.charId === 'rider' ? -4 : 0) +
-      (spec.isGroup ? 10 : 0) -
-      (game.wave - 1) * 3;
+    const maxPatience = game.level.patienceBase + (spec.charId === 'rider' ? -4 : 0) + (spec.isGroup ? 10 : 0) - (game.wave - 1) * 3;
 
     game.customers[slot] = {
       id,
@@ -4405,57 +3511,35 @@ function totalStars(save) {
       split: spec.split,
       want: spec.want,
       forbid: spec.forbid || {},
-      line: spec.customLine || pickRandom(char.lines),
       patience: maxPatience,
       maxPatience,
     };
 
-    if (spec.charId === 'rider') {
-      AudioFX.printer();
-      AudioFX.scooterHorn();
-    } else {
-      AudioFX.printer();
-    }
-
+    if (spec.charId === 'rider') AudioFX.scooterHorn();
+    AudioFX.printer();
     game.dirtyTickets = true;
     game.dirtyHall = true;
     return true;
   }
 
-  // ==================== KITCHEN: UNCLE HUO & PASS SHELF ====================
+  // ==================== UNCLE HUO WOK & PASS SHELF ====================
   function chooseNextWokNoodle() {
-    if (game.shoutQueue.length > 0) {
-      return game.shoutQueue.shift();
-    }
-    // Count needed noodles from active customers minus existing bowls on pass/workbench/tray
+    if (game.shoutQueue.length > 0) return game.shoutQueue.shift();
     const demand = { bian: 0, yuan: 0, yimian: 0 };
-    game.customers.forEach((c) => {
-      if (c) demand[c.noodle]++;
-    });
-    game.passSlots.forEach((p) => {
-      if (p) demand[p.noodle]--;
-    });
+    game.customers.forEach((c) => { if (c) demand[c.noodle]++; });
+    game.passSlots.forEach((p) => { if (p) demand[p.noodle]--; });
     if (game.wb) demand[game.wb.noodle]--;
-    game.tray.forEach((t) => {
-      demand[t.noodle]--;
-    });
+    game.tray.forEach((t) => { demand[t.noodle]--; });
 
-    const needed = Object.entries(demand)
-      .filter(([, count]) => count > 0)
-      .sort((a, b) => b[1] - a[1]);
+    const needed = Object.entries(demand).filter(([, cnt]) => cnt > 0).sort((a, b) => b[1] - a[1]);
     if (needed.length > 0) return needed[0][0];
-
-    // Fallback: pick any active customer noodle or default
     const activeNoodles = game.customers.filter(Boolean).map((c) => c.noodle);
     return activeNoodles.length > 0 ? pickRandom(activeNoodles) : 'bian';
   }
 
   function updateWok(dt) {
     const huoWin = $('#huo-window');
-
-    if (game.huoBoostTimer > 0) {
-      game.huoBoostTimer = Math.max(0, game.huoBoostTimer - dt);
-    }
+    if (game.huoBoostTimer > 0) game.huoBoostTimer = Math.max(0, game.huoBoostTimer - dt);
 
     if (game.huoStrikeTimer > 0) {
       game.huoStrikeTimer -= dt;
@@ -4463,31 +3547,27 @@ function totalStars(save) {
       huoWin.classList.remove('cooking');
       if (game.huoStrikeTimer <= 0) {
         game.huoAnger = 35;
-        huoSay('好咯继续炒！阿琪你收快点啊！');
+        huoPop('继续开火！');
       }
       return;
     }
 
     const freeSlot = game.passSlots.findIndex((s) => s === null);
     if (freeSlot === -1) {
-      // Shelf is FULL — Uncle Huo gets angry!
       huoWin.classList.remove('cooking');
       huoWin.classList.add('angry');
       game.huoAnger = Math.min(100, game.huoAnger + game.stats.huoAngerRate * dt);
-      if (game.huoAnger >= 65 && Math.random() < dt * 0.5) {
-        huoSay('阿琪！窗口4碗全满啦，快打包端走！', true);
-      }
+      if (game.huoAnger >= 65 && Math.random() < dt * 0.5) huoPop('窗口满啦！', true);
       if (game.huoAnger >= 100) {
-        game.huoStrikeTimer = 3.8;
+        game.huoStrikeTimer = 3.6;
         game.rating = Math.max(40, game.rating - 3);
         AudioFX.huoShout();
-        huoSay('摆都摆不下，表舅歇口气先！', true);
-        showToast('🔥 出餐口塞满！火叔暂停出锅 4 秒！');
+        huoPop('歇 4 秒！', true);
+        showToast('🔥 窗口塞满！火叔暂停 4s');
       }
       return;
     }
 
-    // Shelf has room -> cool down anger & cook!
     huoWin.classList.remove('angry');
     huoWin.classList.add('cooking');
     game.huoAnger = Math.max(0, game.huoAnger - 12 * dt);
@@ -4500,11 +3580,7 @@ function totalStars(save) {
     if (game.wokTimer >= cookDur) {
       game.wokTimer = 0;
       const cooked = game.wokNoodle;
-      game.passSlots[freeSlot] = {
-        id: Date.now() + Math.random(),
-        noodle: cooked,
-        fresh: 100,
-      };
+      game.passSlots[freeSlot] = { id: Date.now() + Math.random(), noodle: cooked, fresh: 100 };
       AudioFX.wokServe();
       game.wokNoodle = chooseNextWokNoodle();
       $('#wok-current-label').textContent = NOODLES[game.wokNoodle].name;
@@ -4518,89 +3594,82 @@ function totalStars(save) {
     if (!bowl) return;
     if (game.wb) {
       AudioFX.deliverBad();
-      aqiSay('打包台还有碗粉没装完呢！先封盖装袋！');
+      aqiPop('先封这碗!');
       return;
     }
     game.passSlots[slotIdx] = null;
     game.wb = {
       noodle: bowl.noodle,
-      box: 'normal', // Default to single bowl for crisp speed, 1-click toggles split
+      box: 'normal',
       fresh: bowl.fresh,
       toppings: { suansun: false, cong: false, chili: false, egg: false, soy: false },
     };
     AudioFX.grabBowl();
     game.dirtyPass = true;
     game.dirtyWb = true;
+    game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
-  // ==================== WORKBENCH: BOX, TOPPINGS, HOLD-TO-SEAL ====================
+  // ==================== WORKBENCH & HOLD-TO-SEAL ====================
   function setWbBox(boxType) {
     if (!game || !game.running || !game.wb) return;
     game.wb.box = boxType;
     AudioFX.boxSelect(boxType === 'split');
     game.dirtyWb = true;
+    game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
   function toggleTopping(topId) {
     if (!game || !game.running || game.paused) return;
-    if (!game.wb) {
-      aqiSay('先点上方出餐口的热粉放到打包台哦！');
+    // Allow instant click-to-refill on empty stock bins even without a bowl!
+    if (topId === 'suansun' && game.suansunStock <= 0) {
+      startRefillSuansun();
       return;
     }
-    const already = game.wb.toppings[topId];
-    if (already) {
-      // Allow removing soy milk if toggled by mistake, but toppings once dropped in soup stay (except soy milk!)
+    if (topId === 'egg' && game.eggStock <= 0) {
+      startRefillEgg();
+      return;
+    }
+    if (!game.wb) {
+      AudioFX.click();
+      return;
+    }
+    if (game.wb.toppings[topId]) {
       if (topId === 'soy') {
         game.wb.toppings.soy = false;
         AudioFX.click();
         game.dirtyWb = true;
-      } else {
-        aqiSay(`碗里已经放了${TOPPINGS[topId].name}啦！`);
+        game.dirtyTickets = true;
       }
       return;
     }
 
-    if (topId === 'suansun') {
-      if (game.suansunStock <= 0) {
-        AudioFX.alert();
-        aqiSay('酸笋罐见底了！快点右边“扛桶补酸笋”！');
-        startRefillSuansun();
-        return;
-      }
-      game.suansunStock--;
-    }
-    if (topId === 'egg') {
-      if (game.eggStock <= 0) {
-        AudioFX.alert();
-        aqiSay('炸蛋卖空了！点右边“现炸大酥蛋”！');
-        startRefillEgg();
-        return;
-      }
-      game.eggStock--;
-    }
+    if (topId === 'suansun') game.suansunStock--;
+    if (topId === 'egg') game.eggStock--;
 
     game.wb.toppings[topId] = true;
-    if (topId === 'soy') {
-      AudioFX.pourDrink();
-    } else {
-      const pitchMap = { suansun: 0, cong: 1, chili: 2, egg: 3 };
-      AudioFX.topping(pitchMap[topId] || 0);
-    }
+    if (topId === 'soy') AudioFX.pourDrink();
+    else AudioFX.topping({ suansun: 0, cong: 1, chili: 2, egg: 3 }[topId] || 0);
+
     game.dirtyWb = true;
+    game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
   function startRefillSuansun() {
     if (!game || !game.running || game.suansunRefilling > 0 || game.suansunStock >= game.stats.suansunMax) return;
     game.suansunRefilling = game.stats.suansunRefillDur;
     AudioFX.click();
-    aqiSay('扛一桶新鲜酸笋补满！');
+    aqiPop('补酸笋!');
   }
 
   function startRefillEgg() {
     if (!game || !game.running || game.eggRefilling > 0 || game.eggStock >= game.stats.eggMax) return;
     game.eggRefilling = game.stats.eggRefillDur;
     AudioFX.wokServe();
-    aqiSay('滋啦！现炸金黄大泡蛋！');
+    aqiPop('现炸蛋!');
   }
 
   function scrubSpill() {
@@ -4608,8 +3677,8 @@ function totalStars(save) {
     game.spillHits--;
     AudioFX.wipe();
     if (game.spillHits <= 0) {
-      aqiSay('擦得亮晶晶！速度恢复满血！', true);
-      spawnFloatText('台面擦净！', 410, 470, 'good');
+      spawnFloatText('✨ 擦净!', 400, 460, 'good');
+      aqiPop('干净!', true);
     }
     game.dirtyWb = true;
   }
@@ -4620,15 +3689,16 @@ function totalStars(save) {
     game.sealing = false;
     game.sealProg = 0;
     AudioFX.deliverBad();
-    aqiSay('倒掉重装一碗，下次看清备注呀！');
     game.dirtyWb = true;
+    game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
   function beginSeal() {
     if (!game || !game.running || game.paused || !game.wb) return;
     if (game.tray.length >= game.stats.trayCap) {
       AudioFX.alert();
-      aqiSay('托盘装满啦！先去前厅把粉送掉吧！');
+      aqiPop('托盘满啦!');
       return;
     }
     game.sealing = true;
@@ -4644,29 +3714,24 @@ function totalStars(save) {
     const prog = game.sealProg;
     game.sealProg = 0;
     $('#seal-progress-fill').style.width = '0%';
-
     if (!game.wb) return;
 
-    if (completed || prog >= 0.92) {
-      // Perfect crisp snap seal!
+    if (completed || prog >= 0.90) {
       AudioFX.sealSnap();
       commitWbToTray(true);
-      spawnFloatText('咔哒！完美封口 +¥2', 420, 520, 'good');
-      aqiSay('封得严严实实，一滴不漏！', true);
+      spawnFloatText('🔒 +¥2', 390, 515, 'good');
+      aqiPop('封严实!', true);
     } else if (prog >= 0.22) {
-      // Released too early -> Leaky bag + soup spill hazard!
       AudioFX.spill();
       commitWbToTray(false);
-      if (game.spillHits === 0) {
-        game.spillHits = 2;
-      }
-      spawnFloatText('⚠️ 盖子松了！漏汤洒台面！', 420, 500, 'bad');
-      aqiSay('哎呀手滑松太早！汤漏台面啦快拿抹布擦！');
+      if (game.spillHits === 0) game.spillHits = 2;
+      spawnFloatText('💥 漏汤!', 390, 500, 'bad');
+      aqiPop('快擦油!');
     } else {
-      // Brief accidental tap -> remind gently without punishing
-      aqiSay('按住封盖按钮别松手，等进度条压满哦！');
+      spawnFloatText('按住不放!', 390, 515, '');
     }
     game.dirtyWb = true;
+    updateTutorialPointer();
   }
 
   function commitWbToTray(sealedWell) {
@@ -4686,52 +3751,25 @@ function totalStars(save) {
     game.dirtyHall = true;
   }
 
-  // ==================== MATCHING & DELIVERY IN FRONT HALL ====================
+  // ==================== DELIVERY ====================
   function evaluateBagForCustomer(bag, cust) {
-    if (bag.noodle !== cust.noodle) {
-      return { ok: false, score: -1, reasons: ['粉类错了'] };
-    }
+    if (bag.noodle !== cust.noodle) return { ok: false, score: -1, reasons: ['粉错了'] };
     const reasons = [];
     let deductions = 0;
-
-    if (cust.split && bag.box !== 'split') {
-      deductions += 2;
-      reasons.push('没做汤粉分离');
-    }
+    if (cust.split && bag.box !== 'split') { deductions += 2; reasons.push('要分离'); }
     for (const [k, req] of Object.entries(cust.want)) {
-      if (req && !bag.toppings[k]) {
-        deductions += 1;
-        reasons.push(`漏放${TOPPINGS[k].name}`);
-      }
+      if (req && !bag.toppings[k]) { deductions += 1; reasons.push(`缺${TOPPINGS[k].icon}`); }
     }
     for (const [k, forb] of Object.entries(cust.forbid || {})) {
-      if (forb && bag.toppings[k]) {
-        deductions += 2;
-        reasons.push(`说了免${TOPPINGS[k].name}`);
-      }
+      if (forb && bag.toppings[k]) { deductions += 2; reasons.push(`免${TOPPINGS[k].icon}`); }
     }
-    if (bag.leaky) {
-      deductions += 2;
-      reasons.push('盖子没压紧漏汤');
-    }
-    if (bag.fresh < 28 && bag.box !== 'split') {
-      deductions += 2;
-      reasons.push('粉都泡坨了');
-    }
-
-    return {
-      ok: true,
-      perfect: deductions === 0,
-      deductions,
-      score: 100 - deductions * 20,
-      reasons,
-    };
+    if (bag.leaky) { deductions += 2; reasons.push('漏汤'); }
+    if (bag.fresh < 28 && bag.box !== 'split') { deductions += 2; reasons.push('泡坨'); }
+    return { ok: true, perfect: deductions === 0, deductions, score: 100 - deductions * 20, reasons };
   }
 
   function findBestTrayIdxForCustomer(cust) {
-    if (game.selectedTrayIdx >= 0 && game.tray[game.selectedTrayIdx]) {
-      return game.selectedTrayIdx;
-    }
+    if (game.selectedTrayIdx >= 0 && game.tray[game.selectedTrayIdx]) return game.selectedTrayIdx;
     let bestIdx = -1;
     let bestScore = -999;
     game.tray.forEach((bag, idx) => {
@@ -4748,95 +3786,64 @@ function totalStars(save) {
     if (!game || !game.running || game.paused) return;
     const cust = game.customers[slotIdx];
     if (!cust) return;
-
     if (game.tray.length === 0) {
       AudioFX.alert();
-      aqiSay('托盘是空的呢！快回打包台装粉！');
+      aqiPop('去打包台!');
       return;
     }
-
     const trayIdx = findBestTrayIdxForCustomer(cust);
     if (trayIdx < 0) {
       AudioFX.deliverBad();
-      aqiSay(`托盘里没有${NOODLES[cust.noodle].name}哦！先回打包台装！`);
+      aqiPop(`缺${NOODLES[cust.noodle].name}!`);
       return;
     }
 
     const bag = game.tray[trayIdx];
     const ev = evaluateBagForCustomer(bag, cust);
     const slotX = 250 + slotIdx * 280;
-
     if (!ev.ok) {
       AudioFX.deliverBad();
-      aqiSay(`哎呀点错了，这位要的是${NOODLES[cust.noodle].name}！`);
       game.selectedTrayIdx = -1;
       game.dirtyTray = true;
       return;
     }
 
-    // Consume bag
     game.tray.splice(trayIdx, 1);
     game.selectedTrayIdx = -1;
 
-    // Calculate pay
     let basePrice = NOODLES[cust.noodle].price;
-    Object.keys(TOPPINGS).forEach((k) => {
-      if (bag.toppings[k]) basePrice += TOPPINGS[k].price;
-    });
+    Object.keys(TOPPINGS).forEach((k) => { if (bag.toppings[k]) basePrice += TOPPINGS[k].price; });
 
     const char = CHARACTERS[cust.charId];
     if (ev.perfect) {
       game.combo++;
       game.maxCombo = Math.max(game.maxCombo, game.combo);
       game.perfectCount++;
-      const speedTip = cust.patience / cust.maxPatience > 0.55 ? 4 : 2;
-      const sealTip = bag.sealed ? 2 : 0;
-      const comboTip = Math.min(8, Math.max(0, game.combo - 1) * 2);
-      const earned = basePrice + speedTip + sealTip + comboTip;
+      const tip = (cust.patience / cust.maxPatience > 0.55 ? 4 : 2) + (bag.sealed ? 2 : 0) + Math.min(8, Math.max(0, game.combo - 1) * 2);
+      const earned = basePrice + tip;
       game.money += earned;
-      game.tips += speedTip + sealTip + comboTip;
+      game.tips += tip;
       game.rating = Math.min(100, game.rating + 1);
 
       AudioFX.deliverGood(game.combo);
-      spawnFloatText(`+¥${earned} 完美！`, slotX, 230, 'good');
-      if (game.combo >= 2) {
-        spawnFloatText(`🔥 老友连击 x${game.combo}`, slotX, 185, 'combo');
-      }
-      aqiSay(pickRandom(['稳稳当当！下一个！', '谢谢惠顾，趁热嗦粉哦！', '手速在线，五星预定！']), true);
+      spawnFloatText(`+¥${earned} ✨`, slotX, 230, 'good');
+      if (game.combo >= 2) spawnFloatText(`🔥 x${game.combo}`, slotX, 185, 'combo');
+      aqiPop('完美!', true);
 
-      if (game.reviews.length < 6) {
-        game.reviews.push({
-          img: char.img,
-          who: char.name,
-          text: pickRandom(char.happyLines),
-          good: true,
-        });
-      }
-
-      if (cust.isGroup && game.groupTracker.active) {
-        game.groupTracker.perfect++;
-      }
+      if (game.reviews.length < 4) game.reviews.push({ img: char.img, text: pickRandom(char.happyLines), good: true });
+      if (cust.isGroup && game.groupTracker.active) game.groupTracker.perfect++;
     } else {
       game.combo = 0;
       const earned = Math.max(6, basePrice - ev.deductions * 3);
       game.money += earned;
       game.rating = Math.max(30, game.rating - Math.min(12, ev.deductions * 4));
       AudioFX.deliverBad();
-      const why = ev.reasons.slice(0, 2).join('、');
-      spawnFloatText(`+¥${earned} (${why})`, slotX, 230, 'bad');
-      aqiSay(`糟了：${why}…下次一定看清小票！`);
-
-      if (game.reviews.length < 6) {
-        game.reviews.push({
-          img: char.img,
-          who: char.name,
-          text: `${pickRandom(char.angryLines)}（${why}）`,
-          good: false,
-        });
-      }
+      const why = ev.reasons.slice(0, 2).join(' ');
+      spawnFloatText(`+¥${earned} ${why}`, slotX, 230, 'bad');
+      aqiPop(why);
+      if (game.reviews.length < 4) game.reviews.push({ img: char.img, text: `${pickRandom(char.angryLines)}`, good: false });
     }
 
-    // Track group order bonus
     if (cust.isGroup && game.groupTracker.active) {
       game.groupTracker.done++;
       if (game.groupTracker.done >= game.groupTracker.total) {
@@ -4844,59 +3851,51 @@ function totalStars(save) {
         if (game.groupTracker.perfect >= game.groupTracker.total) {
           game.money += 30;
           AudioFX.victory();
-          showToast('🎉 写字楼团建 3 连单全完美！老友打包王奖励 +¥30！');
-          spawnFloatText('团建全完美 +¥30!', 640, 210, 'combo');
+          showToast('🎉 团建全完美 +¥30!');
+          spawnFloatText('+¥30!', 640, 210, 'combo');
         }
       }
     }
 
-    // Spawn empty dine-in bowl occasionally for +¥3 cleanup bonus!
     if (cust.orderType === 'dinein' && game.dirtyBowls.length < 3) {
       game.dirtyBowls.push({ id: Date.now() + Math.random() });
       game.dirtyBowlsFlag = true;
     }
 
     game.ordersDone++;
+    if (game.tutorialActive) {
+      game.tutorialActive = false;
+      game.spawnTimer = 1.0; // Bring next wave smoothly once first order clicks!
+    }
     game.customers[slotIdx] = null;
     game.dirtyTray = true;
     game.dirtyTickets = true;
     game.dirtyHall = true;
+    updateTutorialPointer();
 
-    // Check target completion!
-    if (game.ordersDone >= game.level.targetOrders) {
-      finishShift();
-    }
+    if (game.ordersDone >= game.level.targetOrders) finishShift();
   }
 
   function useRadishSoothe() {
     if (!game || !game.running || game.radishCd > 0) return;
-    // Find most impatient customer
     let target = null;
-    let lowestRatio = 2;
+    let lowest = 2;
     game.customers.forEach((c) => {
-      if (c) {
-        const r = c.patience / c.maxPatience;
-        if (r < lowestRatio) {
-          lowestRatio = r;
-          target = c;
-        }
+      if (c && c.patience / c.maxPatience < lowest) {
+        lowest = c.patience / c.maxPatience;
+        target = c;
       }
     });
-    if (!target) {
-      aqiSay('前厅暂时没人等餐哦，酸萝卜先留着！');
-      return;
-    }
+    if (!target) return;
     target.patience = Math.min(target.maxPatience, target.patience + target.maxPatience * 0.36);
     game.radishCd = 8.0;
     AudioFX.deliverGood(1);
-    const slotX = 250 + target.slot * 280;
-    spawnFloatText('🥕 酸萝卜续命 +35%耐心！', slotX, 240, 'good');
-    aqiSay(`阿叔/小哥先吃碟免费酸萝卜，马上出餐！`, true);
+    spawnFloatText('🥕 +35%', 250 + target.slot * 280, 240, 'good');
     game.dirtyHall = true;
     game.dirtyTickets = true;
   }
 
-  // ==================== SCRIPTED PEAK-HOUR CRISES ====================
+  // ==================== COMPACT VISUAL CRISES ====================
   function triggerBloggerCrisis() {
     game.bloggerDone = true;
     game.crisisActive = true;
@@ -4905,33 +3904,17 @@ function totalStars(save) {
     AudioFX.alert();
     AudioFX.huoShout();
 
-    $('#crisis-title').textContent = '直播网红堵窗口：“免酸笋免豆豉免蒜免辣！”';
-    $('#crisis-left-img').src = window.__PACKED_ASSETS['assets/img/char_blogger.png'];
-    $('#crisis-left-line').textContent =
-      '“家人们谁懂啊！打卡南宁老字号！小姐姐给我来份老友粉——但我吃不了臭和辣，帮我免酸笋、免豆豉、免蒜、免辣椒，多拍点锅气哈！”';
-    $('#crisis-right-img').src = window.__PACKED_ASSETS['assets/img/char_uncle_huo.png'];
-    $('#crisis-right-line').textContent =
-      '“咩话？！免酸笋免豆豉免蒜免辣？！你让他去隔壁点碗白粥算了咧！拿走你的补光灯别晃我眼睛！”';
-
     const choices = $('#crisis-choices');
     choices.innerHTML = '';
 
     const optA = document.createElement('button');
     optA.className = 'choice-btn';
-    optA.innerHTML = `
-      <b>🥤 方案 A：阿琪甜妹高情商救场</b>
-      <span>递杯招牌冰豆浆 + 推荐鲜甜“清汤猪杂伊面”，顺手把他请到门口打卡位不挡通道！</span>
-      <span class="choice-effect">效果：好评 +8% · 网红打赏 +¥25 · 瞬间疏通</span>
-    `;
+    optA.innerHTML = `<span class="cb-big-ico">🥛</span><b>送杯冰豆浆</b><span class="choice-effect">+¥25 · 好评 +8%</span>`;
     optA.addEventListener('click', () => resolveBloggerCrisis('smooth'));
 
     const optB = document.createElement('button');
     optB.className = 'choice-btn';
-    optB.innerHTML = `
-      <b>🔥 方案 B：力挺表舅硬核科普怼回</b>
-      <span>“靓仔，没酸笋豆豉那不叫老友粉，叫骨头汤煮河粉咧！要吃正宗老友味请看菜单！”</span>
-      <span class="choice-effect">效果：火叔狂喜！怒气清零 + 爆炒加速 20 秒（好评微降 2%）</span>
-    `;
+    optB.innerHTML = `<span class="cb-big-ico">🔥</span><b>硬核怼回去</b><span class="choice-effect">火叔加速 20s</span>`;
     optB.addEventListener('click', () => resolveBloggerCrisis('roast'));
 
     choices.appendChild(optA);
@@ -4949,29 +3932,17 @@ function totalStars(save) {
       game.money += 25;
       game.rating = Math.min(100, game.rating + 8);
       AudioFX.deliverGood(3);
-      showToast('✨ 阿琪高情商救场成功！博主狂夸 +¥25，好评率 +8%！');
-      aqiSay('一杯冰豆浆搞定直播大哥，表舅消消气~', true);
-      game.reviews.unshift({
-        img: window.__PACKED_ASSETS['assets/img/char_blogger.png'],
-        who: '探店达人',
-        text: '打包妹子阿琪情商绝了！冰豆浆好喝，清汤猪杂面鲜掉眉毛！',
-        good: true,
-      });
+      showToast('✨ 救场成功 +¥25 · 好评 +8%');
     } else if (choice === 'roast') {
       game.huoAnger = 0;
       game.huoStrikeTimer = 0;
       game.huoBoostTimer = 20;
       game.rating = Math.max(40, game.rating - 2);
       AudioFX.wokServe();
-      showToast('🔥 表舅大呼解气！火叔进入【猛火狂飙】出锅加速 20 秒！');
-      huoSay('还是阿琪懂老友粉的灵魂！表舅给你加速爆炒！');
-      aqiSay('哈哈表舅火力全开了，趁机猛冲一波！', true);
+      showToast('🔥 火叔狂喜！爆炒加速 20s');
     } else {
-      // Timeout
       game.rating = Math.max(40, game.rating - 5);
-      game.huoAnger = Math.min(100, game.huoAnger + 25);
       AudioFX.deliverBad();
-      showToast('💥 犹豫太久堵了窗口！好评 -5%');
     }
   }
 
@@ -4983,7 +3954,6 @@ function totalStars(save) {
     AudioFX.alert();
     $('#global-urgent-banner').classList.remove('hidden');
     $('#chase-event-layer').classList.remove('hidden');
-    aqiSay('糟了！实习骑手拎错 #38 特辣单了！快切前厅拦住他！');
   }
 
   function interceptWrongRider() {
@@ -4994,21 +3964,20 @@ function totalStars(save) {
     game.money += 20;
     game.rating = Math.min(100, game.rating + 6);
     AudioFX.deliverGood(4);
-    spawnFloatText('🛵 拦截成功换回#38！+¥20', 640, 150, 'combo');
-    showToast('👏 阿琪百米冲刺截停实习骑手！换回 #38/#83，应急奖金 +¥20！');
-    aqiSay('呼…差点把特辣猪杂送给宝宝餐，吓死我咯！', true);
+    spawnFloatText('🛵 拦截成功 +¥20!', 640, 150, 'combo');
+    aqiPop('拦住啦!', true);
   }
 
   function triggerGroupOrderWave() {
     game.groupSpawned = true;
     game.groupTracker = { active: true, total: 3, done: 0, perfect: 0 };
-    showToast('📋 写字楼行政一口气下了 3 份团建单！全完美奖励 +¥30！');
+    showToast('📋 3 连团建单！全对 +¥30');
     AudioFX.printer();
 
     const presets = [
-      { charId: 'office', noodle: 'bian', split: true, orderType: 'group', isGroup: true, groupIndex: 1, want: { suansun: true, cong: false, chili: false, egg: true, soy: false }, forbid: { cong: true }, customLine: '团建单1/3：扁粉分离加炸蛋，千万免葱！' },
-      { charId: 'office', noodle: 'yuan', split: false, orderType: 'group', isGroup: true, groupIndex: 2, want: { suansun: true, cong: true, chili: false, egg: false, soy: true }, forbid: { chili: true }, customLine: '团建单2/3：圆粉多酸笋加葱配豆浆，免辣！' },
-      { charId: 'office', noodle: 'yimian', split: true, orderType: 'group', isGroup: true, groupIndex: 3, want: { suansun: true, cong: false, chili: true, egg: true, soy: false }, forbid: {}, customLine: '团建单3/3：老友伊面分离加炸蛋小米辣！' },
+      { charId: 'office', noodle: 'bian', split: true, orderType: 'group', isGroup: true, groupIndex: 1, want: { suansun: true, cong: false, chili: false, egg: true, soy: false }, forbid: { cong: true } },
+      { charId: 'office', noodle: 'yuan', split: false, orderType: 'group', isGroup: true, groupIndex: 2, want: { suansun: true, cong: true, chili: false, egg: false, soy: true }, forbid: { chili: true } },
+      { charId: 'office', noodle: 'yimian', split: true, orderType: 'group', isGroup: true, groupIndex: 3, want: { suansun: true, cong: false, chili: true, egg: true, soy: false }, forbid: {} },
     ];
 
     let spawned = 0;
@@ -5022,34 +3991,31 @@ function totalStars(save) {
     if (spawned === 0) game.groupTracker.active = false;
   }
 
-  // ==================== MAIN 60FPS LOOP ====================
+  // ==================== 60FPS MAIN LOOP ====================
   function loop(ts) {
     if (!game || !game.running) return;
-    const rawDt = (ts - lastTs) / 1000;
+    const dt = Math.min(0.08, Math.max(0, (ts - lastTs) / 1000));
     lastTs = ts;
-    const dt = Math.min(0.08, Math.max(0, rawDt));
 
     if (!game.paused) {
       if (game.crisisActive) {
-        // Count down crisis choice timer while pausing shift stress
         game.crisisTimer -= dt;
         $('#crisis-timer').textContent = Math.max(0, Math.ceil(game.crisisTimer));
-        if (game.crisisTimer <= 0) {
-          resolveBloggerCrisis('timeout');
-        }
+        if (game.crisisTimer <= 0) resolveBloggerCrisis('timeout');
       } else {
         tickSimulation(dt);
       }
     }
-
     rafId = requestAnimationFrame(loop);
   }
 
   function tickSimulation(dt) {
     const lv = game.level;
-    game.elapsed += dt;
+    // Pause pressure clock gently during the 1st guided tutorial bowl!
+    if (!game.tutorialActive) {
+      game.elapsed += dt;
+    }
 
-    // 1. Wave progression & Rain intensity
     const progress = Math.max(game.elapsed / lv.durationSec, game.ordersDone / lv.targetOrders);
     const newWave = progress < 0.28 ? 1 : progress < 0.62 ? 2 : 3;
     if (newWave !== game.wave) {
@@ -5058,31 +4024,24 @@ function totalStars(save) {
       AudioFX.setBgmMode(`wave${newWave}`);
       if (newWave === 2) {
         AudioFX.printer();
-        showToast('🌧️ Wave 2 暴雨突袭！外卖打印机暴走，骑手大军来袭！');
-        aqiSay('暴雨下来咯，外卖单响爆了！稳住手速！');
+        showToast('🌧️ Wave 2 · 暴雨爆单!');
       } else if (newWave === 3) {
         AudioFX.scooterHorn();
-        showToast('🔥 Wave 3 终极午高峰修罗场！全员加速冲刺！');
-        huoSay('顶住最后半小时！火叔开猛火啦！');
+        showToast('🔥 Wave 3 · 修罗场加速!');
       }
     }
 
-    // 2. Trigger scripted events cleanly
     if (lv.hasBloggerCrisis && !game.bloggerDone && progress >= 0.36) {
       triggerBloggerCrisis();
       return;
     }
     if (lv.hasGroupOrder && !game.groupSpawned && progress >= 0.52) {
-      const freeCount = game.customers.filter((c) => !c).length;
-      if (freeCount >= 2) {
-        triggerGroupOrderWave();
-      }
+      if (game.customers.filter((c) => !c).length >= 2) triggerGroupOrderWave();
     }
     if (lv.hasChaseCrisis && !game.chaseDone && progress >= 0.66) {
       triggerRiderChaseCrisis();
     }
 
-    // 3. Chase crisis timer
     if (game.chaseActive) {
       game.chaseTimer -= dt;
       const secStr = Math.max(0, game.chaseTimer).toFixed(1);
@@ -5095,48 +4054,44 @@ function totalStars(save) {
         game.money = Math.max(0, game.money - 15);
         game.rating = Math.max(30, game.rating - 8);
         AudioFX.deliverBad();
-        showToast('💥 没拦住骑手！赔单 -¥15，好评率 -8%！');
+        showToast('💥 没拦住 #38 (-¥15)');
       }
     }
 
-    // 4. Spawn new customers
-    game.spawnTimer -= dt;
-    const activeCusts = game.customers.filter(Boolean).length;
-    const maxConcurrent = game.wave === 1 ? 2 : game.wave === 2 ? 3 : 4;
-    if (game.spawnTimer <= 0 && activeCusts < maxConcurrent && game.ordersDone + activeCusts < lv.targetOrders + 3) {
-      spawnCustomer();
-      game.spawnTimer = lv.spawnInterval[game.wave - 1] * (0.85 + Math.random() * 0.3);
+    // Spawn customers (wait until tutorial 1st bowl finishes so player isn't overwhelmed!)
+    if (!game.tutorialActive) {
+      game.spawnTimer -= dt;
+      const activeCusts = game.customers.filter(Boolean).length;
+      const maxConcurrent = game.wave === 1 ? 2 : game.wave === 2 ? 3 : 4;
+      if (game.spawnTimer <= 0 && activeCusts < maxConcurrent && game.ordersDone + activeCusts < lv.targetOrders + 3) {
+        spawnCustomer();
+        game.spawnTimer = lv.spawnInterval[game.wave - 1] * (0.85 + Math.random() * 0.3);
+      }
     }
 
-    // 5. Update Uncle Huo wok & pass shelf mushiness
     updateWok(dt);
     let passChanged = false;
     game.passSlots.forEach((b) => {
-      if (b) {
-        const rate = NOODLES[b.noodle].mushRate * 2.1;
-        b.fresh = Math.max(5, b.fresh - rate * dt);
+      if (b && !game.tutorialActive) {
+        b.fresh = Math.max(5, b.fresh - NOODLES[b.noodle].mushRate * 2.1 * dt);
         passChanged = true;
       }
     });
 
-    // 6. Workbench mushiness & Hold-to-Seal
-    if (game.wb && game.wb.box !== 'split') {
+    if (game.wb && game.wb.box !== 'split' && !game.tutorialActive) {
       game.wb.fresh = Math.max(5, game.wb.fresh - NOODLES[game.wb.noodle].mushRate * 2.2 * dt);
     }
+
     if (game.sealing && game.wb) {
       const slowFactor = game.spillHits > 0 ? 0.58 : 1.0;
       game.sealProg += (dt * slowFactor) / game.stats.sealDur;
       $('#seal-progress-fill').style.width = `${Math.min(100, game.sealProg * 100)}%`;
-      if (game.sealProg >= 1.0) {
-        endSeal(true);
-      }
+      if (game.sealProg >= 1.0) endSeal(true);
     }
 
-    // 7. Refill timers
     if (game.suansunRefilling > 0) {
       game.suansunRefilling -= dt;
-      const pct = Math.min(100, (1 - game.suansunRefilling / game.stats.suansunRefillDur) * 100);
-      $('#refill-suansun-bar').style.width = `${pct}%`;
+      $('#refill-suansun-bar').style.width = `${Math.min(100, (1 - game.suansunRefilling / game.stats.suansunRefillDur) * 100)}%`;
       if (game.suansunRefilling <= 0) {
         game.suansunRefilling = 0;
         game.suansunStock = game.stats.suansunMax;
@@ -5147,8 +4102,7 @@ function totalStars(save) {
     }
     if (game.eggRefilling > 0) {
       game.eggRefilling -= dt;
-      const pct = Math.min(100, (1 - game.eggRefilling / game.stats.eggRefillDur) * 100);
-      $('#refill-egg-bar').style.width = `${pct}%`;
+      $('#refill-egg-bar').style.width = `${Math.min(100, (1 - game.eggRefilling / game.stats.eggRefillDur) * 100)}%`;
       if (game.eggRefilling <= 0) {
         game.eggRefilling = 0;
         game.eggStock = game.stats.eggMax;
@@ -5158,20 +4112,17 @@ function totalStars(save) {
       }
     }
 
-    // 8. Tray mushiness (only non-split bags lose freshness!)
     game.tray.forEach((bag) => {
-      if (bag.box !== 'split') {
+      if (bag.box !== 'split' && !game.tutorialActive) {
         bag.fresh = Math.max(5, bag.fresh - NOODLES[bag.noodle].mushRate * 2.4 * dt);
       }
     });
 
-    // 9. Front hall customer patience & radish cooldown
-    if (game.radishCd > 0) {
-      game.radishCd = Math.max(0, game.radishCd - dt);
-    }
+    if (game.radishCd > 0) game.radishCd = Math.max(0, game.radishCd - dt);
+
     let custTimedOut = false;
     game.customers.forEach((c, idx) => {
-      if (!c) return;
+      if (!c || game.tutorialActive) return;
       c.patience -= dt;
       if (c.patience <= 0) {
         custTimedOut = true;
@@ -5179,15 +4130,7 @@ function totalStars(save) {
         game.combo = 0;
         game.rating = Math.max(25, game.rating - 10);
         AudioFX.deliverBad();
-        showToast(`😡 ${c.name} 等太久气走啦！好评 -10%`);
-        if (game.reviews.length < 6) {
-          game.reviews.push({
-            img: CHARACTERS[c.charId].img,
-            who: c.name,
-            text: '高峰期等太久饿扁了，先走一步！',
-            good: false,
-          });
-        }
+        showToast(`😡 ${c.name} 气走啦! (-10%)`);
       }
     });
     if (custTimedOut) {
@@ -5195,13 +4138,11 @@ function totalStars(save) {
       game.dirtyTickets = true;
     }
 
-    // 10. Shift end by timer
     if (game.elapsed >= lv.durationSec) {
       finishShift();
       return;
     }
 
-    // 11. Smooth UI updates
     updateLiveMeters();
     if (passChanged) updatePassMushBars();
     if (game.dirtyTickets) renderTickets();
@@ -5212,11 +4153,13 @@ function totalStars(save) {
     if (game.dirtyBowlsFlag) renderDirtyBowls();
   }
 
-  // ==================== FINISH SHIFT & SETTLEMENT ====================
+  // ==================== FINISH & SETTLEMENT ====================
   function finishShift() {
     if (!game || game.ended) return;
     game.ended = true;
     game.running = false;
+    $('#tut-pointer').classList.add('hidden');
+    clearTutGlow();
     AudioFX.setRainIntensity(0);
     AudioFX.setBgmMode('title');
     $('#global-urgent-banner').classList.add('hidden');
@@ -5239,50 +4182,40 @@ function totalStars(save) {
     if (ratio >= 0.85 && game.rating >= 75) stars = 2;
     if (ratio >= 1.0 && game.rating >= 85) stars = 3;
 
-    // Save progress!
     save.coins += game.money;
     save.totalServed += game.ordersDone;
     save.levelStars[lv.id] = Math.max(save.levelStars[lv.id] || 0, stars);
     writeSave(save);
 
     AudioFX.victory();
-    $('#result-level-label').textContent = lv.name;
-    $('#result-headline').textContent =
-      stars === 3 ? '🏆 午高峰完美封神！阿琪无敌！' : stars === 2 ? '✨ 爆单稳稳接住！干得漂亮！' : stars === 1 ? '👍 勉强扛过高峰，升级装备会更爽！' : '😅 高峰期太猛啦，升级再来战！';
+    $('#result-level-label').textContent = `${lv.code} · ${lv.name}`;
+    $('#result-headline').textContent = stars === 3 ? '🏆 完美收官！' : stars >= 2 ? '✨ 干得漂亮！' : stars === 1 ? '👍 顺利过关！' : '😅 再来一局！';
     $('#result-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    $('#res-orders').textContent = `${game.ordersDone} / ${lv.targetOrders} 单`;
-    $('#res-money').textContent = `¥${game.money} (含小费 ¥${game.tips})`;
+    $('#res-orders').textContent = `${game.ordersDone}/${lv.targetOrders}`;
+    $('#res-money').textContent = `¥${game.money}`;
     $('#res-combo').textContent = `x${game.maxCombo}`;
     $('#res-rating').textContent = `${Math.round(game.rating)}%`;
-    $('#res-earned').textContent = `+¥${game.money}`;
 
-    // Build reviews wall
     const revWrap = $('#res-reviews-list');
     revWrap.innerHTML = '';
     const revs =
       game.reviews.length > 0
-        ? game.reviews.slice(0, 3)
-        : [{ img: window.__PACKED_ASSETS['assets/img/char_local_uncle.png'], who: '拖鞋阿叔', text: '阿琪妹加油，多练两把就是打包战神咯！', good: true }];
+        ? game.reviews.slice(0, 2)
+        : [{ img: window.__PACKED_ASSETS['assets/img/char_local_uncle.png'], text: '阿琪手速越来越快咯！', good: true }];
     revs.forEach((r) => {
       const div = document.createElement('div');
       div.className = 'review-item';
-      div.innerHTML = `
-        <img src="${r.img}" alt="${r.who}" />
-        <div>
-          <b>${r.good ? '👍' : '😅'} ${r.who}：</b>“${r.text}”
-        </div>
-      `;
+      div.innerHTML = `<img src="${r.img}" alt="评价" /><span>${r.good ? '👍' : '😅'} “${r.text}”</span>`;
       revWrap.appendChild(div);
     });
 
     const nextLv = LEVELS.find((l) => l.id === lv.id + 1);
     const nextUnlocked = nextLv && totalStars(save) >= nextLv.unlockStars;
-    $('#btn-res-next').textContent = nextUnlocked ? `▶ 挑战${nextLv.code}` : '🏠 返回主菜单';
-
+    $('#btn-res-next').textContent = nextUnlocked ? `▶ ${nextLv.code}` : '🏠 首页';
     $('#modal-result').classList.remove('hidden');
   }
 
-  // ==================== RENDERING FUNCTIONS ====================
+  // ==================== VISUAL RENDERING ====================
   function renderAll() {
     renderTickets();
     renderPassShelf();
@@ -5293,20 +4226,25 @@ function totalStars(save) {
     updateLiveMeters();
   }
 
-  function formatOrderChips(order) {
-    const chips = [];
-    chips.push(`<span class="chip noodle">${NOODLES[order.noodle].name}</span>`);
-    if (order.split) chips.push(`<span class="chip split">🍱汤粉分离</span>`);
+  // Pure Visual Order Icons (with optional live workbench green-checkmark sync!)
+  function formatOrderIcons(order, big = false, syncWb = false) {
+    const wb = syncWb && game.wb && game.wb.noodle === order.noodle ? game.wb : null;
+    const parts = [];
+    parts.push(`<span class="oi-noodle ${order.noodle} ${wb ? 'done' : ''}">${NOODLES[order.noodle].short}</span>`);
+    if (order.split) {
+      parts.push(`<span class="oi-ico split ${wb && wb.box === 'split' ? 'done' : ''}">🍱</span>`);
+    }
     Object.entries(order.want).forEach(([k, v]) => {
       if (v) {
         const cls = k === 'soy' ? 'soy' : '';
-        chips.push(`<span class="chip ${cls}">${TOPPINGS[k].icon}${TOPPINGS[k].name}</span>`);
+        const isDone = wb && wb.toppings[k] ? 'done' : '';
+        parts.push(`<span class="oi-ico ${cls} ${isDone}">${TOPPINGS[k].icon}</span>`);
       }
     });
     Object.entries(order.forbid || {}).forEach(([k, v]) => {
-      if (v) chips.push(`<span class="chip no">🚫免${TOPPINGS[k].name}</span>`);
+      if (v) parts.push(`<span class="oi-ico forbid">${TOPPINGS[k].icon}</span>`);
     });
-    return chips.join('');
+    return `<div class="order-icons ${big ? 'big' : ''}">${parts.join('')}</div>`;
   }
 
   function hasMatchingBagInTray(cust) {
@@ -5321,10 +4259,10 @@ function totalStars(save) {
     game.dirtyTickets = false;
     const list = $('#ticket-list');
     const active = game.customers.filter(Boolean).sort((a, b) => a.patience / a.maxPatience - b.patience / b.maxPatience);
-    $('#ticket-count-badge').textContent = `${active.length}单`;
+    $('#ticket-count-badge').textContent = active.length;
 
     if (active.length === 0) {
-      list.innerHTML = `<div class="ticket-empty">打印机歇息中…马上来单！</div>`;
+      list.innerHTML = `<div class="ticket-empty">待接单…</div>`;
       return;
     }
 
@@ -5332,16 +4270,19 @@ function totalStars(save) {
       .map((c) => {
         const ready = hasMatchingBagInTray(c);
         const pct = Math.max(0, Math.min(100, (c.patience / c.maxPatience) * 100));
+        const char = CHARACTERS[c.charId];
         const tagCls = c.isGroup ? 'group' : c.orderType === 'delivery' ? 'delivery' : '';
-        const tagLabel = c.isGroup ? `团建${c.groupIndex}` : c.orderType === 'delivery' ? `外卖 #${c.id}` : c.orderType === 'dinein' ? `堂食 #${c.id}` : `自提 #${c.id}`;
-        const urgent = pct < 32;
+        const tagTxt = c.isGroup ? `团${c.groupIndex}` : c.orderType === 'delivery' ? `🛵` : `#${c.id}`;
         return `
-        <div class="ticket-item ${ready ? 'matched-ready' : ''} ${urgent ? 'urgent' : ''}" data-tid="${c.id}">
-          <div class="tk-top">
-            <span class="tk-tag ${tagCls}">${tagLabel} · ${c.name}</span>
-            ${ready ? `<span class="tk-status-ok">✔ 托盘已备好</span>` : ''}
+        <div class="ticket-item ${ready ? 'matched-ready' : ''} ${pct < 32 ? 'urgent' : ''}" data-tid="${c.id}">
+          <div class="tk-main">
+            <div class="tk-ava-wrap">
+              <img class="tk-ava" src="${char.img}" alt="${char.name}" />
+              <span class="tk-mini-tag ${tagCls}">${tagTxt}</span>
+            </div>
+            ${formatOrderIcons(c, false, !ready)}
+            ${ready ? `<span class="tk-ready-stamp">✅</span>` : ''}
           </div>
-          <div class="tk-chips">${formatOrderChips(c)}</div>
           <div class="tk-patience-bar">
             <div class="tk-patience-fill" style="width:${pct}%;background:${pct < 32 ? '#e23c32' : pct < 60 ? '#f5b82e' : '#2bb673'}"></div>
           </div>
@@ -5358,17 +4299,13 @@ function totalStars(save) {
       const bowl = game.passSlots[idx];
       if (!bowl) {
         el.className = 'pass-slot';
-        el.innerHTML = `<span class="pass-empty-label">出餐位 ${idx + 1}</span>`;
+        el.innerHTML = '';
       } else {
-        const isNeeded = neededNoodles.has(bowl.noodle);
-        el.className = `pass-slot filled ${isNeeded ? 'needed' : ''}`;
+        el.className = `pass-slot filled ${neededNoodles.has(bowl.noodle) ? 'needed' : ''}`;
         el.innerHTML = `
           <div class="pass-bowl-top">
             <img src="${window.__PACKED_ASSETS['assets/img/dish_laoyoufen.png']}" alt="热粉" class="pass-bowl-img" />
-            <div>
-              <div class="pass-noodle-name">${NOODLES[bowl.noodle].name}</div>
-              <div class="pass-sub">点我装盒</div>
-            </div>
+            <span class="pass-noodle-name">${NOODLES[bowl.noodle].name}</span>
           </div>
           <div class="pass-mush-bar"><div class="pass-mush-fill" style="width:${bowl.fresh}%"></div></div>
         `;
@@ -5392,41 +4329,37 @@ function totalStars(save) {
     game.dirtyWb = false;
     const wb = game.wb;
 
-    // Container active state
     $('#btn-box-normal').classList.toggle('active', !!wb && wb.box === 'normal');
     $('#btn-box-split').classList.toggle('active', !!wb && wb.box === 'split');
 
-    // Workbench visual
     $('#wb-empty-hint').classList.toggle('hidden', !!wb);
     $('#wb-active-bowl').classList.toggle('hidden', !wb);
     $('#btn-seal').disabled = !wb;
     $('#btn-wb-clear').disabled = !wb;
 
     if (wb) {
-      $('#wb-noodle-pill').textContent = NOODLES[wb.noodle].name;
+      $('#wb-noodle-pill').textContent = NOODLES[wb.noodle].short;
       const boxPill = $('#wb-box-pill');
-      boxPill.textContent = wb.box === 'split' ? '🍱 汤粉分离' : '🥡 普通碗';
+      boxPill.textContent = wb.box === 'split' ? '🍱' : '🥡';
       boxPill.classList.toggle('split', wb.box === 'split');
 
       const added = Object.entries(wb.toppings)
         .filter(([, v]) => v)
-        .map(([k]) => `<span class="chip ${k === 'soy' ? 'soy' : ''}">${TOPPINGS[k].icon}${TOPPINGS[k].name}</span>`);
-      $('#wb-toppings-chips').innerHTML = added.length > 0 ? added.join('') : `<span class="wb-chip-empty">原味底汤 · 点右侧加配料</span>`;
+        .map(([k]) => `<span class="wb-added-ico">${TOPPINGS[k].icon}</span>`);
+      $('#wb-toppings-chips').innerHTML = added.length > 0 ? added.join('') : `<span class="wb-empty-toppings">👉 点右侧加料</span>`;
     }
 
-    // Toppings buttons active & stocks
     $$('.top-bin').forEach((btn) => {
       const k = btn.dataset.top;
       btn.classList.toggle('added', !!wb && !!wb.toppings[k]);
     });
-    $('#stock-suansun').textContent = game.suansunStock;
-    $('#stock-egg').textContent = game.eggStock;
+    $('#stock-suansun').textContent = game.suansunStock > 0 ? game.suansunStock : '补';
+    $('#stock-egg').textContent = game.eggStock > 0 ? game.eggStock : '补';
     $('#btn-top-suansun').classList.toggle('empty-stock', game.suansunStock === 0);
     $('#btn-top-egg').classList.toggle('empty-stock', game.eggStock === 0);
     $('#btn-refill-suansun').classList.toggle('alert-glow', game.suansunStock === 0 && game.suansunRefilling === 0);
     $('#btn-refill-egg').classList.toggle('alert-glow', game.eggStock === 0 && game.eggRefilling === 0);
 
-    // Spill overlay & mop
     const hasSpill = game.spillHits > 0;
     $('#spill-overlay').classList.toggle('hidden', !hasSpill);
     $('#spill-hits').textContent = game.spillHits;
@@ -5436,7 +4369,6 @@ function totalStars(save) {
   function renderTray() {
     game.dirtyTray = false;
     const cap = game.stats.trayCap;
-    $('#tray-capacity-label').textContent = `${game.tray.length} / ${cap} 袋`;
     const wrap = $('#tray-slots');
     wrap.innerHTML = '';
 
@@ -5444,29 +4376,26 @@ function totalStars(save) {
       const div = document.createElement('div');
       if (i >= cap) {
         div.className = 'tray-slot locked-slot';
-        div.textContent = '🔒 升级大托盘解锁';
+        div.textContent = '🔒 升级解锁';
         wrap.appendChild(div);
         continue;
       }
       const bag = game.tray[i];
       if (!bag) {
         div.className = 'tray-slot';
-        div.textContent = `空托盘位 ${i + 1}`;
+        div.textContent = '🛍️';
         wrap.appendChild(div);
         continue;
       }
       const sel = game.selectedTrayIdx === i;
       div.className = `tray-slot filled ${sel ? 'selected' : ''} ${bag.leaky ? 'leaky' : ''}`;
-      const icons = Object.entries(bag.toppings)
-        .filter(([, v]) => v)
-        .map(([k]) => TOPPINGS[k].icon)
-        .join(' ');
+      const icons = Object.entries(bag.toppings).filter(([, v]) => v).map(([k]) => TOPPINGS[k].icon).join('');
       div.innerHTML = `
         <div class="ts-top">
-          <span>${bag.box === 'split' ? '🍱' : '🥡'} ${NOODLES[bag.noodle].name} ${bag.leaky ? '⚠️松盖' : '✅'}</span>
-          <button class="ts-del" title="丢弃">×</button>
+          <span>${bag.box === 'split' ? '🍱' : '🥡'}${NOODLES[bag.noodle].short} ${bag.leaky ? '⚠️' : '✅'}</span>
+          <button class="ts-del">×</button>
         </div>
-        <div class="ts-icons">${icons || '原味无加料'}</div>
+        <div class="ts-icons">${icons || '🍜'}</div>
         <div class="ts-bar"><div class="ts-bar-fill" data-traybar="${i}" style="width:${bag.box === 'split' ? 100 : bag.fresh}%"></div></div>
       `;
       div.addEventListener('click', (e) => {
@@ -5498,21 +4427,19 @@ function totalStars(save) {
       }
       const char = CHARACTERS[cust.charId];
       const pct = Math.max(0, Math.min(100, (cust.patience / cust.maxPatience) * 100));
-      const canServe = hasMatchingBagInTray(cust) || (game.selectedTrayIdx >= 0 && game.tray[game.selectedTrayIdx]?.noodle === cust.noodle) || hasAnyNoodleBagInTray(cust);
       const perfectReady = hasMatchingBagInTray(cust);
+      const canServe = perfectReady || (game.selectedTrayIdx >= 0 && game.tray[game.selectedTrayIdx]?.noodle === cust.noodle) || hasAnyNoodleBagInTray(cust);
       const badgeCls = cust.isGroup ? 'group' : cust.orderType === 'delivery' ? 'delivery' : '';
-      const badgeText = cust.isGroup ? `团建 ${cust.groupIndex}/3` : cust.orderType === 'delivery' ? `外卖 #${cust.id}` : cust.orderType === 'dinein' ? `堂食 #${cust.id}` : `自提 #${cust.id}`;
+      const badgeText = cust.isGroup ? `团 ${cust.groupIndex}/3` : cust.orderType === 'delivery' ? `🛵 #${cust.id}` : cust.orderType === 'dinein' ? `堂食` : `自提`;
 
       slotEl.innerHTML = `
         <div class="customer-card ${canServe ? 'can-serve' : ''} ${pct < 30 ? 'impatient' : ''}" data-cidx="${idx}">
           <div class="cust-bubble">
             <div class="cb-head">
-              <span class="cb-who">${cust.name}</span>
               <span class="cb-badge ${badgeCls}">${badgeText}</span>
+              ${perfectReady ? `<span class="cb-serve-pill">✅ 点我递餐</span>` : canServe ? `<span class="cb-serve-pill" style="background:#d97b22">🛍️ 递餐</span>` : ''}
             </div>
-            <div class="cb-line">“${cust.line}”</div>
-            <div class="cb-reqs">${formatOrderChips(cust)}</div>
-            ${perfectReady ? `<div class="cb-serve-hint">✨ 点我立刻递餐！</div>` : canServe ? `<div class="cb-serve-hint" style="background:#d97b22">🛍️ 点我递餐（核对配料）</div>` : ''}
+            ${formatOrderIcons(cust, true, false)}
             <div class="cb-patience-track">
               <div class="cb-patience-fill" data-cp="${idx}" style="width:${pct}%;background:${pct < 30 ? '#e23c32' : pct < 60 ? '#f5b82e' : '#2bb673'}"></div>
             </div>
@@ -5524,6 +4451,7 @@ function totalStars(save) {
       `;
       slotEl.querySelector('.customer-card').addEventListener('click', () => serveCustomer(idx));
     });
+    updateTutorialPointer();
   }
 
   function renderDirtyBowls() {
@@ -5533,13 +4461,13 @@ function totalStars(save) {
     game.dirtyBowls.forEach((b, idx) => {
       const btn = document.createElement('button');
       btn.className = 'dirty-bowl-btn';
-      btn.innerHTML = `🍜 收空碗 <span style="color:#b34022">+¥3</span>`;
+      btn.innerHTML = `🍜 +¥3`;
       btn.addEventListener('click', () => {
         game.dirtyBowls.splice(idx, 1);
         game.money += 3;
         game.tips += 3;
         AudioFX.deliverGood(1);
-        spawnFloatText('收碗整洁 +¥3', 260 + idx * 110, 520, 'good');
+        spawnFloatText('+¥3', 240 + idx * 95, 520, 'good');
         game.dirtyBowlsFlag = true;
       });
       zone.appendChild(btn);
@@ -5548,35 +4476,25 @@ function totalStars(save) {
 
   function updateLiveMeters() {
     const lv = game.level;
-    // Clock
     const frac = Math.min(1, game.elapsed / lv.durationSec);
     const totalMins = Math.floor(lv.startMin + (lv.endMin - lv.startMin) * frac);
-    const hh = String(Math.floor(totalMins / 60) % 24).padStart(2, '0');
-    const mm = String(totalMins % 60).padStart(2, '0');
-    $('#hud-clock').textContent = `${hh}:${mm}`;
+    $('#hud-clock').textContent = `${String(Math.floor(totalMins / 60) % 24).padStart(2, '0')}:${String(totalMins % 60).padStart(2, '0')}`;
 
-    // Wave pill
     const wp = $('#hud-wave-pill');
-    const waveText = game.wave === 1 ? 'Wave 1 · 预热' : game.wave === 2 ? 'Wave 2 · 暴雨爆单' : 'Wave 3 · 修罗场';
-    wp.textContent = waveText;
+    wp.textContent = game.wave === 1 ? 'Wave 1' : game.wave === 2 ? '🌧️ Wave 2' : '🔥 Wave 3';
     wp.classList.toggle('hot', game.wave >= 2);
-
-    // Rain visual opacity
     $('#hall-rain').style.opacity = String(lv.rainLevel[game.wave - 1] * 0.72);
 
-    // Metrics
     $('#hud-orders').textContent = game.ordersDone;
     $('#hud-money').textContent = game.money;
     $('#hud-rating').textContent = Math.round(game.rating);
 
     const comboEl = $('#hud-combo');
     comboEl.classList.toggle('hidden', game.combo < 2);
-    if (game.combo >= 2) comboEl.textContent = `🔥 连击 x${game.combo}`;
+    if (game.combo >= 2) comboEl.textContent = `🔥 x${game.combo}`;
 
-    // Uncle Huo anger bar
     $('#huo-anger-fill').style.width = `${game.huoAnger}%`;
 
-    // Workbench mushiness bar
     if (game.wb) {
       const mBar = $('#wb-mush-fill');
       const val = game.wb.box === 'split' ? 100 : game.wb.fresh;
@@ -5584,7 +4502,6 @@ function totalStars(save) {
       mBar.style.background = game.wb.box === 'split' ? '#2c7c66' : val < 35 ? '#e23c32' : val < 65 ? '#f5b82e' : '#2bb673';
     }
 
-    // Tray freshness bars
     game.tray.forEach((bag, i) => {
       const bar = $(`[data-traybar="${i}"]`);
       if (bar) {
@@ -5594,7 +4511,6 @@ function totalStars(save) {
       }
     });
 
-    // Front hall live patience bars (smooth without rebuilding cards!)
     let urgentHall = 0;
     let totalHall = 0;
     game.customers.forEach((c, idx) => {
@@ -5607,7 +4523,6 @@ function totalStars(save) {
         bar.style.width = `${pct}%`;
         bar.style.background = pct < 30 ? '#e23c32' : pct < 60 ? '#f5b82e' : '#2bb673';
       }
-      // Also update ticket patience bar smoothly
       const tkBar = $(`.ticket-item[data-tid="${c.id}"] .tk-patience-fill`);
       if (tkBar) {
         tkBar.style.width = `${pct}%`;
@@ -5615,23 +4530,18 @@ function totalStars(save) {
       }
     });
 
-    // Radish cooldown button
     const radBtn = $('#btn-radish');
     radBtn.disabled = game.radishCd > 0;
-    $('#radish-cd-text').textContent =
-      game.radishCd > 0 ? `冷却中 ${game.radishCd.toFixed(1)}s` : '就绪 · 恢复最急客人 +35% 耐心';
+    $('#radish-cd-text').textContent = game.radishCd > 0 ? `${game.radishCd.toFixed(1)}s` : '耐心 +35%';
 
-    // Cross-scene alert badges
     const passCount = game.passSlots.filter(Boolean).length;
-    const kitchenUrgent = passCount >= 3 || game.huoAnger >= 45;
-    $('#hud-kitchen-alert').classList.toggle('hidden', game.view === 'kitchen' || !kitchenUrgent);
+    $('#hud-kitchen-alert').classList.toggle('hidden', game.view === 'kitchen' || (passCount < 3 && game.huoAnger < 45));
     $('#hud-kitchen-count').textContent = `${passCount}/4`;
 
-    const hallNeedAttention = game.view === 'kitchen' && (urgentHall > 0 || game.chaseActive || (game.tray.length > 0 && totalHall > 0));
-    $('#hud-hall-alert').classList.toggle('hidden', !hallNeedAttention);
-    $('#hud-hall-count').textContent = game.chaseActive ? '拦人!' : `${totalHall}人`;
+    const hallNeed = game.view === 'kitchen' && (urgentHall > 0 || game.chaseActive || (game.tray.length > 0 && totalHall > 0));
+    $('#hud-hall-alert').classList.toggle('hidden', !hallNeed);
+    $('#hud-hall-count').textContent = game.chaseActive ? '!' : totalHall;
 
-    // Edge switch badges
     const edgeHall = $('#edge-hall-badge');
     edgeHall.classList.toggle('hidden', totalHall === 0 && !game.chaseActive);
     edgeHall.textContent = game.chaseActive ? '!' : totalHall;
@@ -5641,9 +4551,8 @@ function totalStars(save) {
     edgeKitchen.textContent = passCount;
   }
 
-  // ==================== EVENT LISTENERS ====================
+  // ==================== EVENTS ====================
   function bindEvents() {
-    // Title
     $('#btn-start-game').addEventListener('click', () => startLevel(selectedLevelId));
     $('#btn-open-shop').addEventListener('click', openShop);
     $('#btn-close-shop').addEventListener('click', () => {
@@ -5679,25 +4588,17 @@ function totalStars(save) {
     $('#btn-title-bgm').addEventListener('click', toggleBgm);
     $('#btn-game-bgm').addEventListener('click', toggleBgm);
 
-    // Unlock and start cheerful title BGM on very first user gesture anywhere (iOS/WeChat safe)
     const autoStartBgm = () => {
       AudioFX.unlock();
-      if (!game || !game.running) {
-        AudioFX.setBgmMode('title');
-      }
-      ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) =>
-        window.removeEventListener(ev, autoStartBgm)
-      );
+      if (!game || !game.running) AudioFX.setBgmMode('title');
+      ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) => window.removeEventListener(ev, autoStartBgm));
     };
-    ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) =>
-      window.addEventListener(ev, autoStartBgm, { passive: true })
-    );
+    ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, autoStartBgm, { passive: true }));
     document.addEventListener('WeixinJSBridgeReady', () => {
       AudioFX.unlock();
       if (!game || !game.running) AudioFX.setBgmMode('title');
     });
 
-    // Mobile rotation toggle & WeChat tip close
     const rotBtn = $('#btn-rotate-toggle');
     if (rotBtn) {
       rotBtn.addEventListener('click', () => {
@@ -5705,22 +4606,11 @@ function totalStars(save) {
         AudioFX.click();
         autoRotatePortrait = !autoRotatePortrait;
         fitStage();
-        showToast(autoRotatePortrait ? '📱 已开启自动横屏满屏（支持竖屏锁定）' : '📱 已切换为跟随系统方向');
-      });
-    }
-    const wxClose = $('#btn-close-wx-tip');
-    if (wxClose) {
-      wxClose.addEventListener('click', () => {
-        AudioFX.unlock();
-        AudioFX.click();
-        $('#wechat-tip').classList.add('hidden');
       });
     }
 
-    // Prevent long-press browser context menu on touch devices (keeps Hold-to-Seal rock solid)
     $('#stage').addEventListener('contextmenu', (e) => e.preventDefault());
 
-    // Auto-pause gracefully when switching away to reply to a WeChat message
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && game && game.running && !game.paused && !game.ended) {
         endSeal(false);
@@ -5730,11 +4620,8 @@ function totalStars(save) {
       }
     });
 
-    // Intro & Finale
-    $('#btn-intro-go').addEventListener('click', beginShift);
     $('#btn-finale-next').addEventListener('click', showSettlement);
 
-    // Pause
     $('#btn-pause').addEventListener('click', () => {
       if (!game || !game.running) return;
       AudioFX.click();
@@ -5766,11 +4653,8 @@ function totalStars(save) {
       refreshTitleUI();
     });
 
-    // Result actions
     $('#btn-res-shop').addEventListener('click', openShop);
-    $('#btn-res-retry').addEventListener('click', () => {
-      if (game) startLevel(game.level.id);
-    });
+    $('#btn-res-retry').addEventListener('click', () => { if (game) startLevel(game.level.id); });
     $('#btn-res-next').addEventListener('click', () => {
       AudioFX.click();
       const nextLv = game && LEVELS.find((l) => l.id === game.level.id + 1);
@@ -5785,7 +4669,6 @@ function totalStars(save) {
       }
     });
 
-    // Scene switching
     $('#btn-goto-hall').addEventListener('click', () => setView('hall'));
     $('#btn-goto-kitchen').addEventListener('click', () => setView('kitchen'));
     $('#btn-switch-dock').addEventListener('click', toggleView);
@@ -5793,12 +4676,8 @@ function totalStars(save) {
     $('#hud-hall-alert').addEventListener('click', () => setView('hall'));
     $('#btn-urgent-jump').addEventListener('click', () => setView('hall'));
 
-    // Kitchen Pass Shelf slots
-    $$('#pass-shelf .pass-slot').forEach((el, idx) => {
-      el.addEventListener('click', () => grabPassBowl(idx));
-    });
+    $$('#pass-shelf .pass-slot').forEach((el, idx) => el.addEventListener('click', () => grabPassBowl(idx)));
 
-    // Shout to Uncle Huo buttons
     $$('.shout-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (!game || !game.running) return;
@@ -5806,76 +4685,56 @@ function totalStars(save) {
         if (game.shoutQueue.length < 3) {
           game.shoutQueue.push(n);
           AudioFX.click();
-          huoSay(`收到！下一锅马上炒${NOODLES[n].name}！`);
+          huoPop(`炒${NOODLES[n].name}!`);
           btn.classList.add('queued');
-          setTimeout(() => btn.classList.remove('queued'), 420);
+          setTimeout(() => btn.classList.remove('queued'), 400);
         }
       });
     });
 
-    // Container buttons
     $('#btn-box-normal').addEventListener('click', () => setWbBox('normal'));
     $('#btn-box-split').addEventListener('click', () => setWbBox('split'));
+    $$('.top-bin').forEach((btn) => btn.addEventListener('click', () => toggleTopping(btn.dataset.top)));
 
-    // Toppings buttons
-    $$('.top-bin').forEach((btn) => {
-      btn.addEventListener('click', () => toggleTopping(btn.dataset.top));
-    });
-
-    // Hold-to-Seal (Pointer + iOS/Android WeChat Touch bulletproof)
     const sealBtn = $('#btn-seal');
     sealBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (!game || !game.sealing) beginSeal();
     });
-    sealBtn.addEventListener(
-      'touchstart',
-      (e) => {
-        e.preventDefault();
-        AudioFX.unlock();
-        if (!game || !game.sealing) beginSeal();
-      },
-      { passive: false }
-    );
+    sealBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      AudioFX.unlock();
+      if (!game || !game.sealing) beginSeal();
+    }, { passive: false });
     window.addEventListener('pointerup', () => endSeal(false));
     window.addEventListener('pointercancel', () => endSeal(false));
     window.addEventListener('touchend', () => endSeal(false));
     window.addEventListener('touchcancel', () => endSeal(false));
     window.addEventListener('blur', () => endSeal(false));
 
-    // Mobile Horizontal Swipe to switch Kitchen <-> Front Hall (respects 90deg CSS rotation!)
     let swipeStart = null;
     const sv = $('#scene-viewport');
-    sv.addEventListener(
-      'touchstart',
-      (e) => {
-        if (e.touches.length !== 1) return;
-        if (e.target.closest('#btn-seal') || e.target.closest('.ticket-list')) return;
-        swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      },
-      { passive: true }
-    );
-    sv.addEventListener(
-      'touchend',
-      (e) => {
-        if (!swipeStart || !game || !game.running || game.paused || game.crisisActive) {
-          swipeStart = null;
-          return;
-        }
-        const t = e.changedTouches[0];
-        const dx = t.clientX - swipeStart.x;
-        const dy = t.clientY - swipeStart.y;
+    sv.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      if (e.target.closest('#btn-seal') || e.target.closest('.ticket-list')) return;
+      swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    sv.addEventListener('touchend', (e) => {
+      if (!swipeStart || !game || !game.running || game.paused || game.crisisActive) {
         swipeStart = null;
-        // Convert screen swipe delta into logical stage horizontal delta
-        const ldx = stageRotated ? dy : dx;
-        const ldy = stageRotated ? -dx : dy;
-        if (Math.abs(ldx) > 58 && Math.abs(ldx) > Math.abs(ldy) * 1.35) {
-          if (ldx < 0 && game.view === 'kitchen') setView('hall');
-          else if (ldx > 0 && game.view === 'hall') setView('kitchen');
-        }
-      },
-      { passive: true }
-    );
+        return;
+      }
+      const t = e.changedTouches[0];
+      const dx = t.clientX - swipeStart.x;
+      const dy = t.clientY - swipeStart.y;
+      swipeStart = null;
+      const ldx = stageRotated ? dy : dx;
+      const ldy = stageRotated ? -dx : dy;
+      if (Math.abs(ldx) > 58 && Math.abs(ldx) > Math.abs(ldy) * 1.35) {
+        if (ldx < 0 && game.view === 'kitchen') setView('hall');
+        else if (ldx > 0 && game.view === 'hall') setView('kitchen');
+      }
+    }, { passive: true });
 
     $('#btn-wb-clear').addEventListener('click', discardWorkbench);
     $('#btn-refill-suansun').addEventListener('click', startRefillSuansun);
@@ -5883,11 +4742,9 @@ function totalStars(save) {
     $('#btn-mop').addEventListener('click', scrubSpill);
     $('#spill-overlay').addEventListener('click', scrubSpill);
 
-    // Front hall interactions
     $('#btn-radish').addEventListener('click', useRadishSoothe);
     $('#btn-intercept-rider').addEventListener('click', interceptWrongRider);
 
-    // Keyboard shortcuts (Space / Tab to switch rooms, 1-4 grab pass slots)
     window.addEventListener('keydown', (e) => {
       if (!game || !game.running || game.paused || game.crisisActive) return;
       if (e.code === 'Space' || e.code === 'Tab') {
@@ -5901,7 +4758,6 @@ function totalStars(save) {
     });
   }
 
-  // ==================== BOOT ====================
   bindEvents();
   refreshTitleUI();
 })();

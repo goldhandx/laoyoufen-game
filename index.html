@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>老友，别催了！— 阿琪的广西老友粉前厅大作战</title>
+  <title>老友，别催了！— 阿琪的老友粉前厅大作战</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -18,103 +18,73 @@
         <div class="title-vignette"></div>
         <div class="rain-layer title-rain" aria-hidden="true"></div>
 
-        <!-- Top-right save pill -->
+        <!-- Top-right compact save pill -->
         <div class="title-save-pill">
           <img src="assets/img/hero_aqi.png" alt="阿琪" class="save-aqi-avatar" />
-          <div class="save-stats">
-            <div class="save-name">前厅战神 · 阿琪</div>
-            <div class="save-numbers">
-              <span class="coin-tag">¥ <b id="title-coins">60</b></span>
-              <span class="star-tag">★ <b id="title-stars">0</b>/9</span>
-            </div>
+          <div class="save-numbers">
+            <span class="coin-tag">¥<b id="title-coins">60</b></span>
+            <span class="star-tag">★<b id="title-stars">0</b>/9</span>
           </div>
-          <button id="btn-rotate-toggle" class="icon-pill-btn hidden" title="切换横竖屏适配">📱</button>
-          <button id="btn-title-bgm" class="icon-pill-btn" title="开关动感音乐">🎵</button>
-          <button id="btn-title-mute" class="icon-pill-btn" title="开关音效">🔊</button>
+          <button id="btn-rotate-toggle" class="icon-pill-btn hidden" title="旋转适配">📱</button>
+          <button id="btn-title-bgm" class="icon-pill-btn" title="音乐">🎵</button>
+          <button id="btn-title-mute" class="icon-pill-btn" title="音效">🔊</button>
         </div>
 
-        <!-- WeChat Mobile Helper Banner (auto-shown only in WeChat WebView) -->
-        <div id="wechat-tip" class="wechat-tip hidden">
-          <span>📱 微信手机游玩提示：把手机横过来满屏更爽！若无声或点不动，请点右上角 <b>···</b> 选择「用浏览器打开」</span>
-          <button id="btn-close-wx-tip" class="wx-close">知道了</button>
-        </div>
-
-        <!-- Fallback for iOS WeChat QuickLook when JS is restricted -->
+        <!-- Fallback for JS-disabled QuickLook -->
         <noscript>
           <div class="noscript-tip">
-            🍜 《老友，别催了！》需要启用网页脚本才能游玩<br />
-            请点击右上角 <b>···</b> → 选择 <b>「用其他应用打开 / Safari / 浏览器打开」</b> 即可开玩！
+            🍜 请点右上角 <b>···</b> → <b>用浏览器打开</b> 开玩！
           </div>
         </noscript>
 
-        <!-- Top-left Logo -->
+        <!-- Top-left Logo (Clean & Punchy) -->
         <div class="title-brand">
-          <div class="shop-plaque">广西南宁 · 建政路老火记</div>
+          <div class="shop-plaque">南宁 · 老火记</div>
           <h1 class="game-logo">老友，别催了！</h1>
-          <p class="game-subtitle">阿琪的广西老友粉前厅大作战 · 横屏手速打包经营</p>
         </div>
 
-        <!-- Bottom-left Level Selector & Start CTA -->
+        <!-- Bottom-left Level Selector & Instant Start -->
         <div class="title-panel">
           <div class="level-cards" id="level-selector"></div>
           <div class="title-actions">
-            <button id="btn-start-game" class="btn-primary btn-huge">▶ 开始午高峰！</button>
+            <button id="btn-start-game" class="btn-primary btn-huge">▶ 立即开工</button>
             <button id="btn-open-shop" class="btn-secondary">🛠️ 升级铺子</button>
-            <button id="btn-open-guide" class="btn-secondary">📖 打包秘籍</button>
+            <button id="btn-open-guide" class="btn-secondary">📖 图解</button>
           </div>
         </div>
       </section>
 
       <!-- ===================== 1. MAIN GAMEPLAY SCREEN ===================== -->
       <section id="screen-game" class="screen">
-        <!-- TOP HUD -->
+        <!-- TOP HUD (Icon-driven, zero clutter) -->
         <header id="hud-top">
           <div class="hud-left">
-            <div class="hud-level-badge">
-              <span id="hud-level-name">建政路老店 · 暴雨午高峰</span>
-            </div>
-            <div class="hud-clock-box">
-              <span class="clock-icon">🕒</span>
-              <span id="hud-clock">11:50</span>
-            </div>
-            <div id="hud-wave-pill" class="wave-pill">Wave 1 · 预热</div>
+            <div class="hud-clock-box">🕒 <span id="hud-clock">11:50</span></div>
+            <div id="hud-wave-pill" class="wave-pill">Wave 1</div>
           </div>
 
           <div class="hud-center">
-            <div class="hud-metric">
-              <span class="m-label">已完成</span>
-              <span class="m-val"><b id="hud-orders">0</b>/<span id="hud-target">12</span>单</span>
-            </div>
-            <div class="hud-metric money">
-              <span class="m-label">营业额</span>
-              <span class="m-val">¥<b id="hud-money">0</b></span>
-            </div>
-            <div class="hud-metric rating">
-              <span class="m-label">好评率</span>
-              <span class="m-val"><b id="hud-rating">100</b>%</span>
-            </div>
-            <div id="hud-combo" class="combo-badge hidden">🔥 连击 x2</div>
+            <div class="hud-metric">🍜 <b id="hud-orders">0</b>/<span id="hud-target">12</span></div>
+            <div class="hud-metric money">💰 ¥<b id="hud-money">0</b></div>
+            <div class="hud-metric rating">⭐ <b id="hud-rating">100</b>%</div>
+            <div id="hud-combo" class="combo-badge hidden">🔥 x2</div>
           </div>
 
           <div class="hud-right">
-            <button id="hud-kitchen-alert" class="scene-alert-pill hidden" title="回打包台">
-              🔥 窗口积压 <b id="hud-kitchen-count">0</b>
-            </button>
-            <button id="hud-hall-alert" class="scene-alert-pill hall hidden" title="去前厅">
-              🛵 前厅催单 <b id="hud-hall-count">0</b>
-            </button>
-            <button id="btn-game-bgm" class="hud-icon-btn" title="开关动感音乐">🎵</button>
-            <button id="btn-game-mute" class="hud-icon-btn" title="开关音效">🔊</button>
+            <button id="hud-kitchen-alert" class="scene-alert-pill hidden">🔥 窗口 <b id="hud-kitchen-count">0</b></button>
+            <button id="hud-hall-alert" class="scene-alert-pill hall hidden">🛵 前厅 <b id="hud-hall-count">0</b></button>
+            <button id="btn-game-bgm" class="hud-icon-btn" title="音乐">🎵</button>
+            <button id="btn-game-mute" class="hud-icon-btn" title="音效">🔊</button>
             <button id="btn-pause" class="hud-icon-btn" title="暂停">⏸</button>
           </div>
         </header>
 
-        <!-- URGENT GLOBAL BANNER (e.g. #38 Wrong Bag Chase!) -->
+        <!-- URGENT GLOBAL BANNER (Short visual alert for #38 Rider Chase) -->
         <div id="global-urgent-banner" class="urgent-banner hidden">
           <span class="urgent-pulse">🚨</span>
-          <span id="urgent-banner-text">二姨尖叫：实习骑手把 #38 特辣单拎错跑了！快切前厅点门口拦人！</span>
+          <span id="urgent-banner-text">骑手拎错 #38！快去前厅拦人！</span>
           <span id="urgent-banner-timer" class="urgent-timer">7.0s</span>
-          <button id="btn-urgent-jump" class="urgent-jump-btn">立刻冲去前厅 →</button>
+          <button id="btn-urgent-jump" class="urgent-jump-btn">拦人 ➔</button>
         </div>
 
         <!-- DUAL-SCENE SLIDER VIEWPORT -->
@@ -124,11 +94,11 @@
             <div id="scene-kitchen" class="game-scene">
               <div class="kitchen-bg"></div>
 
-              <!-- Left Wall: Hanging Order Ticket Rail (出餐小票夹) -->
+              <!-- Left Wall: Pure Visual Icon Ticket Rail -->
               <aside id="ticket-rail" class="ticket-rail">
                 <div class="rail-header">
-                  <span>🧾 外卖/自提小票夹</span>
-                  <span id="ticket-count-badge" class="rail-badge">0单</span>
+                  <span>🧾 订单</span>
+                  <span id="ticket-count-badge" class="rail-badge">0</span>
                 </div>
                 <div id="ticket-list" class="ticket-list"></div>
               </aside>
@@ -141,22 +111,22 @@
                   <span class="steam s3"></span>
                 </div>
                 <img id="huo-sprite" src="assets/img/char_uncle_huo.png" alt="火叔" />
-                <div id="huo-speech" class="huo-speech hidden">窗口堆满啦阿琪！</div>
-                <div class="huo-anger-bar" title="火叔怒气值：窗口堆满4碗会飙升">
+                <div id="huo-speech" class="huo-speech hidden">快收碗！</div>
+                <div class="huo-anger-bar">
                   <span class="anger-icon">💢</span>
                   <div class="anger-track"><div id="huo-anger-fill" class="anger-fill"></div></div>
                 </div>
               </div>
 
-              <!-- Right Wall: Quick Shout to Uncle Huo (喊火叔优先炒粉) -->
+              <!-- Right Wall: Compact Quick Shout Buttons -->
               <aside class="wok-shout-panel">
-                <div class="shout-title">📢 喊火叔先炒</div>
-                <button class="shout-btn" data-noodle="bian">🍜 扁粉</button>
-                <button class="shout-btn" data-noodle="yuan">🍥 圆粉</button>
-                <button class="shout-btn" data-noodle="yimian">🍝 伊面</button>
+                <div class="shout-row">
+                  <button class="shout-btn" data-noodle="bian">扁粉</button>
+                  <button class="shout-btn" data-noodle="yuan">圆粉</button>
+                  <button class="shout-btn" data-noodle="yimian">伊面</button>
+                </div>
                 <div class="wok-cooking-indicator">
-                  <span>锅里正炒：</span>
-                  <b id="wok-current-label">扁粉</b>
+                  <span>🔥 <b id="wok-current-label">扁粉</b></span>
                   <div class="wok-prog-track"><div id="wok-prog-fill"></div></div>
                 </div>
               </aside>
@@ -169,126 +139,111 @@
                 <div class="pass-slot" data-slot="3"></div>
               </div>
 
-              <!-- Foreground Stainless Packing Countertop -->
+              <!-- Foreground Stainless Packing Countertop (Zero prose, huge tactile icons!) -->
               <div id="packing-bench">
                 <!-- Col 1: Containers -->
                 <div class="bench-col bench-containers">
-                  <div class="bench-label">① 选打包盒</div>
                   <button id="btn-box-normal" class="pack-card-btn">
                     <span class="p-ico">🥡</span>
-                    <span class="p-title">普通单层碗</span>
-                    <span class="p-sub">装得快 · 久放易坨</span>
+                    <span class="p-title">普通</span>
                   </button>
                   <button id="btn-box-split" class="pack-card-btn split">
                     <span class="p-ico">🍱</span>
-                    <span class="p-title">汤粉分离盒</span>
-                    <span class="p-sub">绝不泡坨 · 满足分离</span>
+                    <span class="p-title">分离</span>
                   </button>
                 </div>
 
-                <!-- Col 2: Active Bowl Workbench + Hold-to-Seal -->
+                <!-- Col 2: Visual Bowl Workbench + Hold-to-Seal -->
                 <div class="bench-col bench-workbench">
-                  <div class="bench-label">② 打包台组装 &amp; 封盖</div>
                   <div id="wb-surface" class="wb-surface">
-                    <div id="wb-empty-hint" class="wb-empty-hint">
-                      先点上方出餐口的热粉碗 👆
-                    </div>
+                    <div id="wb-empty-hint" class="wb-empty-hint">👆 点上方热粉</div>
                     <div id="wb-active-bowl" class="wb-active-bowl hidden">
                       <div class="wb-bowl-art">
                         <img src="assets/img/dish_laoyoufen.png" alt="老友粉" class="wb-dish-img" />
-                        <span id="wb-noodle-pill" class="wb-pill noodle">扁粉</span>
-                        <span id="wb-box-pill" class="wb-pill box">未选盒</span>
+                        <span id="wb-noodle-pill" class="wb-pill noodle">扁</span>
+                        <span id="wb-box-pill" class="wb-pill box">🥡</span>
                       </div>
                       <div class="wb-details">
-                        <div class="wb-mush-row">
-                          <span>粉质新鲜度</span>
-                          <div class="wb-mush-track"><div id="wb-mush-fill"></div></div>
-                        </div>
-                        <div id="wb-toppings-chips" class="wb-chips"></div>
+                        <div class="wb-mush-track"><div id="wb-mush-fill"></div></div>
+                        <div id="wb-toppings-chips" class="wb-icon-tray"></div>
                       </div>
                     </div>
 
                     <!-- Soup Spill Hazard Overlay -->
                     <div id="spill-overlay" class="spill-overlay hidden">
-                      <div class="spill-blob"></div>
-                      <div class="spill-text">💥 热汤漏了一台面！操作减速！点我擦干净 (<span id="spill-hits">2</span>)</div>
+                      <div class="spill-text">💥 漏汤！点我擦 (<span id="spill-hits">2</span>)</div>
                     </div>
                   </div>
 
                   <div class="wb-action-row">
                     <button id="btn-seal" class="btn-seal" disabled>
                       <div id="seal-progress-fill" class="seal-progress-fill"></div>
-                      <span id="seal-btn-text" class="seal-btn-text">🔒 按住压紧封盖装袋</span>
+                      <span id="seal-btn-text" class="seal-btn-text">🔒 按住封盖</span>
                     </button>
-                    <button id="btn-wb-clear" class="btn-trash" title="倒掉重装">🗑️</button>
+                    <button id="btn-wb-clear" class="btn-trash" title="倒掉">🗑️</button>
                   </div>
                 </div>
 
-                <!-- Col 3: Authentic Toppings & Iced Soy Milk -->
+                <!-- Col 3: 5 Big Visual Ingredient Bins -->
                 <div class="bench-col bench-toppings">
-                  <div class="bench-label">③ 加配料 / 搭饮品</div>
                   <div class="toppings-grid">
                     <button id="btn-top-suansun" class="top-bin" data-top="suansun">
                       <span class="t-ico">🎋</span>
                       <span class="t-name">酸笋</span>
-                      <span class="t-stock"><b id="stock-suansun">6</b>份</span>
+                      <span class="t-stock"><b id="stock-suansun">6</b></span>
                     </button>
                     <button id="btn-top-cong" class="top-bin" data-top="cong">
                       <span class="t-ico">🌿</span>
                       <span class="t-name">葱花</span>
-                      <span class="t-stock">足量</span>
                     </button>
                     <button id="btn-top-chili" class="top-bin" data-top="chili">
                       <span class="t-ico">🌶️</span>
-                      <span class="t-name">小米辣</span>
-                      <span class="t-stock">足量</span>
+                      <span class="t-name">辣</span>
                     </button>
                     <button id="btn-top-egg" class="top-bin" data-top="egg">
                       <span class="t-ico">🍳</span>
-                      <span class="t-name">大炸蛋</span>
-                      <span class="t-stock"><b id="stock-egg">3</b>个</span>
+                      <span class="t-name">炸蛋</span>
+                      <span class="t-stock"><b id="stock-egg">3</b></span>
                     </button>
                     <button id="btn-top-soy" class="top-bin soy" data-top="soy">
                       <span class="t-ico">🥛</span>
-                      <span class="t-name">冰豆浆</span>
-                      <span class="t-stock">现接</span>
+                      <span class="t-name">豆浆</span>
                     </button>
                   </div>
                 </div>
 
-                <!-- Col 4: Refill & Mop Utility Tools -->
+                <!-- Col 4: Compact Utility Tools -->
                 <div class="bench-col bench-tools">
-                  <div class="bench-label">④ 应急补料</div>
                   <button id="btn-refill-suansun" class="tool-btn">
                     <span class="tl-ico">🏺</span>
-                    <span class="tl-txt">扛桶补酸笋</span>
+                    <span class="tl-txt">补酸笋</span>
                     <div id="refill-suansun-bar" class="tool-prog"></div>
                   </button>
                   <button id="btn-refill-egg" class="tool-btn">
                     <span class="tl-ico">🔥</span>
-                    <span class="tl-txt">现炸大酥蛋</span>
+                    <span class="tl-txt">炸酥蛋</span>
                     <div id="refill-egg-bar" class="tool-prog"></div>
                   </button>
                   <button id="btn-mop" class="tool-btn mop">
                     <span class="tl-ico">🧽</span>
-                    <span class="tl-txt">擦油渍抹布</span>
+                    <span class="tl-txt">擦油</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- ========== SCENE B: FRONT HALL & RAINY STREET (前厅取餐口) ========== -->
+            <!-- ========== SCENE B: FRONT HALL & RAINY STREET (前厅) ========== -->
             <div id="scene-hall" class="game-scene">
               <div class="hall-bg"></div>
               <div id="hall-rain" class="rain-layer hall-rain" aria-hidden="true"></div>
 
-              <!-- Wrong-Order Rider Chase Event (Doorway) -->
+              <!-- Wrong-Order Rider Chase Event -->
               <div id="chase-event-layer" class="chase-layer hidden">
                 <button id="btn-intercept-rider" class="chase-rider-btn">
-                  <img src="assets/img/char_rider.png" alt="拿错单的骑手" />
+                  <img src="assets/img/char_rider.png" alt="骑手" />
                   <div class="chase-callout">
-                    <div class="chase-tag">🚨 拿错 #38 特辣单啦！</div>
-                    <div class="chase-cta">点我拦住他换袋！(<b id="chase-sec">7.0</b>s)</div>
+                    <div class="chase-tag">🚨 拎错 #38！</div>
+                    <div class="chase-cta">点我拦住！(<b id="chase-sec">7.0</b>s)</div>
                   </div>
                 </button>
               </div>
@@ -308,8 +263,8 @@
                   <button id="btn-radish" class="radish-btn">
                     <span class="rad-ico">🥕</span>
                     <div class="rad-info">
-                      <b>免费酸萝卜安抚碟</b>
-                      <small id="radish-cd-text">就绪 · 恢复最急客人 +35% 耐心</small>
+                      <b>酸萝卜安抚</b>
+                      <small id="radish-cd-text">耐心 +35%</small>
                     </div>
                   </button>
                 </div>
@@ -320,15 +275,13 @@
           <!-- Edge Scene-Switch Floating Buttons -->
           <button id="btn-goto-hall" class="edge-switch right">
             <span class="sw-arrow">➔</span>
-            <span class="sw-label">去前厅送餐</span>
-            <span class="sw-key">[空格]</span>
+            <span class="sw-label">前厅</span>
             <span id="edge-hall-badge" class="edge-badge hidden">0</span>
           </button>
 
           <button id="btn-goto-kitchen" class="edge-switch left hidden">
             <span class="sw-arrow">⬅</span>
-            <span class="sw-label">回打包台</span>
-            <span class="sw-key">[空格]</span>
+            <span class="sw-label">打包台</span>
             <span id="edge-kitchen-badge" class="edge-badge hidden">0</span>
           </button>
         </div>
@@ -337,165 +290,132 @@
         <footer id="tray-dock">
           <div class="aqi-dock-profile">
             <img id="aqi-dock-img" src="assets/img/hero_aqi.png" alt="阿琪" />
-            <div id="aqi-bubble" class="aqi-bubble">开工咯！来单就接！</div>
+            <div id="aqi-bubble" class="aqi-bubble hidden">完美！</div>
           </div>
 
           <div class="tray-center">
-            <div class="tray-header">
-              <span>🛍️ 阿琪的打包托盘 <small>（点袋子再点客人，或去前厅直接点对应客人自动递餐）</small></span>
-              <span id="tray-capacity-label">0 / 3 袋</span>
-            </div>
             <div id="tray-slots" class="tray-slots"></div>
           </div>
 
           <div class="dock-right">
             <button id="btn-switch-dock" class="dock-switch-btn">
-              <span id="dock-switch-text">去前厅送餐 ➔</span>
-              <small>快捷键：空格 / Tab</small>
+              <span id="dock-switch-text">前厅送餐 ➔</span>
             </button>
           </div>
         </footer>
+
+        <!-- INTERACTIVE FIRST-ORDER TUTORIAL POINTER (Zero-text hand guide!) -->
+        <div id="tut-pointer" class="tut-pointer hidden" aria-hidden="true">
+          <div class="tut-pill" id="tut-pill">点热粉</div>
+          <div class="tut-hand">👆</div>
+        </div>
       </section>
 
-      <!-- ===================== MODALS & OVERLAYS ===================== -->
-      <!-- Pre-shift Intro Banter Modal -->
-      <div id="modal-intro" class="modal-backdrop hidden">
-        <div class="modal-card intro-card">
-          <div class="modal-ribbon" id="intro-title">建政路老火记 · 11:50</div>
-          <div class="intro-cast">
-            <div class="cast-figure left">
-              <img src="assets/img/char_uncle_huo.png" alt="火叔" />
-              <span>火叔</span>
-            </div>
-            <div id="intro-dialogue-box" class="intro-dialogue-box"></div>
-            <div class="cast-figure right">
-              <img src="assets/img/hero_aqi.png" alt="阿琪" />
-              <span>阿琪（你）</span>
-            </div>
-          </div>
-          <div class="modal-footer-center">
-            <button id="btn-intro-go" class="btn-primary btn-large">🔥 开火！接第一波单！</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scripted Crisis Choice Modal (e.g., Blogger "No Bamboo Shoot No Chili" Crisis) -->
+      <!-- ===================== COMPACT VISUAL MODALS ===================== -->
+      <!-- 1-Second Visual Crisis Choice Modal -->
       <div id="modal-crisis" class="modal-backdrop hidden">
         <div class="modal-card crisis-card">
           <div class="crisis-header">
-            <span class="crisis-tag">⚡ 高峰突发事件</span>
-            <h2 id="crisis-title">直播网红堵窗口：“免酸笋免豆豉免辣！”</h2>
-            <div class="crisis-timer-pill">限时抉择 <b id="crisis-timer">10</b>s</div>
+            <span class="crisis-tag">⚡ 突发</span>
+            <h2 id="crisis-title">📸 网红堵窗口！</h2>
+            <div class="crisis-timer-pill"><b id="crisis-timer">10</b>s</div>
           </div>
           <div class="crisis-stage">
             <div class="crisis-actor">
               <img id="crisis-left-img" src="assets/img/char_blogger.png" alt="网红" />
-              <div id="crisis-left-line" class="crisis-speech"></div>
+              <div id="crisis-left-line" class="crisis-speech">“免酸笋免辣！”</div>
             </div>
             <div class="crisis-vs">VS</div>
             <div class="crisis-actor">
               <img id="crisis-right-img" src="assets/img/char_uncle_huo.png" alt="火叔" />
-              <div id="crisis-right-line" class="crisis-speech anger"></div>
+              <div id="crisis-right-line" class="crisis-speech anger">“搞咩鬼？！”</div>
             </div>
-          </div>
-          <div class="crisis-aqi-bar">
-            <img src="assets/img/hero_aqi.png" alt="阿琪" />
-            <span>阿琪，火叔马上要掀锅了，快拿主意：</span>
           </div>
           <div id="crisis-choices" class="crisis-choices"></div>
         </div>
       </div>
 
-      <!-- Warm Finale Epilogue Modal -->
+      <!-- Compact Warm Finale Card -->
       <div id="modal-finale" class="modal-backdrop hidden">
         <div class="modal-card finale-card">
-          <div class="modal-ribbon warm">🌧️ 雨停了 · 13:08 暖心收尾</div>
+          <div class="modal-ribbon warm">🌤️ 雨停收工</div>
           <div class="finale-body">
             <img src="assets/img/char_rider.png" alt="骑手阿强" class="finale-char" />
             <div class="finale-story">
-              <p><b>骑手阿强</b>（摘下湿透的头盔，不好意思地搓手）：<br/>“阿琪，刚才急着赶单嗓门大了点…还有粉吗？坐门口嗦碗热乎的再跑下午场。”</p>
-              <p><b>火叔</b>（黑着脸却往碗里猛加一大勺肉和金黄大炸蛋）：<br/>“嚷那么大声我还以为你饿晕了咧！阿琪，倒杯热罗汉果茶给他去去寒气，这碗算表舅请他，别收钱！”</p>
-              <p class="finale-aqi-line"><b>阿琪</b>笑着把热气腾腾的老友粉端上小红桌——这就是南宁老友粉的烟火气呀。</p>
+              <h3>火叔请阿强吃加蛋热粉 🍳</h3>
+              <p>“刚雨大辛苦咯，这碗表舅请！”</p>
             </div>
             <img src="assets/img/dish_laoyoufen.png" alt="招牌老友粉" class="finale-dish" />
           </div>
           <div class="modal-footer-center">
-            <button id="btn-finale-next" class="btn-primary btn-large">🧾 查看今日营业结算单</button>
+            <button id="btn-finale-next" class="btn-primary btn-large">🧾 结算</button>
           </div>
         </div>
       </div>
 
-      <!-- Settlement Result Modal -->
+      <!-- Compact Settlement Result Modal -->
       <div id="modal-result" class="modal-backdrop hidden">
         <div class="modal-card result-card">
           <div class="result-top">
-            <div class="result-title-group">
-              <div id="result-level-label" class="result-sub">建政路老店 · 暴雨午高峰</div>
-              <h2 id="result-headline">午高峰完美收官！</h2>
+            <div>
+              <div id="result-level-label" class="result-sub">第一关</div>
+              <h2 id="result-headline">收工大吉！</h2>
             </div>
             <div id="result-stars" class="result-stars">★★★</div>
           </div>
 
-          <div class="result-grid">
-            <div class="result-stats-col">
-              <div class="stat-row"><span>完成订单</span><b id="res-orders">14 单</b></div>
-              <div class="stat-row"><span>今日营收</span><b id="res-money">¥260</b></div>
-              <div class="stat-row"><span>最高连击</span><b id="res-combo">x6</b></div>
-              <div class="stat-row"><span>顾客好评率</span><b id="res-rating">96%</b></div>
-              <div class="stat-row total"><span>存入阿琪小金库</span><b id="res-earned">+¥260</b></div>
-            </div>
-            <div class="result-reviews-col">
-              <div class="reviews-title">💬 老友食客真实评价墙</div>
-              <div id="res-reviews-list" class="reviews-list"></div>
-            </div>
+          <div class="result-kpi-row">
+            <div class="kpi-box"><span>🍜 单数</span><b id="res-orders">12/12</b></div>
+            <div class="kpi-box"><span>💰 营收</span><b id="res-money">¥260</b></div>
+            <div class="kpi-box"><span>🔥 连击</span><b id="res-combo">x6</b></div>
+            <div class="kpi-box"><span>⭐ 好评</span><b id="res-rating">96%</b></div>
           </div>
 
+          <div id="res-reviews-list" class="reviews-list compact"></div>
+
           <div class="result-actions">
-            <button id="btn-res-shop" class="btn-secondary">🛠️ 去升级铺子</button>
-            <button id="btn-res-retry" class="btn-secondary">↻ 再冲一局</button>
-            <button id="btn-res-next" class="btn-primary">▶ 下一关 / 返回首页</button>
+            <button id="btn-res-shop" class="btn-secondary">🛠️ 升级</button>
+            <button id="btn-res-retry" class="btn-secondary">↻ 重玩</button>
+            <button id="btn-res-next" class="btn-primary">▶ 下一关</button>
           </div>
         </div>
       </div>
 
-      <!-- Upgrade Shop Modal -->
+      <!-- Upgrade Shop Modal (Visual & Concise) -->
       <div id="modal-shop" class="modal-backdrop hidden">
         <div class="modal-card shop-card">
           <div class="shop-header">
             <div class="shop-title-wrap">
               <img src="assets/img/hero_aqi.png" alt="阿琪" class="shop-aqi" />
-              <div>
-                <h2>🛠️ 老火记铺子升级</h2>
-                <p>升级打包台与托盘装备，轻松横扫暴雨爆单！</p>
-              </div>
+              <h2>🛠️ 升级铺子</h2>
             </div>
-            <div class="shop-wallet">可用资金：<b>¥<span id="shop-coins">0</span></b></div>
+            <div class="shop-wallet">💰 ¥<b id="shop-coins">0</b></div>
           </div>
           <div id="shop-grid" class="shop-grid"></div>
           <div class="modal-footer-center">
-            <button id="btn-close-shop" class="btn-primary">✔ 完成并返回</button>
+            <button id="btn-close-shop" class="btn-primary">✔ 完成</button>
           </div>
         </div>
       </div>
 
-      <!-- How-to-Play / Recipe Guide Modal -->
+      <!-- 4-Icon Visual Guide Modal -->
       <div id="modal-guide" class="modal-backdrop hidden">
         <div class="modal-card guide-card">
           <div class="guide-header">
-            <img src="assets/img/dish_laoyoufen.png" alt="广西老友粉" class="guide-dish" />
-            <div>
-              <h2>📖 阿琪的《老友粉前厅打包秘籍》</h2>
-              <p>像《飞机大厨》一样在 <b>打包台 ↔ 前厅</b> 来回切换，手速要快、心要细！</p>
-            </div>
+            <img src="assets/img/dish_laoyoufen.png" alt="老友粉" class="guide-dish" />
+            <h2>📖 4 步秒懂怎么玩</h2>
           </div>
-          <div class="guide-steps">
-            <div class="g-step"><b>1. 看小票夹接粉</b><span>火叔在窗口炒好扁粉/圆粉/伊面后会摆上不锈钢架，点击热粉拉进打包台；也可以点右侧按钮喊火叔优先炒指定粉！</span></div>
-            <div class="g-step"><b>2. 选盒 &amp; 核对配料</b><span>外卖/分离单必须用 <b>🍱汤粉分离盒</b>（绝不泡坨）；严格按小票加 🎋酸笋 / 🌿葱花 / 🌶️小米辣 / 🍳炸蛋 / 🥛冰豆浆，注意看清 <b>🚫免葱 / 🚫免辣</b>！</span></div>
-            <div class="g-step"><b>3. 按住压紧封盖！</b><span>按住 <b>🔒封盖按钮</b> 等进度条压满才会“咔哒”封紧。松手太早会盖子松动，容易<b>漏汤泼油</b>弄脏台面并扣星！</span></div>
-            <div class="g-step"><b>4. 切前厅递餐救火</b><span>按 <b>空格键 / 右侧大按钮</b> 切到前厅，直接点发光的客人自动递餐！记得用 <b>🥕免费酸萝卜</b> 安抚急单骑手、拦住拿错 #38 的实习骑手！</span></div>
+          <div class="guide-visual-flow">
+            <div class="gv-step"><div class="gv-ico">🍜</div><b>① 点热粉</b><span>窗口接粉</span></div>
+            <div class="gv-arrow">➔</div>
+            <div class="gv-step"><div class="gv-ico">🍱🎋</div><b>② 选盒加料</b><span>看图标别加错 🚫</span></div>
+            <div class="gv-arrow">➔</div>
+            <div class="gv-step"><div class="gv-ico">🔒</div><b>③ 长按封盖</b><span>松早会漏汤</span></div>
+            <div class="gv-arrow">➔</div>
+            <div class="gv-step"><div class="gv-ico">🛵✅</div><b>④ 切前厅送</b><span>点亮绿客人</span></div>
           </div>
           <div class="modal-footer-center">
-            <button id="btn-close-guide" class="btn-primary">明白，开干！</button>
+            <button id="btn-close-guide" class="btn-primary">开干！</button>
           </div>
         </div>
       </div>
@@ -503,12 +423,11 @@
       <!-- Pause Modal -->
       <div id="modal-pause" class="modal-backdrop hidden">
         <div class="modal-card pause-card">
-          <h2>⏸ 暂停歇口气</h2>
-          <p>锅里的老友粉先帮你保温着呢，阿琪！</p>
+          <h2>⏸ 已暂停</h2>
           <div class="pause-actions">
-            <button id="btn-resume" class="btn-primary">▶ 继续营业</button>
-            <button id="btn-restart" class="btn-secondary">↻ 重新开始本关</button>
-            <button id="btn-back-title" class="btn-secondary">🏠 返回主菜单</button>
+            <button id="btn-resume" class="btn-primary">▶ 继续</button>
+            <button id="btn-restart" class="btn-secondary">↻ 重开</button>
+            <button id="btn-back-title" class="btn-secondary">🏠 首页</button>
           </div>
         </div>
       </div>

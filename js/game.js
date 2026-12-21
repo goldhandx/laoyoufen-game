@@ -1,36 +1,31 @@
-// 《老友，别催了！》 — Core 60fps Simulation Engine & UI Controller
+// 《老友，别催了！》 v2.0 — Visual Icon-First 60fps Engine + Finger Tutorial + iPad/Phone Adapt
 
 (() => {
   'use strict';
 
-  // ==================== DOM HELPERS ====================
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
-  // ==================== STATE ====================
   let save = loadSave();
   let selectedLevelId = 1;
   let game = null;
   let rafId = null;
   let lastTs = 0;
 
-  // ==================== STAGE 16:9 AUTO-SCALE & iPAD / PHONE / WECHAT ADAPT ====================
+  // ==================== STAGE 16:9 AUTO-SCALE & iPAD / PHONE ADAPT ====================
   const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   const ua = navigator.userAgent || '';
   const isIPad = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const shortScreen = Math.min(window.screen.width || 9999, window.screen.height || 9999);
-  // Only phones (short edge <= 540px and not iPad) auto-rotate in portrait; iPad/tablets stay upright!
   const isPhone = isTouchDevice && !isIPad && shortScreen <= 540;
   const isTablet = isTouchDevice && (isIPad || shortScreen > 540);
-  const isWeChat = /MicroMessenger/i.test(ua);
 
-  let autoRotatePortrait = isPhone; // Phones auto-rotate for Portrait Lock; iPad never force-rotates by default
+  let autoRotatePortrait = isPhone;
   let stageRotated = false;
 
   function fitStage() {
     const vp = $('#viewport');
     const stage = $('#stage');
-    // Measure actual #viewport container (100% accurate inside iPad HTML Viewer apps, toolbars & Split View!)
     const rect = vp.getBoundingClientRect();
     const vv = window.visualViewport;
     const vw = rect.width || (vv ? vv.width : window.innerWidth);
@@ -44,7 +39,6 @@
     if (rotBtn) rotBtn.classList.toggle('hidden', !isTouchDevice);
 
     if (isTouchDevice && vw < vh && autoRotatePortrait) {
-      // Optional 90deg CSS rotation (default ON for phones with Portrait Lock, opt-in on iPad via 📱 button)
       stageRotated = true;
       const scale = Math.min((vh - pad) / 1280, (vw - pad) / 720);
       stage.style.transform = `translate(-50%, -50%) rotate(90deg) scale(${Math.max(0.22, scale)})`;
@@ -60,36 +54,26 @@
     setTimeout(fitStage, 80);
     setTimeout(fitStage, 300);
   });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', fitStage);
-  }
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(fitStage).observe($('#viewport'));
-  }
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitStage).observe($('#viewport'));
   fitStage();
 
-  // Show helpful WeChat hint on WeChat WebView
-  if (isWeChat && isTouchDevice) {
-    const wxTip = $('#wechat-tip');
-    if (wxTip) wxTip.classList.remove('hidden');
-  }
-
-  // ==================== UPGRADE STAT CALCULATORS ====================
+  // ==================== UPGRADE STATS ====================
   function getStats() {
     const u = save.upgrades;
     return {
       trayCap: u.tray >= 1 ? 4 : 3,
-      sealDur: [0.62, 0.40, 0.24][u.lid] || 0.62,
+      sealDur: [0.58, 0.38, 0.22][u.lid] || 0.58,
       suansunMax: [6, 10, 15][u.suansun] || 6,
-      suansunRefillDur: [1.6, 1.0, 0.65][u.suansun] || 1.6,
+      suansunRefillDur: [1.5, 0.95, 0.6][u.suansun] || 1.5,
       eggMax: [3, 5, 7][u.egg] || 3,
-      eggRefillDur: [2.2, 1.4, 0.9][u.egg] || 2.2,
-      wokCookDur: [3.2, 2.5, 1.95][u.wok] || 3.2,
+      eggRefillDur: [2.0, 1.3, 0.85][u.egg] || 2.0,
+      wokCookDur: [3.1, 2.4, 1.9][u.wok] || 3.1,
       huoAngerRate: [13, 9, 6][u.wok] || 13,
     };
   }
 
-  // ==================== FX & TOASTS ====================
+  // ==================== FX & MICRO-REACTIONS ====================
   function spawnFloatText(text, x, y, kind = '') {
     const el = document.createElement('div');
     el.className = `float-text ${kind}`;
@@ -97,7 +81,7 @@
     el.style.left = `${x}px`;
     el.style.top = `${y}px`;
     $('#fx-layer').appendChild(el);
-    setTimeout(() => el.remove(), 1100);
+    setTimeout(() => el.remove(), 1050);
   }
 
   function showToast(text) {
@@ -105,34 +89,31 @@
     el.className = 'toast-banner';
     el.textContent = text;
     $('#fx-layer').appendChild(el);
-    setTimeout(() => el.remove(), 2200);
+    setTimeout(() => el.remove(), 1850);
   }
 
-  let aqiBubbleTimer = null;
-  function aqiSay(text, cheer = false) {
+  let aqiTimer = null;
+  function aqiPop(text, cheer = false) {
     const b = $('#aqi-bubble');
     const img = $('#aqi-dock-img');
     b.textContent = text;
+    b.classList.remove('hidden');
     if (cheer) {
       img.classList.add('cheer');
-      setTimeout(() => img.classList.remove('cheer'), 380);
+      setTimeout(() => img.classList.remove('cheer'), 340);
     }
-    clearTimeout(aqiBubbleTimer);
-    aqiBubbleTimer = setTimeout(() => {
-      if (game && game.running) {
-        b.textContent = game.view === 'kitchen' ? '看小票压紧盖子！' : '点亮绿框客人就递餐！';
-      }
-    }, 3200);
+    clearTimeout(aqiTimer);
+    aqiTimer = setTimeout(() => b.classList.add('hidden'), 1500);
   }
 
-  let huoSpeechTimer = null;
-  function huoSay(text, angry = false) {
+  let huoTimer = null;
+  function huoPop(text, angry = false) {
     const el = $('#huo-speech');
     el.textContent = text;
     el.classList.remove('hidden');
     el.classList.toggle('anger', angry);
-    clearTimeout(huoSpeechTimer);
-    huoSpeechTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    clearTimeout(huoTimer);
+    huoTimer = setTimeout(() => el.classList.add('hidden'), 1900);
   }
 
   // ==================== TITLE SCREEN & SHOP ====================
@@ -161,10 +142,9 @@
       card.innerHTML = `
         <div class="lc-top">
           <span class="lc-code">${lv.code}</span>
-          <span class="lc-stars">${unlocked ? starStr : `🔒需${lv.unlockStars}★`}</span>
+          <span class="lc-stars">${unlocked ? starStr : `🔒${lv.unlockStars}★`}</span>
         </div>
         <div class="lc-name">${lv.name}</div>
-        <div class="lc-desc">${lv.subtitle}</div>
       `;
       card.addEventListener('click', () => {
         AudioFX.unlock();
@@ -198,16 +178,15 @@
         <div>
           <div class="si-head">
             <span class="si-title">${up.icon} ${up.name}</span>
-            <span class="si-lv">Lv.${lv}/${up.maxLevel}</span>
+            <span class="si-lv">${lv}/${up.maxLevel}</span>
           </div>
           <p class="si-desc">${up.desc}</p>
         </div>
         <button class="si-buy-btn ${maxed ? 'maxed' : ''}" ${maxed || !canBuy ? 'disabled' : ''}>
-          ${maxed ? '✔ 已满级' : `升级 ¥${cost}`}
+          ${maxed ? '✔ 满级' : `¥${cost}`}
         </button>
       `;
-      const btn = div.querySelector('button');
-      btn.addEventListener('click', () => {
+      div.querySelector('button').addEventListener('click', () => {
         if (maxed || save.coins < cost) return;
         save.coins -= cost;
         save.upgrades[up.id] = lv + 1;
@@ -220,7 +199,7 @@
     });
   }
 
-  // ==================== START LEVEL & INITIAL STATE ====================
+  // ==================== INSTANT START (ZERO BLOCKING INTRO!) ====================
   function startLevel(levelId) {
     const lv = LEVELS.find((l) => l.id === levelId) || LEVELS[0];
     const stats = getStats();
@@ -229,10 +208,10 @@
     game = {
       level: lv,
       stats,
-      running: false,
+      running: true,
       paused: false,
       ended: false,
-      view: 'kitchen', // 'kitchen' | 'hall'
+      view: 'kitchen',
       elapsed: 0,
       wave: 1,
       money: 0,
@@ -243,9 +222,9 @@
       maxCombo: 0,
       rating: 100,
       ticketSeq: 11,
+      tutorialActive: lv.id === 1, // Guided 1st order with bouncing finger, zero text reading!
 
-      // Kitchen state
-      passSlots: [null, null, null, null], // { noodle, fresh (100->0), id }
+      passSlots: [null, null, null, null],
       shoutQueue: [],
       wokNoodle: 'bian',
       wokTimer: 1.4,
@@ -253,30 +232,25 @@
       huoStrikeTimer: 0,
       huoBoostTimer: 0,
 
-      // Workbench state
-      wb: null, // { noodle, box: 'normal'|'split', fresh, toppings: {suansun,cong,chili,egg,soy} }
+      wb: null,
       sealing: false,
       sealProg: 0,
       spillHits: 0,
 
-      // Stock & Refills
       suansunStock: stats.suansunMax,
       suansunRefilling: 0,
       eggStock: stats.eggMax,
       eggRefilling: 0,
 
-      // Bottom Tray
-      tray: [], // items: { id, noodle, box, fresh, toppings, sealed, leaky }
+      tray: [],
       selectedTrayIdx: -1,
 
-      // Front Hall
       customers: [null, null, null, null],
-      spawnTimer: 1.2,
-      dirtyBowls: [], // { id }
+      spawnTimer: lv.id === 1 ? 7.0 : 2.0,
+      dirtyBowls: [],
       radishCd: 0,
       groupTracker: { active: false, total: 3, done: 0, perfect: 0 },
 
-      // Crises & Reviews
       bloggerDone: false,
       crisisActive: false,
       crisisTimer: 0,
@@ -286,7 +260,6 @@
       groupSpawned: false,
       reviews: [],
 
-      // Dirty UI flags to avoid rebuilding DOM every frame
       dirtyTickets: true,
       dirtyPass: true,
       dirtyWb: true,
@@ -295,7 +268,6 @@
       dirtyBowlsFlag: true,
     };
 
-    // Switch screen
     $('#screen-title').classList.remove('active');
     $('#screen-game').classList.add('active');
     $('#modal-result').classList.add('hidden');
@@ -304,51 +276,106 @@
     $('#modal-crisis').classList.add('hidden');
     $('#global-urgent-banner').classList.add('hidden');
     $('#chase-event-layer').classList.add('hidden');
+    $('#aqi-bubble').classList.add('hidden');
 
-    $('#hud-level-name').textContent = lv.name;
     $('#hud-target').textContent = lv.targetOrders;
     setView('kitchen', true);
 
-    // Pre-populate 1 sizzling bowl + 1 eager regular so action starts immediately!
-    spawnCustomer(0, { charId: 'uncle', noodle: 'bian', split: true, want: { suansun: true, cong: false, chili: false, egg: false, soy: false }, forbid: {} });
+    // Pre-populate 1 sizzling bowl + 1 clear first customer immediately!
+    spawnCustomer(0, {
+      charId: 'uncle',
+      noodle: 'bian',
+      split: true,
+      want: { suansun: true, cong: false, chili: false, egg: false, soy: false },
+      forbid: {},
+    });
     game.passSlots[0] = { id: 1, noodle: 'bian', fresh: 100 };
-    game.dirtyPass = true;
-    game.dirtyTickets = true;
-    game.dirtyHall = true;
 
-    renderAll();
-    showIntroModal(lv);
-  }
-
-  function showIntroModal(lv) {
-    $('#intro-title').textContent = lv.introTitle;
-    const box = $('#intro-dialogue-box');
-    box.innerHTML = lv.introLines
-      .map(
-        (l) => `
-      <div class="intro-line ${l.speaker}">
-        <b>${l.name}：</b>${l.text}
-      </div>`
-      )
-      .join('');
-    $('#modal-intro').classList.remove('hidden');
-  }
-
-  function beginShift() {
-    $('#modal-intro').classList.add('hidden');
-    if (!game) return;
-    game.running = true;
-    AudioFX.setRainIntensity(game.level.rainLevel[0]);
+    AudioFX.setRainIntensity(lv.rainLevel[0]);
     AudioFX.setBgmMode('wave1');
     AudioFX.wokServe();
-    aqiSay('第一单拖鞋阿叔来咯！先点窗口的扁粉！', true);
-    huoSay('阿琪，扁粉出锅咯，快接碗！');
+
+    renderAll();
+    updateTutorialPointer();
+
     lastTs = performance.now();
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(loop);
   }
 
-  // ==================== VIEW SWITCHING (《飞机大厨》双场景切屏) ====================
+  // ==================== INTERACTIVE FIRST-ORDER FINGER GUIDE ====================
+  function clearTutGlow() {
+    $$('.tut-glow').forEach((el) => el.classList.remove('tut-glow'));
+  }
+
+  function updateTutorialPointer() {
+    const ptr = $('#tut-pointer');
+    clearTutGlow();
+    if (!game || !game.running || !game.tutorialActive || game.ordersDone >= 1) {
+      ptr.classList.add('hidden');
+      return;
+    }
+
+    let targetEl = null;
+    let label = '';
+    let x = 0;
+    let y = 0;
+
+    if (game.tray.length === 0) {
+      if (game.view !== 'kitchen') {
+        targetEl = $('#btn-goto-kitchen');
+        label = '回打包台';
+        x = 64;
+        y = 195;
+      } else if (!game.wb) {
+        const idx = game.passSlots.findIndex((b) => b && b.noodle === 'bian');
+        const slotIdx = idx >= 0 ? idx : 0;
+        targetEl = $(`#pass-shelf .pass-slot[data-slot="${slotIdx}"]`);
+        label = '① 点热粉';
+        x = 390 + slotIdx * 165;
+        y = 240;
+      } else if (game.wb.box !== 'split') {
+        targetEl = $('#btn-box-split');
+        label = '② 选分离';
+        x = 96;
+        y = 448;
+      } else if (!game.wb.toppings.suansun) {
+        targetEl = $('#btn-top-suansun');
+        label = '③ 加酸笋';
+        x = 636;
+        y = 396;
+      } else {
+        targetEl = $('#btn-seal');
+        label = '④ 按住封盖!';
+        x = 348;
+        y = 472;
+      }
+    } else {
+      if (game.view === 'kitchen') {
+        targetEl = $('#btn-goto-hall');
+        label = '⑤ 去前厅';
+        x = 1222;
+        y = 195;
+      } else {
+        targetEl = $('.customer-slot[data-cslot="0"] .cust-bubble');
+        label = '⑥ 点他递餐!';
+        x = 252;
+        y = 126;
+      }
+    }
+
+    if (targetEl) {
+      targetEl.classList.add('tut-glow');
+      $('#tut-pill').textContent = label;
+      ptr.style.left = `${x}px`;
+      ptr.style.top = `${y}px`;
+      ptr.classList.remove('hidden');
+    } else {
+      ptr.classList.add('hidden');
+    }
+  }
+
+  // ==================== VIEW SWITCHING ====================
   function setView(v, instant = false) {
     if (!game) return;
     game.view = v;
@@ -366,13 +393,11 @@
     const inHall = v === 'hall';
     $('#btn-goto-hall').classList.toggle('hidden', inHall);
     $('#btn-goto-kitchen').classList.toggle('hidden', !inHall);
-    $('#dock-switch-text').textContent = inHall ? '⬅ 回打包台装粉' : '去前厅送餐 ➔';
+    $('#dock-switch-text').textContent = inHall ? '⬅ 回打包台' : '前厅送餐 ➔';
 
-    if (inHall) {
-      game.dirtyHall = true;
-    } else {
-      game.dirtyTickets = true;
-    }
+    if (inHall) game.dirtyHall = true;
+    else game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
   function toggleView() {
@@ -380,7 +405,7 @@
     setView(game.view === 'kitchen' ? 'hall' : 'kitchen');
   }
 
-  // ==================== CUSTOMER ORDER GENERATION ====================
+  // ==================== ORDER GENERATION ====================
   function pickRandom(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
   }
@@ -388,30 +413,14 @@
   function generateOrderSpec(forceChar = null, isGroup = false) {
     const lvId = game.level.id;
     const w = game.wave;
-
     const charPool =
-      lvId === 2
-        ? ['blogger', 'office', 'rider', 'uncle']
-        : lvId === 3
-        ? ['office', 'rider', 'office', 'uncle']
-        : w === 1
-        ? ['uncle', 'office', 'rider']
-        : ['rider', 'office', 'uncle', 'blogger'];
+      lvId === 2 ? ['blogger', 'office', 'rider', 'uncle'] : lvId === 3 ? ['office', 'rider', 'office', 'uncle'] : w === 1 ? ['uncle', 'office', 'rider'] : ['rider', 'office', 'uncle', 'blogger'];
     const charId = forceChar || pickRandom(charPool);
-
-    const noodlePool =
-      lvId === 2
-        ? ['yimian', 'bian', 'yimian', 'yuan']
-        : w === 1
-        ? ['bian', 'yuan']
-        : ['bian', 'yuan', 'yimian'];
+    const noodlePool = lvId === 2 ? ['yimian', 'bian', 'yimian', 'yuan'] : w === 1 ? ['bian', 'yuan'] : ['bian', 'yuan', 'yimian'];
     const noodle = pickRandom(noodlePool);
-
     const isDelivery = charId === 'rider';
     const orderType = isGroup ? 'group' : isDelivery ? 'delivery' : Math.random() < 0.3 ? 'dinein' : 'takeout';
-
-    // Split soup-noodle requirement
-    const splitChance = lvId === 3 ? 0.72 : isDelivery ? 0.7 : w >= 2 ? 0.55 : 0.35;
+    const splitChance = lvId === 3 ? 0.72 : isDelivery ? 0.68 : w >= 2 ? 0.55 : 0.35;
     const split = orderType !== 'dinein' && Math.random() < splitChance;
 
     const want = {
@@ -422,24 +431,13 @@
       soy: Math.random() < (w >= 2 ? 0.38 : 0.2),
     };
     const forbid = {};
+    if (Math.random() < (lvId === 3 ? 0.55 : 0.36)) forbid.cong = true;
+    else if (Math.random() < 0.45) want.cong = true;
 
-    // Cong / Chili preferences & prohibitions
-    if (Math.random() < (lvId === 3 ? 0.55 : 0.38)) {
-      forbid.cong = true; // 🚫免葱
-    } else if (Math.random() < 0.45) {
-      want.cong = true;
-    }
+    if (Math.random() < (w >= 2 ? 0.46 : 0.24)) want.chili = true;
+    else if (lvId === 3 && Math.random() < 0.32) forbid.chili = true;
 
-    if (Math.random() < (w >= 2 ? 0.48 : 0.25)) {
-      want.chili = true;
-    } else if (lvId === 3 && Math.random() < 0.35) {
-      forbid.chili = true; // 🚫免辣
-    }
-
-    // Ensure at least one topping requested so packing feels engaging
-    if (!want.suansun && !want.cong && !want.chili && !want.egg) {
-      want.suansun = true;
-    }
+    if (!want.suansun && !want.cong && !want.chili && !want.egg) want.suansun = true;
 
     return { charId, noodle, split, orderType, want, forbid, isGroup };
   }
@@ -448,20 +446,14 @@
     let slot = forcedSlot;
     if (slot < 0) {
       const free = [];
-      for (let i = 0; i < 4; i++) {
-        if (!game.customers[i]) free.push(i);
-      }
+      for (let i = 0; i < 4; i++) if (!game.customers[i]) free.push(i);
       if (free.length === 0) return false;
       slot = pickRandom(free);
     }
     const spec = customSpec || generateOrderSpec();
     const char = CHARACTERS[spec.charId];
     const id = game.ticketSeq++;
-    const maxPatience =
-      game.level.patienceBase +
-      (spec.charId === 'rider' ? -4 : 0) +
-      (spec.isGroup ? 10 : 0) -
-      (game.wave - 1) * 3;
+    const maxPatience = game.level.patienceBase + (spec.charId === 'rider' ? -4 : 0) + (spec.isGroup ? 10 : 0) - (game.wave - 1) * 3;
 
     game.customers[slot] = {
       id,
@@ -475,57 +467,35 @@
       split: spec.split,
       want: spec.want,
       forbid: spec.forbid || {},
-      line: spec.customLine || pickRandom(char.lines),
       patience: maxPatience,
       maxPatience,
     };
 
-    if (spec.charId === 'rider') {
-      AudioFX.printer();
-      AudioFX.scooterHorn();
-    } else {
-      AudioFX.printer();
-    }
-
+    if (spec.charId === 'rider') AudioFX.scooterHorn();
+    AudioFX.printer();
     game.dirtyTickets = true;
     game.dirtyHall = true;
     return true;
   }
 
-  // ==================== KITCHEN: UNCLE HUO & PASS SHELF ====================
+  // ==================== UNCLE HUO WOK & PASS SHELF ====================
   function chooseNextWokNoodle() {
-    if (game.shoutQueue.length > 0) {
-      return game.shoutQueue.shift();
-    }
-    // Count needed noodles from active customers minus existing bowls on pass/workbench/tray
+    if (game.shoutQueue.length > 0) return game.shoutQueue.shift();
     const demand = { bian: 0, yuan: 0, yimian: 0 };
-    game.customers.forEach((c) => {
-      if (c) demand[c.noodle]++;
-    });
-    game.passSlots.forEach((p) => {
-      if (p) demand[p.noodle]--;
-    });
+    game.customers.forEach((c) => { if (c) demand[c.noodle]++; });
+    game.passSlots.forEach((p) => { if (p) demand[p.noodle]--; });
     if (game.wb) demand[game.wb.noodle]--;
-    game.tray.forEach((t) => {
-      demand[t.noodle]--;
-    });
+    game.tray.forEach((t) => { demand[t.noodle]--; });
 
-    const needed = Object.entries(demand)
-      .filter(([, count]) => count > 0)
-      .sort((a, b) => b[1] - a[1]);
+    const needed = Object.entries(demand).filter(([, cnt]) => cnt > 0).sort((a, b) => b[1] - a[1]);
     if (needed.length > 0) return needed[0][0];
-
-    // Fallback: pick any active customer noodle or default
     const activeNoodles = game.customers.filter(Boolean).map((c) => c.noodle);
     return activeNoodles.length > 0 ? pickRandom(activeNoodles) : 'bian';
   }
 
   function updateWok(dt) {
     const huoWin = $('#huo-window');
-
-    if (game.huoBoostTimer > 0) {
-      game.huoBoostTimer = Math.max(0, game.huoBoostTimer - dt);
-    }
+    if (game.huoBoostTimer > 0) game.huoBoostTimer = Math.max(0, game.huoBoostTimer - dt);
 
     if (game.huoStrikeTimer > 0) {
       game.huoStrikeTimer -= dt;
@@ -533,31 +503,27 @@
       huoWin.classList.remove('cooking');
       if (game.huoStrikeTimer <= 0) {
         game.huoAnger = 35;
-        huoSay('好咯继续炒！阿琪你收快点啊！');
+        huoPop('继续开火！');
       }
       return;
     }
 
     const freeSlot = game.passSlots.findIndex((s) => s === null);
     if (freeSlot === -1) {
-      // Shelf is FULL — Uncle Huo gets angry!
       huoWin.classList.remove('cooking');
       huoWin.classList.add('angry');
       game.huoAnger = Math.min(100, game.huoAnger + game.stats.huoAngerRate * dt);
-      if (game.huoAnger >= 65 && Math.random() < dt * 0.5) {
-        huoSay('阿琪！窗口4碗全满啦，快打包端走！', true);
-      }
+      if (game.huoAnger >= 65 && Math.random() < dt * 0.5) huoPop('窗口满啦！', true);
       if (game.huoAnger >= 100) {
-        game.huoStrikeTimer = 3.8;
+        game.huoStrikeTimer = 3.6;
         game.rating = Math.max(40, game.rating - 3);
         AudioFX.huoShout();
-        huoSay('摆都摆不下，表舅歇口气先！', true);
-        showToast('🔥 出餐口塞满！火叔暂停出锅 4 秒！');
+        huoPop('歇 4 秒！', true);
+        showToast('🔥 窗口塞满！火叔暂停 4s');
       }
       return;
     }
 
-    // Shelf has room -> cool down anger & cook!
     huoWin.classList.remove('angry');
     huoWin.classList.add('cooking');
     game.huoAnger = Math.max(0, game.huoAnger - 12 * dt);
@@ -570,11 +536,7 @@
     if (game.wokTimer >= cookDur) {
       game.wokTimer = 0;
       const cooked = game.wokNoodle;
-      game.passSlots[freeSlot] = {
-        id: Date.now() + Math.random(),
-        noodle: cooked,
-        fresh: 100,
-      };
+      game.passSlots[freeSlot] = { id: Date.now() + Math.random(), noodle: cooked, fresh: 100 };
       AudioFX.wokServe();
       game.wokNoodle = chooseNextWokNoodle();
       $('#wok-current-label').textContent = NOODLES[game.wokNoodle].name;
@@ -588,89 +550,82 @@
     if (!bowl) return;
     if (game.wb) {
       AudioFX.deliverBad();
-      aqiSay('打包台还有碗粉没装完呢！先封盖装袋！');
+      aqiPop('先封这碗!');
       return;
     }
     game.passSlots[slotIdx] = null;
     game.wb = {
       noodle: bowl.noodle,
-      box: 'normal', // Default to single bowl for crisp speed, 1-click toggles split
+      box: 'normal',
       fresh: bowl.fresh,
       toppings: { suansun: false, cong: false, chili: false, egg: false, soy: false },
     };
     AudioFX.grabBowl();
     game.dirtyPass = true;
     game.dirtyWb = true;
+    game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
-  // ==================== WORKBENCH: BOX, TOPPINGS, HOLD-TO-SEAL ====================
+  // ==================== WORKBENCH & HOLD-TO-SEAL ====================
   function setWbBox(boxType) {
     if (!game || !game.running || !game.wb) return;
     game.wb.box = boxType;
     AudioFX.boxSelect(boxType === 'split');
     game.dirtyWb = true;
+    game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
   function toggleTopping(topId) {
     if (!game || !game.running || game.paused) return;
-    if (!game.wb) {
-      aqiSay('先点上方出餐口的热粉放到打包台哦！');
+    // Allow instant click-to-refill on empty stock bins even without a bowl!
+    if (topId === 'suansun' && game.suansunStock <= 0) {
+      startRefillSuansun();
       return;
     }
-    const already = game.wb.toppings[topId];
-    if (already) {
-      // Allow removing soy milk if toggled by mistake, but toppings once dropped in soup stay (except soy milk!)
+    if (topId === 'egg' && game.eggStock <= 0) {
+      startRefillEgg();
+      return;
+    }
+    if (!game.wb) {
+      AudioFX.click();
+      return;
+    }
+    if (game.wb.toppings[topId]) {
       if (topId === 'soy') {
         game.wb.toppings.soy = false;
         AudioFX.click();
         game.dirtyWb = true;
-      } else {
-        aqiSay(`碗里已经放了${TOPPINGS[topId].name}啦！`);
+        game.dirtyTickets = true;
       }
       return;
     }
 
-    if (topId === 'suansun') {
-      if (game.suansunStock <= 0) {
-        AudioFX.alert();
-        aqiSay('酸笋罐见底了！快点右边“扛桶补酸笋”！');
-        startRefillSuansun();
-        return;
-      }
-      game.suansunStock--;
-    }
-    if (topId === 'egg') {
-      if (game.eggStock <= 0) {
-        AudioFX.alert();
-        aqiSay('炸蛋卖空了！点右边“现炸大酥蛋”！');
-        startRefillEgg();
-        return;
-      }
-      game.eggStock--;
-    }
+    if (topId === 'suansun') game.suansunStock--;
+    if (topId === 'egg') game.eggStock--;
 
     game.wb.toppings[topId] = true;
-    if (topId === 'soy') {
-      AudioFX.pourDrink();
-    } else {
-      const pitchMap = { suansun: 0, cong: 1, chili: 2, egg: 3 };
-      AudioFX.topping(pitchMap[topId] || 0);
-    }
+    if (topId === 'soy') AudioFX.pourDrink();
+    else AudioFX.topping({ suansun: 0, cong: 1, chili: 2, egg: 3 }[topId] || 0);
+
     game.dirtyWb = true;
+    game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
   function startRefillSuansun() {
     if (!game || !game.running || game.suansunRefilling > 0 || game.suansunStock >= game.stats.suansunMax) return;
     game.suansunRefilling = game.stats.suansunRefillDur;
     AudioFX.click();
-    aqiSay('扛一桶新鲜酸笋补满！');
+    aqiPop('补酸笋!');
   }
 
   function startRefillEgg() {
     if (!game || !game.running || game.eggRefilling > 0 || game.eggStock >= game.stats.eggMax) return;
     game.eggRefilling = game.stats.eggRefillDur;
     AudioFX.wokServe();
-    aqiSay('滋啦！现炸金黄大泡蛋！');
+    aqiPop('现炸蛋!');
   }
 
   function scrubSpill() {
@@ -678,8 +633,8 @@
     game.spillHits--;
     AudioFX.wipe();
     if (game.spillHits <= 0) {
-      aqiSay('擦得亮晶晶！速度恢复满血！', true);
-      spawnFloatText('台面擦净！', 410, 470, 'good');
+      spawnFloatText('✨ 擦净!', 400, 460, 'good');
+      aqiPop('干净!', true);
     }
     game.dirtyWb = true;
   }
@@ -690,15 +645,16 @@
     game.sealing = false;
     game.sealProg = 0;
     AudioFX.deliverBad();
-    aqiSay('倒掉重装一碗，下次看清备注呀！');
     game.dirtyWb = true;
+    game.dirtyTickets = true;
+    updateTutorialPointer();
   }
 
   function beginSeal() {
     if (!game || !game.running || game.paused || !game.wb) return;
     if (game.tray.length >= game.stats.trayCap) {
       AudioFX.alert();
-      aqiSay('托盘装满啦！先去前厅把粉送掉吧！');
+      aqiPop('托盘满啦!');
       return;
     }
     game.sealing = true;
@@ -714,29 +670,24 @@
     const prog = game.sealProg;
     game.sealProg = 0;
     $('#seal-progress-fill').style.width = '0%';
-
     if (!game.wb) return;
 
-    if (completed || prog >= 0.92) {
-      // Perfect crisp snap seal!
+    if (completed || prog >= 0.90) {
       AudioFX.sealSnap();
       commitWbToTray(true);
-      spawnFloatText('咔哒！完美封口 +¥2', 420, 520, 'good');
-      aqiSay('封得严严实实，一滴不漏！', true);
+      spawnFloatText('🔒 +¥2', 390, 515, 'good');
+      aqiPop('封严实!', true);
     } else if (prog >= 0.22) {
-      // Released too early -> Leaky bag + soup spill hazard!
       AudioFX.spill();
       commitWbToTray(false);
-      if (game.spillHits === 0) {
-        game.spillHits = 2;
-      }
-      spawnFloatText('⚠️ 盖子松了！漏汤洒台面！', 420, 500, 'bad');
-      aqiSay('哎呀手滑松太早！汤漏台面啦快拿抹布擦！');
+      if (game.spillHits === 0) game.spillHits = 2;
+      spawnFloatText('💥 漏汤!', 390, 500, 'bad');
+      aqiPop('快擦油!');
     } else {
-      // Brief accidental tap -> remind gently without punishing
-      aqiSay('按住封盖按钮别松手，等进度条压满哦！');
+      spawnFloatText('按住不放!', 390, 515, '');
     }
     game.dirtyWb = true;
+    updateTutorialPointer();
   }
 
   function commitWbToTray(sealedWell) {
@@ -756,52 +707,25 @@
     game.dirtyHall = true;
   }
 
-  // ==================== MATCHING & DELIVERY IN FRONT HALL ====================
+  // ==================== DELIVERY ====================
   function evaluateBagForCustomer(bag, cust) {
-    if (bag.noodle !== cust.noodle) {
-      return { ok: false, score: -1, reasons: ['粉类错了'] };
-    }
+    if (bag.noodle !== cust.noodle) return { ok: false, score: -1, reasons: ['粉错了'] };
     const reasons = [];
     let deductions = 0;
-
-    if (cust.split && bag.box !== 'split') {
-      deductions += 2;
-      reasons.push('没做汤粉分离');
-    }
+    if (cust.split && bag.box !== 'split') { deductions += 2; reasons.push('要分离'); }
     for (const [k, req] of Object.entries(cust.want)) {
-      if (req && !bag.toppings[k]) {
-        deductions += 1;
-        reasons.push(`漏放${TOPPINGS[k].name}`);
-      }
+      if (req && !bag.toppings[k]) { deductions += 1; reasons.push(`缺${TOPPINGS[k].icon}`); }
     }
     for (const [k, forb] of Object.entries(cust.forbid || {})) {
-      if (forb && bag.toppings[k]) {
-        deductions += 2;
-        reasons.push(`说了免${TOPPINGS[k].name}`);
-      }
+      if (forb && bag.toppings[k]) { deductions += 2; reasons.push(`免${TOPPINGS[k].icon}`); }
     }
-    if (bag.leaky) {
-      deductions += 2;
-      reasons.push('盖子没压紧漏汤');
-    }
-    if (bag.fresh < 28 && bag.box !== 'split') {
-      deductions += 2;
-      reasons.push('粉都泡坨了');
-    }
-
-    return {
-      ok: true,
-      perfect: deductions === 0,
-      deductions,
-      score: 100 - deductions * 20,
-      reasons,
-    };
+    if (bag.leaky) { deductions += 2; reasons.push('漏汤'); }
+    if (bag.fresh < 28 && bag.box !== 'split') { deductions += 2; reasons.push('泡坨'); }
+    return { ok: true, perfect: deductions === 0, deductions, score: 100 - deductions * 20, reasons };
   }
 
   function findBestTrayIdxForCustomer(cust) {
-    if (game.selectedTrayIdx >= 0 && game.tray[game.selectedTrayIdx]) {
-      return game.selectedTrayIdx;
-    }
+    if (game.selectedTrayIdx >= 0 && game.tray[game.selectedTrayIdx]) return game.selectedTrayIdx;
     let bestIdx = -1;
     let bestScore = -999;
     game.tray.forEach((bag, idx) => {
@@ -818,95 +742,64 @@
     if (!game || !game.running || game.paused) return;
     const cust = game.customers[slotIdx];
     if (!cust) return;
-
     if (game.tray.length === 0) {
       AudioFX.alert();
-      aqiSay('托盘是空的呢！快回打包台装粉！');
+      aqiPop('去打包台!');
       return;
     }
-
     const trayIdx = findBestTrayIdxForCustomer(cust);
     if (trayIdx < 0) {
       AudioFX.deliverBad();
-      aqiSay(`托盘里没有${NOODLES[cust.noodle].name}哦！先回打包台装！`);
+      aqiPop(`缺${NOODLES[cust.noodle].name}!`);
       return;
     }
 
     const bag = game.tray[trayIdx];
     const ev = evaluateBagForCustomer(bag, cust);
     const slotX = 250 + slotIdx * 280;
-
     if (!ev.ok) {
       AudioFX.deliverBad();
-      aqiSay(`哎呀点错了，这位要的是${NOODLES[cust.noodle].name}！`);
       game.selectedTrayIdx = -1;
       game.dirtyTray = true;
       return;
     }
 
-    // Consume bag
     game.tray.splice(trayIdx, 1);
     game.selectedTrayIdx = -1;
 
-    // Calculate pay
     let basePrice = NOODLES[cust.noodle].price;
-    Object.keys(TOPPINGS).forEach((k) => {
-      if (bag.toppings[k]) basePrice += TOPPINGS[k].price;
-    });
+    Object.keys(TOPPINGS).forEach((k) => { if (bag.toppings[k]) basePrice += TOPPINGS[k].price; });
 
     const char = CHARACTERS[cust.charId];
     if (ev.perfect) {
       game.combo++;
       game.maxCombo = Math.max(game.maxCombo, game.combo);
       game.perfectCount++;
-      const speedTip = cust.patience / cust.maxPatience > 0.55 ? 4 : 2;
-      const sealTip = bag.sealed ? 2 : 0;
-      const comboTip = Math.min(8, Math.max(0, game.combo - 1) * 2);
-      const earned = basePrice + speedTip + sealTip + comboTip;
+      const tip = (cust.patience / cust.maxPatience > 0.55 ? 4 : 2) + (bag.sealed ? 2 : 0) + Math.min(8, Math.max(0, game.combo - 1) * 2);
+      const earned = basePrice + tip;
       game.money += earned;
-      game.tips += speedTip + sealTip + comboTip;
+      game.tips += tip;
       game.rating = Math.min(100, game.rating + 1);
 
       AudioFX.deliverGood(game.combo);
-      spawnFloatText(`+¥${earned} 完美！`, slotX, 230, 'good');
-      if (game.combo >= 2) {
-        spawnFloatText(`🔥 老友连击 x${game.combo}`, slotX, 185, 'combo');
-      }
-      aqiSay(pickRandom(['稳稳当当！下一个！', '谢谢惠顾，趁热嗦粉哦！', '手速在线，五星预定！']), true);
+      spawnFloatText(`+¥${earned} ✨`, slotX, 230, 'good');
+      if (game.combo >= 2) spawnFloatText(`🔥 x${game.combo}`, slotX, 185, 'combo');
+      aqiPop('完美!', true);
 
-      if (game.reviews.length < 6) {
-        game.reviews.push({
-          img: char.img,
-          who: char.name,
-          text: pickRandom(char.happyLines),
-          good: true,
-        });
-      }
-
-      if (cust.isGroup && game.groupTracker.active) {
-        game.groupTracker.perfect++;
-      }
+      if (game.reviews.length < 4) game.reviews.push({ img: char.img, text: pickRandom(char.happyLines), good: true });
+      if (cust.isGroup && game.groupTracker.active) game.groupTracker.perfect++;
     } else {
       game.combo = 0;
       const earned = Math.max(6, basePrice - ev.deductions * 3);
       game.money += earned;
       game.rating = Math.max(30, game.rating - Math.min(12, ev.deductions * 4));
       AudioFX.deliverBad();
-      const why = ev.reasons.slice(0, 2).join('、');
-      spawnFloatText(`+¥${earned} (${why})`, slotX, 230, 'bad');
-      aqiSay(`糟了：${why}…下次一定看清小票！`);
-
-      if (game.reviews.length < 6) {
-        game.reviews.push({
-          img: char.img,
-          who: char.name,
-          text: `${pickRandom(char.angryLines)}（${why}）`,
-          good: false,
-        });
-      }
+      const why = ev.reasons.slice(0, 2).join(' ');
+      spawnFloatText(`+¥${earned} ${why}`, slotX, 230, 'bad');
+      aqiPop(why);
+      if (game.reviews.length < 4) game.reviews.push({ img: char.img, text: `${pickRandom(char.angryLines)}`, good: false });
     }
 
-    // Track group order bonus
     if (cust.isGroup && game.groupTracker.active) {
       game.groupTracker.done++;
       if (game.groupTracker.done >= game.groupTracker.total) {
@@ -914,59 +807,51 @@
         if (game.groupTracker.perfect >= game.groupTracker.total) {
           game.money += 30;
           AudioFX.victory();
-          showToast('🎉 写字楼团建 3 连单全完美！老友打包王奖励 +¥30！');
-          spawnFloatText('团建全完美 +¥30!', 640, 210, 'combo');
+          showToast('🎉 团建全完美 +¥30!');
+          spawnFloatText('+¥30!', 640, 210, 'combo');
         }
       }
     }
 
-    // Spawn empty dine-in bowl occasionally for +¥3 cleanup bonus!
     if (cust.orderType === 'dinein' && game.dirtyBowls.length < 3) {
       game.dirtyBowls.push({ id: Date.now() + Math.random() });
       game.dirtyBowlsFlag = true;
     }
 
     game.ordersDone++;
+    if (game.tutorialActive) {
+      game.tutorialActive = false;
+      game.spawnTimer = 1.0; // Bring next wave smoothly once first order clicks!
+    }
     game.customers[slotIdx] = null;
     game.dirtyTray = true;
     game.dirtyTickets = true;
     game.dirtyHall = true;
+    updateTutorialPointer();
 
-    // Check target completion!
-    if (game.ordersDone >= game.level.targetOrders) {
-      finishShift();
-    }
+    if (game.ordersDone >= game.level.targetOrders) finishShift();
   }
 
   function useRadishSoothe() {
     if (!game || !game.running || game.radishCd > 0) return;
-    // Find most impatient customer
     let target = null;
-    let lowestRatio = 2;
+    let lowest = 2;
     game.customers.forEach((c) => {
-      if (c) {
-        const r = c.patience / c.maxPatience;
-        if (r < lowestRatio) {
-          lowestRatio = r;
-          target = c;
-        }
+      if (c && c.patience / c.maxPatience < lowest) {
+        lowest = c.patience / c.maxPatience;
+        target = c;
       }
     });
-    if (!target) {
-      aqiSay('前厅暂时没人等餐哦，酸萝卜先留着！');
-      return;
-    }
+    if (!target) return;
     target.patience = Math.min(target.maxPatience, target.patience + target.maxPatience * 0.36);
     game.radishCd = 8.0;
     AudioFX.deliverGood(1);
-    const slotX = 250 + target.slot * 280;
-    spawnFloatText('🥕 酸萝卜续命 +35%耐心！', slotX, 240, 'good');
-    aqiSay(`阿叔/小哥先吃碟免费酸萝卜，马上出餐！`, true);
+    spawnFloatText('🥕 +35%', 250 + target.slot * 280, 240, 'good');
     game.dirtyHall = true;
     game.dirtyTickets = true;
   }
 
-  // ==================== SCRIPTED PEAK-HOUR CRISES ====================
+  // ==================== COMPACT VISUAL CRISES ====================
   function triggerBloggerCrisis() {
     game.bloggerDone = true;
     game.crisisActive = true;
@@ -975,33 +860,17 @@
     AudioFX.alert();
     AudioFX.huoShout();
 
-    $('#crisis-title').textContent = '直播网红堵窗口：“免酸笋免豆豉免蒜免辣！”';
-    $('#crisis-left-img').src = 'assets/img/char_blogger.png';
-    $('#crisis-left-line').textContent =
-      '“家人们谁懂啊！打卡南宁老字号！小姐姐给我来份老友粉——但我吃不了臭和辣，帮我免酸笋、免豆豉、免蒜、免辣椒，多拍点锅气哈！”';
-    $('#crisis-right-img').src = 'assets/img/char_uncle_huo.png';
-    $('#crisis-right-line').textContent =
-      '“咩话？！免酸笋免豆豉免蒜免辣？！你让他去隔壁点碗白粥算了咧！拿走你的补光灯别晃我眼睛！”';
-
     const choices = $('#crisis-choices');
     choices.innerHTML = '';
 
     const optA = document.createElement('button');
     optA.className = 'choice-btn';
-    optA.innerHTML = `
-      <b>🥤 方案 A：阿琪甜妹高情商救场</b>
-      <span>递杯招牌冰豆浆 + 推荐鲜甜“清汤猪杂伊面”，顺手把他请到门口打卡位不挡通道！</span>
-      <span class="choice-effect">效果：好评 +8% · 网红打赏 +¥25 · 瞬间疏通</span>
-    `;
+    optA.innerHTML = `<span class="cb-big-ico">🥛</span><b>送杯冰豆浆</b><span class="choice-effect">+¥25 · 好评 +8%</span>`;
     optA.addEventListener('click', () => resolveBloggerCrisis('smooth'));
 
     const optB = document.createElement('button');
     optB.className = 'choice-btn';
-    optB.innerHTML = `
-      <b>🔥 方案 B：力挺表舅硬核科普怼回</b>
-      <span>“靓仔，没酸笋豆豉那不叫老友粉，叫骨头汤煮河粉咧！要吃正宗老友味请看菜单！”</span>
-      <span class="choice-effect">效果：火叔狂喜！怒气清零 + 爆炒加速 20 秒（好评微降 2%）</span>
-    `;
+    optB.innerHTML = `<span class="cb-big-ico">🔥</span><b>硬核怼回去</b><span class="choice-effect">火叔加速 20s</span>`;
     optB.addEventListener('click', () => resolveBloggerCrisis('roast'));
 
     choices.appendChild(optA);
@@ -1019,29 +888,17 @@
       game.money += 25;
       game.rating = Math.min(100, game.rating + 8);
       AudioFX.deliverGood(3);
-      showToast('✨ 阿琪高情商救场成功！博主狂夸 +¥25，好评率 +8%！');
-      aqiSay('一杯冰豆浆搞定直播大哥，表舅消消气~', true);
-      game.reviews.unshift({
-        img: 'assets/img/char_blogger.png',
-        who: '探店达人',
-        text: '打包妹子阿琪情商绝了！冰豆浆好喝，清汤猪杂面鲜掉眉毛！',
-        good: true,
-      });
+      showToast('✨ 救场成功 +¥25 · 好评 +8%');
     } else if (choice === 'roast') {
       game.huoAnger = 0;
       game.huoStrikeTimer = 0;
       game.huoBoostTimer = 20;
       game.rating = Math.max(40, game.rating - 2);
       AudioFX.wokServe();
-      showToast('🔥 表舅大呼解气！火叔进入【猛火狂飙】出锅加速 20 秒！');
-      huoSay('还是阿琪懂老友粉的灵魂！表舅给你加速爆炒！');
-      aqiSay('哈哈表舅火力全开了，趁机猛冲一波！', true);
+      showToast('🔥 火叔狂喜！爆炒加速 20s');
     } else {
-      // Timeout
       game.rating = Math.max(40, game.rating - 5);
-      game.huoAnger = Math.min(100, game.huoAnger + 25);
       AudioFX.deliverBad();
-      showToast('💥 犹豫太久堵了窗口！好评 -5%');
     }
   }
 
@@ -1053,7 +910,6 @@
     AudioFX.alert();
     $('#global-urgent-banner').classList.remove('hidden');
     $('#chase-event-layer').classList.remove('hidden');
-    aqiSay('糟了！实习骑手拎错 #38 特辣单了！快切前厅拦住他！');
   }
 
   function interceptWrongRider() {
@@ -1064,21 +920,20 @@
     game.money += 20;
     game.rating = Math.min(100, game.rating + 6);
     AudioFX.deliverGood(4);
-    spawnFloatText('🛵 拦截成功换回#38！+¥20', 640, 150, 'combo');
-    showToast('👏 阿琪百米冲刺截停实习骑手！换回 #38/#83，应急奖金 +¥20！');
-    aqiSay('呼…差点把特辣猪杂送给宝宝餐，吓死我咯！', true);
+    spawnFloatText('🛵 拦截成功 +¥20!', 640, 150, 'combo');
+    aqiPop('拦住啦!', true);
   }
 
   function triggerGroupOrderWave() {
     game.groupSpawned = true;
     game.groupTracker = { active: true, total: 3, done: 0, perfect: 0 };
-    showToast('📋 写字楼行政一口气下了 3 份团建单！全完美奖励 +¥30！');
+    showToast('📋 3 连团建单！全对 +¥30');
     AudioFX.printer();
 
     const presets = [
-      { charId: 'office', noodle: 'bian', split: true, orderType: 'group', isGroup: true, groupIndex: 1, want: { suansun: true, cong: false, chili: false, egg: true, soy: false }, forbid: { cong: true }, customLine: '团建单1/3：扁粉分离加炸蛋，千万免葱！' },
-      { charId: 'office', noodle: 'yuan', split: false, orderType: 'group', isGroup: true, groupIndex: 2, want: { suansun: true, cong: true, chili: false, egg: false, soy: true }, forbid: { chili: true }, customLine: '团建单2/3：圆粉多酸笋加葱配豆浆，免辣！' },
-      { charId: 'office', noodle: 'yimian', split: true, orderType: 'group', isGroup: true, groupIndex: 3, want: { suansun: true, cong: false, chili: true, egg: true, soy: false }, forbid: {}, customLine: '团建单3/3：老友伊面分离加炸蛋小米辣！' },
+      { charId: 'office', noodle: 'bian', split: true, orderType: 'group', isGroup: true, groupIndex: 1, want: { suansun: true, cong: false, chili: false, egg: true, soy: false }, forbid: { cong: true } },
+      { charId: 'office', noodle: 'yuan', split: false, orderType: 'group', isGroup: true, groupIndex: 2, want: { suansun: true, cong: true, chili: false, egg: false, soy: true }, forbid: { chili: true } },
+      { charId: 'office', noodle: 'yimian', split: true, orderType: 'group', isGroup: true, groupIndex: 3, want: { suansun: true, cong: false, chili: true, egg: true, soy: false }, forbid: {} },
     ];
 
     let spawned = 0;
@@ -1092,34 +947,31 @@
     if (spawned === 0) game.groupTracker.active = false;
   }
 
-  // ==================== MAIN 60FPS LOOP ====================
+  // ==================== 60FPS MAIN LOOP ====================
   function loop(ts) {
     if (!game || !game.running) return;
-    const rawDt = (ts - lastTs) / 1000;
+    const dt = Math.min(0.08, Math.max(0, (ts - lastTs) / 1000));
     lastTs = ts;
-    const dt = Math.min(0.08, Math.max(0, rawDt));
 
     if (!game.paused) {
       if (game.crisisActive) {
-        // Count down crisis choice timer while pausing shift stress
         game.crisisTimer -= dt;
         $('#crisis-timer').textContent = Math.max(0, Math.ceil(game.crisisTimer));
-        if (game.crisisTimer <= 0) {
-          resolveBloggerCrisis('timeout');
-        }
+        if (game.crisisTimer <= 0) resolveBloggerCrisis('timeout');
       } else {
         tickSimulation(dt);
       }
     }
-
     rafId = requestAnimationFrame(loop);
   }
 
   function tickSimulation(dt) {
     const lv = game.level;
-    game.elapsed += dt;
+    // Pause pressure clock gently during the 1st guided tutorial bowl!
+    if (!game.tutorialActive) {
+      game.elapsed += dt;
+    }
 
-    // 1. Wave progression & Rain intensity
     const progress = Math.max(game.elapsed / lv.durationSec, game.ordersDone / lv.targetOrders);
     const newWave = progress < 0.28 ? 1 : progress < 0.62 ? 2 : 3;
     if (newWave !== game.wave) {
@@ -1128,31 +980,24 @@
       AudioFX.setBgmMode(`wave${newWave}`);
       if (newWave === 2) {
         AudioFX.printer();
-        showToast('🌧️ Wave 2 暴雨突袭！外卖打印机暴走，骑手大军来袭！');
-        aqiSay('暴雨下来咯，外卖单响爆了！稳住手速！');
+        showToast('🌧️ Wave 2 · 暴雨爆单!');
       } else if (newWave === 3) {
         AudioFX.scooterHorn();
-        showToast('🔥 Wave 3 终极午高峰修罗场！全员加速冲刺！');
-        huoSay('顶住最后半小时！火叔开猛火啦！');
+        showToast('🔥 Wave 3 · 修罗场加速!');
       }
     }
 
-    // 2. Trigger scripted events cleanly
     if (lv.hasBloggerCrisis && !game.bloggerDone && progress >= 0.36) {
       triggerBloggerCrisis();
       return;
     }
     if (lv.hasGroupOrder && !game.groupSpawned && progress >= 0.52) {
-      const freeCount = game.customers.filter((c) => !c).length;
-      if (freeCount >= 2) {
-        triggerGroupOrderWave();
-      }
+      if (game.customers.filter((c) => !c).length >= 2) triggerGroupOrderWave();
     }
     if (lv.hasChaseCrisis && !game.chaseDone && progress >= 0.66) {
       triggerRiderChaseCrisis();
     }
 
-    // 3. Chase crisis timer
     if (game.chaseActive) {
       game.chaseTimer -= dt;
       const secStr = Math.max(0, game.chaseTimer).toFixed(1);
@@ -1165,48 +1010,44 @@
         game.money = Math.max(0, game.money - 15);
         game.rating = Math.max(30, game.rating - 8);
         AudioFX.deliverBad();
-        showToast('💥 没拦住骑手！赔单 -¥15，好评率 -8%！');
+        showToast('💥 没拦住 #38 (-¥15)');
       }
     }
 
-    // 4. Spawn new customers
-    game.spawnTimer -= dt;
-    const activeCusts = game.customers.filter(Boolean).length;
-    const maxConcurrent = game.wave === 1 ? 2 : game.wave === 2 ? 3 : 4;
-    if (game.spawnTimer <= 0 && activeCusts < maxConcurrent && game.ordersDone + activeCusts < lv.targetOrders + 3) {
-      spawnCustomer();
-      game.spawnTimer = lv.spawnInterval[game.wave - 1] * (0.85 + Math.random() * 0.3);
+    // Spawn customers (wait until tutorial 1st bowl finishes so player isn't overwhelmed!)
+    if (!game.tutorialActive) {
+      game.spawnTimer -= dt;
+      const activeCusts = game.customers.filter(Boolean).length;
+      const maxConcurrent = game.wave === 1 ? 2 : game.wave === 2 ? 3 : 4;
+      if (game.spawnTimer <= 0 && activeCusts < maxConcurrent && game.ordersDone + activeCusts < lv.targetOrders + 3) {
+        spawnCustomer();
+        game.spawnTimer = lv.spawnInterval[game.wave - 1] * (0.85 + Math.random() * 0.3);
+      }
     }
 
-    // 5. Update Uncle Huo wok & pass shelf mushiness
     updateWok(dt);
     let passChanged = false;
     game.passSlots.forEach((b) => {
-      if (b) {
-        const rate = NOODLES[b.noodle].mushRate * 2.1;
-        b.fresh = Math.max(5, b.fresh - rate * dt);
+      if (b && !game.tutorialActive) {
+        b.fresh = Math.max(5, b.fresh - NOODLES[b.noodle].mushRate * 2.1 * dt);
         passChanged = true;
       }
     });
 
-    // 6. Workbench mushiness & Hold-to-Seal
-    if (game.wb && game.wb.box !== 'split') {
+    if (game.wb && game.wb.box !== 'split' && !game.tutorialActive) {
       game.wb.fresh = Math.max(5, game.wb.fresh - NOODLES[game.wb.noodle].mushRate * 2.2 * dt);
     }
+
     if (game.sealing && game.wb) {
       const slowFactor = game.spillHits > 0 ? 0.58 : 1.0;
       game.sealProg += (dt * slowFactor) / game.stats.sealDur;
       $('#seal-progress-fill').style.width = `${Math.min(100, game.sealProg * 100)}%`;
-      if (game.sealProg >= 1.0) {
-        endSeal(true);
-      }
+      if (game.sealProg >= 1.0) endSeal(true);
     }
 
-    // 7. Refill timers
     if (game.suansunRefilling > 0) {
       game.suansunRefilling -= dt;
-      const pct = Math.min(100, (1 - game.suansunRefilling / game.stats.suansunRefillDur) * 100);
-      $('#refill-suansun-bar').style.width = `${pct}%`;
+      $('#refill-suansun-bar').style.width = `${Math.min(100, (1 - game.suansunRefilling / game.stats.suansunRefillDur) * 100)}%`;
       if (game.suansunRefilling <= 0) {
         game.suansunRefilling = 0;
         game.suansunStock = game.stats.suansunMax;
@@ -1217,8 +1058,7 @@
     }
     if (game.eggRefilling > 0) {
       game.eggRefilling -= dt;
-      const pct = Math.min(100, (1 - game.eggRefilling / game.stats.eggRefillDur) * 100);
-      $('#refill-egg-bar').style.width = `${pct}%`;
+      $('#refill-egg-bar').style.width = `${Math.min(100, (1 - game.eggRefilling / game.stats.eggRefillDur) * 100)}%`;
       if (game.eggRefilling <= 0) {
         game.eggRefilling = 0;
         game.eggStock = game.stats.eggMax;
@@ -1228,20 +1068,17 @@
       }
     }
 
-    // 8. Tray mushiness (only non-split bags lose freshness!)
     game.tray.forEach((bag) => {
-      if (bag.box !== 'split') {
+      if (bag.box !== 'split' && !game.tutorialActive) {
         bag.fresh = Math.max(5, bag.fresh - NOODLES[bag.noodle].mushRate * 2.4 * dt);
       }
     });
 
-    // 9. Front hall customer patience & radish cooldown
-    if (game.radishCd > 0) {
-      game.radishCd = Math.max(0, game.radishCd - dt);
-    }
+    if (game.radishCd > 0) game.radishCd = Math.max(0, game.radishCd - dt);
+
     let custTimedOut = false;
     game.customers.forEach((c, idx) => {
-      if (!c) return;
+      if (!c || game.tutorialActive) return;
       c.patience -= dt;
       if (c.patience <= 0) {
         custTimedOut = true;
@@ -1249,15 +1086,7 @@
         game.combo = 0;
         game.rating = Math.max(25, game.rating - 10);
         AudioFX.deliverBad();
-        showToast(`😡 ${c.name} 等太久气走啦！好评 -10%`);
-        if (game.reviews.length < 6) {
-          game.reviews.push({
-            img: CHARACTERS[c.charId].img,
-            who: c.name,
-            text: '高峰期等太久饿扁了，先走一步！',
-            good: false,
-          });
-        }
+        showToast(`😡 ${c.name} 气走啦! (-10%)`);
       }
     });
     if (custTimedOut) {
@@ -1265,13 +1094,11 @@
       game.dirtyTickets = true;
     }
 
-    // 10. Shift end by timer
     if (game.elapsed >= lv.durationSec) {
       finishShift();
       return;
     }
 
-    // 11. Smooth UI updates
     updateLiveMeters();
     if (passChanged) updatePassMushBars();
     if (game.dirtyTickets) renderTickets();
@@ -1282,11 +1109,13 @@
     if (game.dirtyBowlsFlag) renderDirtyBowls();
   }
 
-  // ==================== FINISH SHIFT & SETTLEMENT ====================
+  // ==================== FINISH & SETTLEMENT ====================
   function finishShift() {
     if (!game || game.ended) return;
     game.ended = true;
     game.running = false;
+    $('#tut-pointer').classList.add('hidden');
+    clearTutGlow();
     AudioFX.setRainIntensity(0);
     AudioFX.setBgmMode('title');
     $('#global-urgent-banner').classList.add('hidden');
@@ -1309,50 +1138,40 @@
     if (ratio >= 0.85 && game.rating >= 75) stars = 2;
     if (ratio >= 1.0 && game.rating >= 85) stars = 3;
 
-    // Save progress!
     save.coins += game.money;
     save.totalServed += game.ordersDone;
     save.levelStars[lv.id] = Math.max(save.levelStars[lv.id] || 0, stars);
     writeSave(save);
 
     AudioFX.victory();
-    $('#result-level-label').textContent = lv.name;
-    $('#result-headline').textContent =
-      stars === 3 ? '🏆 午高峰完美封神！阿琪无敌！' : stars === 2 ? '✨ 爆单稳稳接住！干得漂亮！' : stars === 1 ? '👍 勉强扛过高峰，升级装备会更爽！' : '😅 高峰期太猛啦，升级再来战！';
+    $('#result-level-label').textContent = `${lv.code} · ${lv.name}`;
+    $('#result-headline').textContent = stars === 3 ? '🏆 完美收官！' : stars >= 2 ? '✨ 干得漂亮！' : stars === 1 ? '👍 顺利过关！' : '😅 再来一局！';
     $('#result-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    $('#res-orders').textContent = `${game.ordersDone} / ${lv.targetOrders} 单`;
-    $('#res-money').textContent = `¥${game.money} (含小费 ¥${game.tips})`;
+    $('#res-orders').textContent = `${game.ordersDone}/${lv.targetOrders}`;
+    $('#res-money').textContent = `¥${game.money}`;
     $('#res-combo').textContent = `x${game.maxCombo}`;
     $('#res-rating').textContent = `${Math.round(game.rating)}%`;
-    $('#res-earned').textContent = `+¥${game.money}`;
 
-    // Build reviews wall
     const revWrap = $('#res-reviews-list');
     revWrap.innerHTML = '';
     const revs =
       game.reviews.length > 0
-        ? game.reviews.slice(0, 3)
-        : [{ img: 'assets/img/char_local_uncle.png', who: '拖鞋阿叔', text: '阿琪妹加油，多练两把就是打包战神咯！', good: true }];
+        ? game.reviews.slice(0, 2)
+        : [{ img: 'assets/img/char_local_uncle.png', text: '阿琪手速越来越快咯！', good: true }];
     revs.forEach((r) => {
       const div = document.createElement('div');
       div.className = 'review-item';
-      div.innerHTML = `
-        <img src="${r.img}" alt="${r.who}" />
-        <div>
-          <b>${r.good ? '👍' : '😅'} ${r.who}：</b>“${r.text}”
-        </div>
-      `;
+      div.innerHTML = `<img src="${r.img}" alt="评价" /><span>${r.good ? '👍' : '😅'} “${r.text}”</span>`;
       revWrap.appendChild(div);
     });
 
     const nextLv = LEVELS.find((l) => l.id === lv.id + 1);
     const nextUnlocked = nextLv && totalStars(save) >= nextLv.unlockStars;
-    $('#btn-res-next').textContent = nextUnlocked ? `▶ 挑战${nextLv.code}` : '🏠 返回主菜单';
-
+    $('#btn-res-next').textContent = nextUnlocked ? `▶ ${nextLv.code}` : '🏠 首页';
     $('#modal-result').classList.remove('hidden');
   }
 
-  // ==================== RENDERING FUNCTIONS ====================
+  // ==================== VISUAL RENDERING ====================
   function renderAll() {
     renderTickets();
     renderPassShelf();
@@ -1363,20 +1182,25 @@
     updateLiveMeters();
   }
 
-  function formatOrderChips(order) {
-    const chips = [];
-    chips.push(`<span class="chip noodle">${NOODLES[order.noodle].name}</span>`);
-    if (order.split) chips.push(`<span class="chip split">🍱汤粉分离</span>`);
+  // Pure Visual Order Icons (with optional live workbench green-checkmark sync!)
+  function formatOrderIcons(order, big = false, syncWb = false) {
+    const wb = syncWb && game.wb && game.wb.noodle === order.noodle ? game.wb : null;
+    const parts = [];
+    parts.push(`<span class="oi-noodle ${order.noodle} ${wb ? 'done' : ''}">${NOODLES[order.noodle].short}</span>`);
+    if (order.split) {
+      parts.push(`<span class="oi-ico split ${wb && wb.box === 'split' ? 'done' : ''}">🍱</span>`);
+    }
     Object.entries(order.want).forEach(([k, v]) => {
       if (v) {
         const cls = k === 'soy' ? 'soy' : '';
-        chips.push(`<span class="chip ${cls}">${TOPPINGS[k].icon}${TOPPINGS[k].name}</span>`);
+        const isDone = wb && wb.toppings[k] ? 'done' : '';
+        parts.push(`<span class="oi-ico ${cls} ${isDone}">${TOPPINGS[k].icon}</span>`);
       }
     });
     Object.entries(order.forbid || {}).forEach(([k, v]) => {
-      if (v) chips.push(`<span class="chip no">🚫免${TOPPINGS[k].name}</span>`);
+      if (v) parts.push(`<span class="oi-ico forbid">${TOPPINGS[k].icon}</span>`);
     });
-    return chips.join('');
+    return `<div class="order-icons ${big ? 'big' : ''}">${parts.join('')}</div>`;
   }
 
   function hasMatchingBagInTray(cust) {
@@ -1391,10 +1215,10 @@
     game.dirtyTickets = false;
     const list = $('#ticket-list');
     const active = game.customers.filter(Boolean).sort((a, b) => a.patience / a.maxPatience - b.patience / b.maxPatience);
-    $('#ticket-count-badge').textContent = `${active.length}单`;
+    $('#ticket-count-badge').textContent = active.length;
 
     if (active.length === 0) {
-      list.innerHTML = `<div class="ticket-empty">打印机歇息中…马上来单！</div>`;
+      list.innerHTML = `<div class="ticket-empty">待接单…</div>`;
       return;
     }
 
@@ -1402,16 +1226,19 @@
       .map((c) => {
         const ready = hasMatchingBagInTray(c);
         const pct = Math.max(0, Math.min(100, (c.patience / c.maxPatience) * 100));
+        const char = CHARACTERS[c.charId];
         const tagCls = c.isGroup ? 'group' : c.orderType === 'delivery' ? 'delivery' : '';
-        const tagLabel = c.isGroup ? `团建${c.groupIndex}` : c.orderType === 'delivery' ? `外卖 #${c.id}` : c.orderType === 'dinein' ? `堂食 #${c.id}` : `自提 #${c.id}`;
-        const urgent = pct < 32;
+        const tagTxt = c.isGroup ? `团${c.groupIndex}` : c.orderType === 'delivery' ? `🛵` : `#${c.id}`;
         return `
-        <div class="ticket-item ${ready ? 'matched-ready' : ''} ${urgent ? 'urgent' : ''}" data-tid="${c.id}">
-          <div class="tk-top">
-            <span class="tk-tag ${tagCls}">${tagLabel} · ${c.name}</span>
-            ${ready ? `<span class="tk-status-ok">✔ 托盘已备好</span>` : ''}
+        <div class="ticket-item ${ready ? 'matched-ready' : ''} ${pct < 32 ? 'urgent' : ''}" data-tid="${c.id}">
+          <div class="tk-main">
+            <div class="tk-ava-wrap">
+              <img class="tk-ava" src="${char.img}" alt="${char.name}" />
+              <span class="tk-mini-tag ${tagCls}">${tagTxt}</span>
+            </div>
+            ${formatOrderIcons(c, false, !ready)}
+            ${ready ? `<span class="tk-ready-stamp">✅</span>` : ''}
           </div>
-          <div class="tk-chips">${formatOrderChips(c)}</div>
           <div class="tk-patience-bar">
             <div class="tk-patience-fill" style="width:${pct}%;background:${pct < 32 ? '#e23c32' : pct < 60 ? '#f5b82e' : '#2bb673'}"></div>
           </div>
@@ -1428,17 +1255,13 @@
       const bowl = game.passSlots[idx];
       if (!bowl) {
         el.className = 'pass-slot';
-        el.innerHTML = `<span class="pass-empty-label">出餐位 ${idx + 1}</span>`;
+        el.innerHTML = '';
       } else {
-        const isNeeded = neededNoodles.has(bowl.noodle);
-        el.className = `pass-slot filled ${isNeeded ? 'needed' : ''}`;
+        el.className = `pass-slot filled ${neededNoodles.has(bowl.noodle) ? 'needed' : ''}`;
         el.innerHTML = `
           <div class="pass-bowl-top">
             <img src="assets/img/dish_laoyoufen.png" alt="热粉" class="pass-bowl-img" />
-            <div>
-              <div class="pass-noodle-name">${NOODLES[bowl.noodle].name}</div>
-              <div class="pass-sub">点我装盒</div>
-            </div>
+            <span class="pass-noodle-name">${NOODLES[bowl.noodle].name}</span>
           </div>
           <div class="pass-mush-bar"><div class="pass-mush-fill" style="width:${bowl.fresh}%"></div></div>
         `;
@@ -1462,41 +1285,37 @@
     game.dirtyWb = false;
     const wb = game.wb;
 
-    // Container active state
     $('#btn-box-normal').classList.toggle('active', !!wb && wb.box === 'normal');
     $('#btn-box-split').classList.toggle('active', !!wb && wb.box === 'split');
 
-    // Workbench visual
     $('#wb-empty-hint').classList.toggle('hidden', !!wb);
     $('#wb-active-bowl').classList.toggle('hidden', !wb);
     $('#btn-seal').disabled = !wb;
     $('#btn-wb-clear').disabled = !wb;
 
     if (wb) {
-      $('#wb-noodle-pill').textContent = NOODLES[wb.noodle].name;
+      $('#wb-noodle-pill').textContent = NOODLES[wb.noodle].short;
       const boxPill = $('#wb-box-pill');
-      boxPill.textContent = wb.box === 'split' ? '🍱 汤粉分离' : '🥡 普通碗';
+      boxPill.textContent = wb.box === 'split' ? '🍱' : '🥡';
       boxPill.classList.toggle('split', wb.box === 'split');
 
       const added = Object.entries(wb.toppings)
         .filter(([, v]) => v)
-        .map(([k]) => `<span class="chip ${k === 'soy' ? 'soy' : ''}">${TOPPINGS[k].icon}${TOPPINGS[k].name}</span>`);
-      $('#wb-toppings-chips').innerHTML = added.length > 0 ? added.join('') : `<span class="wb-chip-empty">原味底汤 · 点右侧加配料</span>`;
+        .map(([k]) => `<span class="wb-added-ico">${TOPPINGS[k].icon}</span>`);
+      $('#wb-toppings-chips').innerHTML = added.length > 0 ? added.join('') : `<span class="wb-empty-toppings">👉 点右侧加料</span>`;
     }
 
-    // Toppings buttons active & stocks
     $$('.top-bin').forEach((btn) => {
       const k = btn.dataset.top;
       btn.classList.toggle('added', !!wb && !!wb.toppings[k]);
     });
-    $('#stock-suansun').textContent = game.suansunStock;
-    $('#stock-egg').textContent = game.eggStock;
+    $('#stock-suansun').textContent = game.suansunStock > 0 ? game.suansunStock : '补';
+    $('#stock-egg').textContent = game.eggStock > 0 ? game.eggStock : '补';
     $('#btn-top-suansun').classList.toggle('empty-stock', game.suansunStock === 0);
     $('#btn-top-egg').classList.toggle('empty-stock', game.eggStock === 0);
     $('#btn-refill-suansun').classList.toggle('alert-glow', game.suansunStock === 0 && game.suansunRefilling === 0);
     $('#btn-refill-egg').classList.toggle('alert-glow', game.eggStock === 0 && game.eggRefilling === 0);
 
-    // Spill overlay & mop
     const hasSpill = game.spillHits > 0;
     $('#spill-overlay').classList.toggle('hidden', !hasSpill);
     $('#spill-hits').textContent = game.spillHits;
@@ -1506,7 +1325,6 @@
   function renderTray() {
     game.dirtyTray = false;
     const cap = game.stats.trayCap;
-    $('#tray-capacity-label').textContent = `${game.tray.length} / ${cap} 袋`;
     const wrap = $('#tray-slots');
     wrap.innerHTML = '';
 
@@ -1514,29 +1332,26 @@
       const div = document.createElement('div');
       if (i >= cap) {
         div.className = 'tray-slot locked-slot';
-        div.textContent = '🔒 升级大托盘解锁';
+        div.textContent = '🔒 升级解锁';
         wrap.appendChild(div);
         continue;
       }
       const bag = game.tray[i];
       if (!bag) {
         div.className = 'tray-slot';
-        div.textContent = `空托盘位 ${i + 1}`;
+        div.textContent = '🛍️';
         wrap.appendChild(div);
         continue;
       }
       const sel = game.selectedTrayIdx === i;
       div.className = `tray-slot filled ${sel ? 'selected' : ''} ${bag.leaky ? 'leaky' : ''}`;
-      const icons = Object.entries(bag.toppings)
-        .filter(([, v]) => v)
-        .map(([k]) => TOPPINGS[k].icon)
-        .join(' ');
+      const icons = Object.entries(bag.toppings).filter(([, v]) => v).map(([k]) => TOPPINGS[k].icon).join('');
       div.innerHTML = `
         <div class="ts-top">
-          <span>${bag.box === 'split' ? '🍱' : '🥡'} ${NOODLES[bag.noodle].name} ${bag.leaky ? '⚠️松盖' : '✅'}</span>
-          <button class="ts-del" title="丢弃">×</button>
+          <span>${bag.box === 'split' ? '🍱' : '🥡'}${NOODLES[bag.noodle].short} ${bag.leaky ? '⚠️' : '✅'}</span>
+          <button class="ts-del">×</button>
         </div>
-        <div class="ts-icons">${icons || '原味无加料'}</div>
+        <div class="ts-icons">${icons || '🍜'}</div>
         <div class="ts-bar"><div class="ts-bar-fill" data-traybar="${i}" style="width:${bag.box === 'split' ? 100 : bag.fresh}%"></div></div>
       `;
       div.addEventListener('click', (e) => {
@@ -1568,21 +1383,19 @@
       }
       const char = CHARACTERS[cust.charId];
       const pct = Math.max(0, Math.min(100, (cust.patience / cust.maxPatience) * 100));
-      const canServe = hasMatchingBagInTray(cust) || (game.selectedTrayIdx >= 0 && game.tray[game.selectedTrayIdx]?.noodle === cust.noodle) || hasAnyNoodleBagInTray(cust);
       const perfectReady = hasMatchingBagInTray(cust);
+      const canServe = perfectReady || (game.selectedTrayIdx >= 0 && game.tray[game.selectedTrayIdx]?.noodle === cust.noodle) || hasAnyNoodleBagInTray(cust);
       const badgeCls = cust.isGroup ? 'group' : cust.orderType === 'delivery' ? 'delivery' : '';
-      const badgeText = cust.isGroup ? `团建 ${cust.groupIndex}/3` : cust.orderType === 'delivery' ? `外卖 #${cust.id}` : cust.orderType === 'dinein' ? `堂食 #${cust.id}` : `自提 #${cust.id}`;
+      const badgeText = cust.isGroup ? `团 ${cust.groupIndex}/3` : cust.orderType === 'delivery' ? `🛵 #${cust.id}` : cust.orderType === 'dinein' ? `堂食` : `自提`;
 
       slotEl.innerHTML = `
         <div class="customer-card ${canServe ? 'can-serve' : ''} ${pct < 30 ? 'impatient' : ''}" data-cidx="${idx}">
           <div class="cust-bubble">
             <div class="cb-head">
-              <span class="cb-who">${cust.name}</span>
               <span class="cb-badge ${badgeCls}">${badgeText}</span>
+              ${perfectReady ? `<span class="cb-serve-pill">✅ 点我递餐</span>` : canServe ? `<span class="cb-serve-pill" style="background:#d97b22">🛍️ 递餐</span>` : ''}
             </div>
-            <div class="cb-line">“${cust.line}”</div>
-            <div class="cb-reqs">${formatOrderChips(cust)}</div>
-            ${perfectReady ? `<div class="cb-serve-hint">✨ 点我立刻递餐！</div>` : canServe ? `<div class="cb-serve-hint" style="background:#d97b22">🛍️ 点我递餐（核对配料）</div>` : ''}
+            ${formatOrderIcons(cust, true, false)}
             <div class="cb-patience-track">
               <div class="cb-patience-fill" data-cp="${idx}" style="width:${pct}%;background:${pct < 30 ? '#e23c32' : pct < 60 ? '#f5b82e' : '#2bb673'}"></div>
             </div>
@@ -1594,6 +1407,7 @@
       `;
       slotEl.querySelector('.customer-card').addEventListener('click', () => serveCustomer(idx));
     });
+    updateTutorialPointer();
   }
 
   function renderDirtyBowls() {
@@ -1603,13 +1417,13 @@
     game.dirtyBowls.forEach((b, idx) => {
       const btn = document.createElement('button');
       btn.className = 'dirty-bowl-btn';
-      btn.innerHTML = `🍜 收空碗 <span style="color:#b34022">+¥3</span>`;
+      btn.innerHTML = `🍜 +¥3`;
       btn.addEventListener('click', () => {
         game.dirtyBowls.splice(idx, 1);
         game.money += 3;
         game.tips += 3;
         AudioFX.deliverGood(1);
-        spawnFloatText('收碗整洁 +¥3', 260 + idx * 110, 520, 'good');
+        spawnFloatText('+¥3', 240 + idx * 95, 520, 'good');
         game.dirtyBowlsFlag = true;
       });
       zone.appendChild(btn);
@@ -1618,35 +1432,25 @@
 
   function updateLiveMeters() {
     const lv = game.level;
-    // Clock
     const frac = Math.min(1, game.elapsed / lv.durationSec);
     const totalMins = Math.floor(lv.startMin + (lv.endMin - lv.startMin) * frac);
-    const hh = String(Math.floor(totalMins / 60) % 24).padStart(2, '0');
-    const mm = String(totalMins % 60).padStart(2, '0');
-    $('#hud-clock').textContent = `${hh}:${mm}`;
+    $('#hud-clock').textContent = `${String(Math.floor(totalMins / 60) % 24).padStart(2, '0')}:${String(totalMins % 60).padStart(2, '0')}`;
 
-    // Wave pill
     const wp = $('#hud-wave-pill');
-    const waveText = game.wave === 1 ? 'Wave 1 · 预热' : game.wave === 2 ? 'Wave 2 · 暴雨爆单' : 'Wave 3 · 修罗场';
-    wp.textContent = waveText;
+    wp.textContent = game.wave === 1 ? 'Wave 1' : game.wave === 2 ? '🌧️ Wave 2' : '🔥 Wave 3';
     wp.classList.toggle('hot', game.wave >= 2);
-
-    // Rain visual opacity
     $('#hall-rain').style.opacity = String(lv.rainLevel[game.wave - 1] * 0.72);
 
-    // Metrics
     $('#hud-orders').textContent = game.ordersDone;
     $('#hud-money').textContent = game.money;
     $('#hud-rating').textContent = Math.round(game.rating);
 
     const comboEl = $('#hud-combo');
     comboEl.classList.toggle('hidden', game.combo < 2);
-    if (game.combo >= 2) comboEl.textContent = `🔥 连击 x${game.combo}`;
+    if (game.combo >= 2) comboEl.textContent = `🔥 x${game.combo}`;
 
-    // Uncle Huo anger bar
     $('#huo-anger-fill').style.width = `${game.huoAnger}%`;
 
-    // Workbench mushiness bar
     if (game.wb) {
       const mBar = $('#wb-mush-fill');
       const val = game.wb.box === 'split' ? 100 : game.wb.fresh;
@@ -1654,7 +1458,6 @@
       mBar.style.background = game.wb.box === 'split' ? '#2c7c66' : val < 35 ? '#e23c32' : val < 65 ? '#f5b82e' : '#2bb673';
     }
 
-    // Tray freshness bars
     game.tray.forEach((bag, i) => {
       const bar = $(`[data-traybar="${i}"]`);
       if (bar) {
@@ -1664,7 +1467,6 @@
       }
     });
 
-    // Front hall live patience bars (smooth without rebuilding cards!)
     let urgentHall = 0;
     let totalHall = 0;
     game.customers.forEach((c, idx) => {
@@ -1677,7 +1479,6 @@
         bar.style.width = `${pct}%`;
         bar.style.background = pct < 30 ? '#e23c32' : pct < 60 ? '#f5b82e' : '#2bb673';
       }
-      // Also update ticket patience bar smoothly
       const tkBar = $(`.ticket-item[data-tid="${c.id}"] .tk-patience-fill`);
       if (tkBar) {
         tkBar.style.width = `${pct}%`;
@@ -1685,23 +1486,18 @@
       }
     });
 
-    // Radish cooldown button
     const radBtn = $('#btn-radish');
     radBtn.disabled = game.radishCd > 0;
-    $('#radish-cd-text').textContent =
-      game.radishCd > 0 ? `冷却中 ${game.radishCd.toFixed(1)}s` : '就绪 · 恢复最急客人 +35% 耐心';
+    $('#radish-cd-text').textContent = game.radishCd > 0 ? `${game.radishCd.toFixed(1)}s` : '耐心 +35%';
 
-    // Cross-scene alert badges
     const passCount = game.passSlots.filter(Boolean).length;
-    const kitchenUrgent = passCount >= 3 || game.huoAnger >= 45;
-    $('#hud-kitchen-alert').classList.toggle('hidden', game.view === 'kitchen' || !kitchenUrgent);
+    $('#hud-kitchen-alert').classList.toggle('hidden', game.view === 'kitchen' || (passCount < 3 && game.huoAnger < 45));
     $('#hud-kitchen-count').textContent = `${passCount}/4`;
 
-    const hallNeedAttention = game.view === 'kitchen' && (urgentHall > 0 || game.chaseActive || (game.tray.length > 0 && totalHall > 0));
-    $('#hud-hall-alert').classList.toggle('hidden', !hallNeedAttention);
-    $('#hud-hall-count').textContent = game.chaseActive ? '拦人!' : `${totalHall}人`;
+    const hallNeed = game.view === 'kitchen' && (urgentHall > 0 || game.chaseActive || (game.tray.length > 0 && totalHall > 0));
+    $('#hud-hall-alert').classList.toggle('hidden', !hallNeed);
+    $('#hud-hall-count').textContent = game.chaseActive ? '!' : totalHall;
 
-    // Edge switch badges
     const edgeHall = $('#edge-hall-badge');
     edgeHall.classList.toggle('hidden', totalHall === 0 && !game.chaseActive);
     edgeHall.textContent = game.chaseActive ? '!' : totalHall;
@@ -1711,9 +1507,8 @@
     edgeKitchen.textContent = passCount;
   }
 
-  // ==================== EVENT LISTENERS ====================
+  // ==================== EVENTS ====================
   function bindEvents() {
-    // Title
     $('#btn-start-game').addEventListener('click', () => startLevel(selectedLevelId));
     $('#btn-open-shop').addEventListener('click', openShop);
     $('#btn-close-shop').addEventListener('click', () => {
@@ -1749,25 +1544,17 @@
     $('#btn-title-bgm').addEventListener('click', toggleBgm);
     $('#btn-game-bgm').addEventListener('click', toggleBgm);
 
-    // Unlock and start cheerful title BGM on very first user gesture anywhere (iOS/WeChat safe)
     const autoStartBgm = () => {
       AudioFX.unlock();
-      if (!game || !game.running) {
-        AudioFX.setBgmMode('title');
-      }
-      ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) =>
-        window.removeEventListener(ev, autoStartBgm)
-      );
+      if (!game || !game.running) AudioFX.setBgmMode('title');
+      ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) => window.removeEventListener(ev, autoStartBgm));
     };
-    ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) =>
-      window.addEventListener(ev, autoStartBgm, { passive: true })
-    );
+    ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, autoStartBgm, { passive: true }));
     document.addEventListener('WeixinJSBridgeReady', () => {
       AudioFX.unlock();
       if (!game || !game.running) AudioFX.setBgmMode('title');
     });
 
-    // Mobile rotation toggle & WeChat tip close
     const rotBtn = $('#btn-rotate-toggle');
     if (rotBtn) {
       rotBtn.addEventListener('click', () => {
@@ -1775,22 +1562,11 @@
         AudioFX.click();
         autoRotatePortrait = !autoRotatePortrait;
         fitStage();
-        showToast(autoRotatePortrait ? '📱 已开启自动横屏满屏（支持竖屏锁定）' : '📱 已切换为跟随系统方向');
-      });
-    }
-    const wxClose = $('#btn-close-wx-tip');
-    if (wxClose) {
-      wxClose.addEventListener('click', () => {
-        AudioFX.unlock();
-        AudioFX.click();
-        $('#wechat-tip').classList.add('hidden');
       });
     }
 
-    // Prevent long-press browser context menu on touch devices (keeps Hold-to-Seal rock solid)
     $('#stage').addEventListener('contextmenu', (e) => e.preventDefault());
 
-    // Auto-pause gracefully when switching away to reply to a WeChat message
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && game && game.running && !game.paused && !game.ended) {
         endSeal(false);
@@ -1800,11 +1576,8 @@
       }
     });
 
-    // Intro & Finale
-    $('#btn-intro-go').addEventListener('click', beginShift);
     $('#btn-finale-next').addEventListener('click', showSettlement);
 
-    // Pause
     $('#btn-pause').addEventListener('click', () => {
       if (!game || !game.running) return;
       AudioFX.click();
@@ -1836,11 +1609,8 @@
       refreshTitleUI();
     });
 
-    // Result actions
     $('#btn-res-shop').addEventListener('click', openShop);
-    $('#btn-res-retry').addEventListener('click', () => {
-      if (game) startLevel(game.level.id);
-    });
+    $('#btn-res-retry').addEventListener('click', () => { if (game) startLevel(game.level.id); });
     $('#btn-res-next').addEventListener('click', () => {
       AudioFX.click();
       const nextLv = game && LEVELS.find((l) => l.id === game.level.id + 1);
@@ -1855,7 +1625,6 @@
       }
     });
 
-    // Scene switching
     $('#btn-goto-hall').addEventListener('click', () => setView('hall'));
     $('#btn-goto-kitchen').addEventListener('click', () => setView('kitchen'));
     $('#btn-switch-dock').addEventListener('click', toggleView);
@@ -1863,12 +1632,8 @@
     $('#hud-hall-alert').addEventListener('click', () => setView('hall'));
     $('#btn-urgent-jump').addEventListener('click', () => setView('hall'));
 
-    // Kitchen Pass Shelf slots
-    $$('#pass-shelf .pass-slot').forEach((el, idx) => {
-      el.addEventListener('click', () => grabPassBowl(idx));
-    });
+    $$('#pass-shelf .pass-slot').forEach((el, idx) => el.addEventListener('click', () => grabPassBowl(idx)));
 
-    // Shout to Uncle Huo buttons
     $$('.shout-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (!game || !game.running) return;
@@ -1876,76 +1641,56 @@
         if (game.shoutQueue.length < 3) {
           game.shoutQueue.push(n);
           AudioFX.click();
-          huoSay(`收到！下一锅马上炒${NOODLES[n].name}！`);
+          huoPop(`炒${NOODLES[n].name}!`);
           btn.classList.add('queued');
-          setTimeout(() => btn.classList.remove('queued'), 420);
+          setTimeout(() => btn.classList.remove('queued'), 400);
         }
       });
     });
 
-    // Container buttons
     $('#btn-box-normal').addEventListener('click', () => setWbBox('normal'));
     $('#btn-box-split').addEventListener('click', () => setWbBox('split'));
+    $$('.top-bin').forEach((btn) => btn.addEventListener('click', () => toggleTopping(btn.dataset.top)));
 
-    // Toppings buttons
-    $$('.top-bin').forEach((btn) => {
-      btn.addEventListener('click', () => toggleTopping(btn.dataset.top));
-    });
-
-    // Hold-to-Seal (Pointer + iOS/Android WeChat Touch bulletproof)
     const sealBtn = $('#btn-seal');
     sealBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (!game || !game.sealing) beginSeal();
     });
-    sealBtn.addEventListener(
-      'touchstart',
-      (e) => {
-        e.preventDefault();
-        AudioFX.unlock();
-        if (!game || !game.sealing) beginSeal();
-      },
-      { passive: false }
-    );
+    sealBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      AudioFX.unlock();
+      if (!game || !game.sealing) beginSeal();
+    }, { passive: false });
     window.addEventListener('pointerup', () => endSeal(false));
     window.addEventListener('pointercancel', () => endSeal(false));
     window.addEventListener('touchend', () => endSeal(false));
     window.addEventListener('touchcancel', () => endSeal(false));
     window.addEventListener('blur', () => endSeal(false));
 
-    // Mobile Horizontal Swipe to switch Kitchen <-> Front Hall (respects 90deg CSS rotation!)
     let swipeStart = null;
     const sv = $('#scene-viewport');
-    sv.addEventListener(
-      'touchstart',
-      (e) => {
-        if (e.touches.length !== 1) return;
-        if (e.target.closest('#btn-seal') || e.target.closest('.ticket-list')) return;
-        swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      },
-      { passive: true }
-    );
-    sv.addEventListener(
-      'touchend',
-      (e) => {
-        if (!swipeStart || !game || !game.running || game.paused || game.crisisActive) {
-          swipeStart = null;
-          return;
-        }
-        const t = e.changedTouches[0];
-        const dx = t.clientX - swipeStart.x;
-        const dy = t.clientY - swipeStart.y;
+    sv.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      if (e.target.closest('#btn-seal') || e.target.closest('.ticket-list')) return;
+      swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    sv.addEventListener('touchend', (e) => {
+      if (!swipeStart || !game || !game.running || game.paused || game.crisisActive) {
         swipeStart = null;
-        // Convert screen swipe delta into logical stage horizontal delta
-        const ldx = stageRotated ? dy : dx;
-        const ldy = stageRotated ? -dx : dy;
-        if (Math.abs(ldx) > 58 && Math.abs(ldx) > Math.abs(ldy) * 1.35) {
-          if (ldx < 0 && game.view === 'kitchen') setView('hall');
-          else if (ldx > 0 && game.view === 'hall') setView('kitchen');
-        }
-      },
-      { passive: true }
-    );
+        return;
+      }
+      const t = e.changedTouches[0];
+      const dx = t.clientX - swipeStart.x;
+      const dy = t.clientY - swipeStart.y;
+      swipeStart = null;
+      const ldx = stageRotated ? dy : dx;
+      const ldy = stageRotated ? -dx : dy;
+      if (Math.abs(ldx) > 58 && Math.abs(ldx) > Math.abs(ldy) * 1.35) {
+        if (ldx < 0 && game.view === 'kitchen') setView('hall');
+        else if (ldx > 0 && game.view === 'hall') setView('kitchen');
+      }
+    }, { passive: true });
 
     $('#btn-wb-clear').addEventListener('click', discardWorkbench);
     $('#btn-refill-suansun').addEventListener('click', startRefillSuansun);
@@ -1953,11 +1698,9 @@
     $('#btn-mop').addEventListener('click', scrubSpill);
     $('#spill-overlay').addEventListener('click', scrubSpill);
 
-    // Front hall interactions
     $('#btn-radish').addEventListener('click', useRadishSoothe);
     $('#btn-intercept-rider').addEventListener('click', interceptWrongRider);
 
-    // Keyboard shortcuts (Space / Tab to switch rooms, 1-4 grab pass slots)
     window.addEventListener('keydown', (e) => {
       if (!game || !game.running || game.paused || game.crisisActive) return;
       if (e.code === 'Space' || e.code === 'Tab') {
@@ -1971,7 +1714,6 @@
     });
   }
 
-  // ==================== BOOT ====================
   bindEvents();
   refreshTitleUI();
 })();
